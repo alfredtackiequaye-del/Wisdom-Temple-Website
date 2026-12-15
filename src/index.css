@@ -13,7 +13,8 @@
   --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Existing token names are retained to re-theme the whole application.
-     forest = evergreen identity, gold = quiet sage accent, mist = cream paper. */
+     forest = evergreen identity, gold = softened lemon-green accent,
+     mist = cream paper. */
   --color-forest-950: #082b24;
   --color-forest-900: #0e3a31;
   --color-forest-850: #13463b;
@@ -22,13 +23,13 @@
   --color-forest-600: #3f7d6e;
   --color-forest-500: #65998c;
 
-  --color-gold-700: #315e50;
-  --color-gold-600: #477566;
-  --color-gold-500: #a9b99f;
-  --color-gold-400: #c6d0bc;
-  --color-gold-300: #dce3d5;
-  --color-gold-200: #e9ede4;
-  --color-gold-50: #f7f8f3;
+  --color-gold-700: #526b1f;
+  --color-gold-600: #6f8e26;
+  --color-gold-500: #9fbe3b;
+  --color-gold-400: #c5db72;
+  --color-gold-300: #dce9a7;
+  --color-gold-200: #eef4d5;
+  --color-gold-50: #f8fbef;
 
   --color-mist-50: #fffdf8;
   --color-mist-100: #f7f2e8;
@@ -239,7 +240,7 @@ span.font-serif-title {
 }
 
 ::selection {
-  background: rgba(169, 185, 159, 0.55);
+  background: rgba(159, 190, 59, 0.42);
   color: var(--color-forest-950);
 }
 
@@ -385,7 +386,7 @@ span.font-serif-title {
 }
 
 .border-icgc-gold-subtle {
-  border-color: rgba(169, 185, 159, 0.4);
+  border-color: rgba(159, 190, 59, 0.4);
 }
 
 .text-icgc-gold-accent {
@@ -408,7 +409,7 @@ span.font-serif-title {
   animation: scroll-cue-bob 2.2s ease-in-out infinite;
 }
 
-/* Dark sections: one soft marigold light, barely there. */
+/* Dark sections: one soft lemon-green light, barely there. */
 .ambient-glow {
   position: relative;
   isolation: isolate;
@@ -425,7 +426,7 @@ span.font-serif-title {
   height: 40rem;
   border-radius: 999px;
   pointer-events: none;
-  background: radial-gradient(circle, rgba(240, 180, 41, 0.1), transparent 65%);
+  background: radial-gradient(circle, rgba(159, 190, 59, 0.12), transparent 65%);
 }
 
 /* Hero photo: a very slow drift so the scene breathes. */
