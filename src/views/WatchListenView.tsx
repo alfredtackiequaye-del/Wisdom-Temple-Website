@@ -61,7 +61,7 @@ export const WatchListenView: React.FC<WatchListenViewProps> = ({
   }, [sermons, selectedCategory, selectedSpeaker, searchQuery]);
 
   return (
-    <div className="page-warm-bg min-h-screen text-slate-900 pb-24 overflow-x-clip">
+    <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       {/* Header Banner - ICGC Forest & Gold */}
       <PageHero
         image={getBanner('page_watch_hero', '/assets/optimized/hero_icgc_banner.webp')}

@@ -37,7 +37,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
   return (
     <m.div
       {...reveal()}
-      className={`mb-12 sm:mb-14 pb-7 border-b ${dark ? "border-white/15" : "border-forest-950/15"} grid gap-6 lg:grid-cols-12 lg:items-end`}
+      className={`mb-8 sm:mb-10 pb-6 border-b ${dark ? "border-white/15" : "border-forest-950/15"} grid gap-6 lg:grid-cols-12 lg:items-end`}
     >
       <div className="lg:col-span-8">
         {eyebrow && (

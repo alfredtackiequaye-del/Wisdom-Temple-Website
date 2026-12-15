@@ -99,7 +99,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             {/* Official Social Links */}
             <div className="pt-1">
               <div className="flex items-center space-x-2.5">
-                <a
+                {content.socialFacebook && <a
                   href={content.socialYoutube}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -108,8 +108,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   title="YouTube"
                 >
                   <Youtube className="w-4 h-4" />
-                </a>
-                <a
+                </a>}
+                {content.socialInstagram && <a
                   href={content.socialFacebook}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -118,8 +118,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   title="Facebook"
                 >
                   f
-                </a>
-                <a
+                </a>}
+                {content.socialTiktok && <a
                   href={content.socialInstagram}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -128,7 +128,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   title="Instagram"
                 >
                   ig
-                </a>
+                </a>}
                 <a
                   href={content.socialTiktok}
                   target="_blank"
@@ -259,10 +259,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
         {/* Bottom Bar: Copyright & Clean Links */}
         <div className="mt-10 pt-6 border-t border-forest-700/60 flex flex-col sm:flex-row justify-between items-center text-xs text-emerald-300 gap-3 pb-16 sm:pb-12">
-          <p>{content.footerCopyrightNotice}</p>
+          <p>© {new Date().getFullYear()} {content.footerCopyrightNotice}</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px]">
             <button onClick={() => handleNav('about', 'beliefs')} className="hover:text-white transition-colors cursor-pointer">
               Statement of Faith
+            </button>
+            <span aria-hidden="true">·</span>
+            <button onClick={() => handleNav('contact')} className="hover:text-white transition-colors cursor-pointer">
+              Privacy & data enquiries
             </button>
             <span aria-hidden="true">·</span>
             <button onClick={() => handleNav('admin')} className="hover:text-white transition-colors cursor-pointer">

@@ -82,14 +82,14 @@ export const EventsView: React.FC<EventsViewProps> = ({
   const featuredSlot = featuredEvent ? slotForEvent(featuredEvent) : null;
 
   return (
-    <div className="page-warm-bg min-h-screen text-slate-900 pb-24 overflow-x-clip">
+    <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       <section className="relative overflow-hidden bg-forest-950 text-white">
         <div className="absolute inset-0 pointer-events-none opacity-60" aria-hidden="true">
           <div className="absolute -top-40 right-[-8rem] h-[28rem] w-[28rem] rounded-full bg-gold-500/10 blur-3xl" />
           <div className="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-white/[0.03] to-transparent" />
         </div>
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-32 pb-12 sm:pt-36 sm:pb-16">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-24 pb-10 sm:pt-28 sm:pb-12">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
             <div className="lg:col-span-7">
               <p className="text-xs uppercase tracking-[0.2em] text-gold-300">Church services & special gatherings</p>
               <h1 className="mt-5 max-w-3xl font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.98] text-white">
@@ -129,7 +129,7 @@ export const EventsView: React.FC<EventsViewProps> = ({
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-20 space-y-16 sm:space-y-20">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-14 space-y-12 sm:space-y-14">
         {/* Featured programme */}
         {featuredEvent && selectedCategory === 'All' && (
           <m.section

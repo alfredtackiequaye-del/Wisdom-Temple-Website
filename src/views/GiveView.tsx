@@ -24,7 +24,7 @@ import {
 import { PageHero } from '../components/PageHero';
 interface GiveViewProps {
   onNavigate: (page: PageId) => void;
-  onSubmitGiving?: (record: Omit<GivingRecord, 'id' | 'dateSubmitted' | 'status'>) => void;
+  onSubmitGiving?: (record: Omit<GivingRecord, 'id' | 'dateSubmitted' | 'status'>) => Promise<void>;
 }
 
 export const GiveView: React.FC<GiveViewProps> = ({ onNavigate, onSubmitGiving }) => {
@@ -40,6 +40,8 @@ export const GiveView: React.FC<GiveViewProps> = ({ onNavigate, onSubmitGiving }
   const [notes, setNotes] = useState('');
   const [flyerModalOpen, setFlyerModalOpen] = useState(false);
   const [completedReceipt, setCompletedReceipt] = useState<GivingRecord | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const funds = [
     { 
@@ -64,7 +66,7 @@ export const GiveView: React.FC<GiveViewProps> = ({ onNavigate, onSubmitGiving }
     setTimeout(() => setCopiedKey(null), 2000);
   };
 
-  const handleRecordGiving = (e: React.FormEvent) => {
+  const handleRecordGiving = async (e: React.FormEvent) => {
     e.preventDefault();
     const prefix = selectedFund.substring(0, 3).toUpperCase();
     const randomCode = Math.floor(1000 + Math.random() * 9000);
@@ -82,8 +84,14 @@ export const GiveView: React.FC<GiveViewProps> = ({ onNavigate, onSubmitGiving }
       notes: notes.trim() || undefined,
     };
 
-    if (onSubmitGiving) {
-      onSubmitGiving(recordData);
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      if (onSubmitGiving) await onSubmitGiving(recordData);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'We could not log this payment. Please try again.');
+      setSubmitting(false);
+      return;
     }
 
     const receipt: GivingRecord = {
@@ -100,6 +108,7 @@ export const GiveView: React.FC<GiveViewProps> = ({ onNavigate, onSubmitGiving }
     };
 
     setCompletedReceipt(receipt);
+    setSubmitting(false);
   };
 
   const handlePrintReceipt = () => {
@@ -107,7 +116,7 @@ export const GiveView: React.FC<GiveViewProps> = ({ onNavigate, onSubmitGiving }
   };
 
   return (
-    <div className="page-warm-bg min-h-screen text-slate-900 pb-24 overflow-x-clip">
+    <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       {/* Header Banner - ICGC Deep Forest & Gold */}
       <PageHero
         image={getBanner('page_give_hero', '/assets/photos/wisdom-summit-team-red.webp')}
@@ -117,7 +126,7 @@ export const GiveView: React.FC<GiveViewProps> = ({ onNavigate, onSubmitGiving }
         text={content.givingInstructions}
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 space-y-8 sm:space-y-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-6 sm:space-y-8">
         {/* Official Giving Flyer Banner Display */}
         <div className="bg-forest-900 rounded-2xl p-5 sm:p-8 border border-white/10 shadow-xl overflow-hidden relative">
           <div className="relative z-10 flex flex-col lg:flex-row items-center gap-6 sm:gap-8 justify-between">
@@ -463,12 +472,14 @@ export const GiveView: React.FC<GiveViewProps> = ({ onNavigate, onSubmitGiving }
                   </div>
                 </div>
 
+                {submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
                 <button
                   type="submit"
+                  disabled={submitting}
                   className="w-full py-3.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider rounded-lg shadow-sm transition-colors cursor-pointer flex items-center justify-center space-x-2"
                 >
                   <Sparkles className="w-4 h-4" />
-                  <span>LOG PAYMENT & GET DIGITAL RECEIPT</span>
+                  <span>{submitting ? 'VERIFYING SUBMISSION…' : 'LOG PAYMENT & GET DIGITAL RECEIPT'}</span>
                 </button>
               </form>
             </div>

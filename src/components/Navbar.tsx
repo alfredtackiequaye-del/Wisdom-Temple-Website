@@ -41,13 +41,14 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, []);
 
   const isHome = currentPage === "home";
-  // Frosted glass: the page shows through, the menu stays readable over photos.
+  // Modern Heritage navigation: a calm cream masthead keeps the church identity
+  // readable over every page and lets the photography carry the drama.
   const frosted =
-    "bg-forest-950/95 backdrop-blur-md border-b border-white/10";
+    "bg-mist-50/95 backdrop-blur-md border-b border-forest-950/10 shadow-sm";
   const dropdownPanelClass =
-    "absolute top-full left-0 flex w-72 flex-col whitespace-normal bg-forest-950 border border-white/10 rounded-xl shadow-2xl p-1.5 mt-1 z-50";
+    "absolute top-full left-0 flex w-72 flex-col whitespace-normal bg-mist-50 border border-forest-950/10 rounded-xl shadow-2xl p-1.5 mt-1 z-50";
   const dropdownItemClass =
-    "w-full text-left px-3.5 py-2.5 rounded-lg font-sans text-sm leading-snug text-emerald-100 hover:bg-white/5 hover:text-white transition-colors";
+    "w-full text-left px-3.5 py-2.5 rounded-lg font-sans text-sm leading-snug text-forest-900 hover:bg-mist-200 transition-colors";
 
   const handleNavClick = (page: PageId, subTab?: string) => {
     onNavigate(page, subTab);
@@ -60,10 +61,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className={`z-40 w-full text-white transition-[background-color,box-shadow,border-color] duration-300 ${
+      className={`nav-light z-40 w-full text-forest-950 transition-[background-color,box-shadow,border-color] duration-300 ${
         isHome
-          ? // Clear over the home hero, frosted once the page scrolls.
-            `fixed top-0 left-0 ${scrolled || mobileMenuOpen ? frosted : "bg-transparent border-b border-transparent"}`
+          ? `fixed top-0 left-0 ${frosted}`
           : `sticky top-0 ${frosted}`
       }`}
     >
@@ -84,8 +84,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             <ICGCLogo
               size="md"
               variant="horizontal"
-              theme="dark"
-              forceWhite={true}
+              theme="light"
+              forceWhite={false}
             />
           </a>
 
@@ -373,10 +373,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="hidden xl:flex items-center space-x-2.5">
             <button
               onClick={() => handleNavClick("give")}
-              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer shadow-sm"
+              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-lg border border-forest-900 text-forest-900 hover:bg-forest-900 hover:text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
               id="nav-give-btn"
             >
-              <Heart className="w-3.5 h-3.5 fill-forest-950 text-forest-950" />
+              <Heart className="w-3.5 h-3.5" />
               <span>GIVE</span>
             </button>
           </div>
@@ -385,7 +385,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex xl:hidden items-center space-x-2">
             <button
               onClick={() => handleNavClick("give")}
-              className="px-3.5 py-1.5 rounded-md bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider flex items-center space-x-1"
+              className="px-3.5 py-1.5 rounded-md border border-forest-900 text-forest-900 font-bold text-xs uppercase tracking-wider flex items-center space-x-1"
             >
               <Heart className="w-3 h-3 fill-forest-950" />
               <span>GIVE</span>
@@ -393,7 +393,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-md text-emerald-200 hover:text-white hover:bg-forest-800 focus:outline-none cursor-pointer transition-colors"
+              className="p-2 rounded-md text-forest-900 hover:bg-mist-200 focus:outline-none cursor-pointer transition-colors"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? (

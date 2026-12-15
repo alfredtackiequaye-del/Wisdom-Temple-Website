@@ -40,9 +40,9 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
   churchEmail: "icgcwisdomtemple@gmail.com",
   officeHours: "Tuesday – Friday: 8:30 AM – 4:30 PM",
   socialYoutube: "https://www.youtube.com/@icgcwisdomtemple",
-  socialFacebook: "https://facebook.com",
-  socialInstagram: "https://instagram.com",
-  socialTiktok: "https://tiktok.com",
+  socialFacebook: "",
+  socialInstagram: "",
+  socialTiktok: "",
 
   // --- Pastoral Leadership & Pastor's Desk ---
   pastorName: "Rev. Gabriel Dela",
@@ -133,7 +133,7 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
     "Receive weekly sermon highlights, prayer focuses, and church announcements straight to your inbox.",
   footerConnectDescription:
     "Stay inspired and connected through our official media broadcasts, weekly live streams, and ministry updates.",
-  footerCopyrightNotice: "© 2026 ICGC. All rights reserved.",
+  footerCopyrightNotice: "ICGC Wisdom Temple. All rights reserved.",
 };
 
 const STORAGE_KEY = "icgc_site_content_v1";

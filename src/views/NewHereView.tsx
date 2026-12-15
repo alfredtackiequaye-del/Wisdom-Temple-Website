@@ -64,7 +64,7 @@ const FAQS = [
 
 interface NewHereViewProps {
   onNavigate: (page: PageId) => void;
-  onSubmitVisitPlan: (plan: Omit<VisitPlan, 'id' | 'dateSubmitted' | 'status'>) => void;
+  onSubmitVisitPlan: (plan: Omit<VisitPlan, 'id' | 'dateSubmitted' | 'status'>) => Promise<void>;
 }
 
 export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVisitPlan }) => {
@@ -80,6 +80,8 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
   const [specialNotes, setSpecialNotes] = useState('');
   const [planSubmitted, setPlanSubmitted] = useState(false);
   const [reservationCode, setReservationCode] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const prefersReducedMotion = useReducedMotion();
 
   // Hero photo drifts slightly slower than the page.
@@ -156,7 +158,7 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
     if (validateStep(step)) goToStep(Math.min(step + 1, 2));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (step < 2) {
       handleNext();
@@ -167,27 +169,34 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
       return;
     }
 
-    onSubmitVisitPlan({
-      fullName,
-      email: email || 'Not provided',
-      phone: phone || 'Not provided',
-      serviceDate,
-      serviceTime,
-      adultsCount,
-      childrenCount,
-      needAssistance,
-      specialNeeds: specialNotes,
-    });
-
-    setReservationCode(`WT-GUEST-${Math.floor(1000 + Math.random() * 9000)}`);
-    setPlanSubmitted(true);
-    setStep(0);
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      await onSubmitVisitPlan({
+        fullName,
+        email: email || 'Not provided',
+        phone: phone || 'Not provided',
+        serviceDate,
+        serviceTime,
+        adultsCount,
+        childrenCount,
+        needAssistance,
+        specialNeeds: specialNotes,
+      });
+      setReservationCode(`WT-GUEST-${Math.floor(1000 + Math.random() * 9000)}`);
+      setPlanSubmitted(true);
+      setStep(0);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'We could not schedule your visit. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <div className="visit-page-bg min-h-screen text-slate-900 pb-24 overflow-x-clip">
+    <div className="visit-page-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       {/* Hero: a cinematic welcome with the people who will greet you */}
-      <section ref={heroRef} className="relative isolate bg-forest-950 text-white overflow-hidden border-b border-gold-500/30 lg:min-h-[92vh] flex flex-col">
+      <section ref={heroRef} className="relative isolate bg-forest-950 text-white overflow-hidden border-b border-gold-500/30 lg:min-h-[82vh] flex flex-col">
         <m.div className="absolute -inset-y-10 inset-x-0 -z-20" style={{ y: heroBgY }}>
           <img
             src={heroBg}
@@ -209,7 +218,7 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
         <div className="absolute inset-0 -z-10 hero-grain" aria-hidden="true" />
 
         <div className="flex-1 flex items-center">
-          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid lg:grid-cols-12 gap-14 lg:gap-10 items-center">
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             <div className="lg:col-span-6 space-y-7">
               <m.p
                 initial={prefersReducedMotion ? false : { opacity: 0, x: -20 }}
@@ -312,7 +321,7 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 space-y-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 space-y-14 sm:space-y-16">
         {/* Sunday at a glance: a pinned photo that changes as you scroll through the morning */}
         <section aria-labelledby="sunday-glance">
           <SectionHeader
@@ -325,7 +334,7 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
         </section>
 
         {/* Your visit, step by step */}
-        <section aria-labelledby="visit-steps" className="pattern-band relative py-16 sm:py-20">
+        <section aria-labelledby="visit-steps" className="pattern-band relative py-12 sm:py-16">
           <SectionHeader
             tone="dark"
             id="visit-steps"
@@ -714,6 +723,7 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
                 </m.div>
               </AnimatePresence>
 
+              {submitError && <p role="alert" className="mt-4 text-sm text-red-700">{submitError}</p>}
               <div className="pt-6 flex items-center justify-between gap-3">
                 {step > 0 ? (
                   <button
@@ -727,6 +737,7 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
                 {step < 2 ? (
                   <button
                     type="submit"
+                    disabled={submitting}
                     className="px-8 py-3.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider rounded-lg shadow-sm transition-colors cursor-pointer inline-flex items-center gap-2"
                   >
                     Continue <ArrowRight className="w-4 h-4" />
@@ -734,9 +745,10 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
                 ) : (
                   <button
                     type="submit"
+                    disabled={submitting}
                     className="px-8 py-3.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider rounded-lg shadow-sm transition-colors cursor-pointer"
                   >
-                    Confirm my visit
+                    {submitting ? 'Confirming…' : 'Confirm my visit'}
                   </button>
                 )}
               </div>

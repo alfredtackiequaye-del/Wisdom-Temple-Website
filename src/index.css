@@ -1,55 +1,52 @@
 @import "tailwindcss";
 
 @theme {
-  /* "Ink & Gold" type system
-     - Display: Inter Tight, heavy and tightly set, for confident headlines.
-     - Accent:  Instrument Serif italic for the one or two words that carry
+  /* "Modern Heritage" type system
+     - Display: Source Serif 4, sturdy and highly readable at every size.
+     - Accent:  Source Serif 4 italic for the one or two words that carry
                 the meaning ("God.", "Purpose.", "waiting.").
      - Labels:  Spline Sans Mono, small caps-style labels and arrow links.
      - Body:    Inter, for long, comfortable reading. */
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Inter Tight", "Inter", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Palette. Token names are historical (forest/gold/mist) so every page
-     re-themes from here:
-     - forest = ink: warm near-blacks for dark sections and primary text
-     - gold   = marigold: the single signature accent
-     - mist   = stone: warm paper neutrals */
-  --color-forest-950: #0c0b0a;
-  --color-forest-900: #151412;
-  --color-forest-850: #1c1b18;
-  --color-forest-800: #24221f;
-  --color-forest-700: #2f2d29;
-  --color-forest-600: #45423c;
-  --color-forest-500: #5f5b54;
+  /* Existing token names are retained to re-theme the whole application.
+     forest = evergreen identity, gold = quiet sage accent, mist = cream paper. */
+  --color-forest-950: #082b24;
+  --color-forest-900: #0e3a31;
+  --color-forest-850: #13463b;
+  --color-forest-800: #195246;
+  --color-forest-700: #28685a;
+  --color-forest-600: #3f7d6e;
+  --color-forest-500: #65998c;
 
-  --color-gold-700: #7c5200;
-  --color-gold-600: #9e6c00;
-  --color-gold-500: #f0b429;
-  --color-gold-400: #f5c451;
-  --color-gold-300: #f8d27a;
-  --color-gold-200: #fbe3a6;
-  --color-gold-50: #fff8e8;
+  --color-gold-700: #315e50;
+  --color-gold-600: #477566;
+  --color-gold-500: #a9b99f;
+  --color-gold-400: #c6d0bc;
+  --color-gold-300: #dce3d5;
+  --color-gold-200: #e9ede4;
+  --color-gold-50: #f7f8f3;
 
-  --color-mist-50: #fbfaf7;
-  --color-mist-100: #f4f1eb;
-  --color-mist-200: #ebe6dd;
-  --color-mist-300: #ddd6ca;
-  --color-mist-400: #c8bfb0;
+  --color-mist-50: #fffdf8;
+  --color-mist-100: #f7f2e8;
+  --color-mist-200: #eee6d8;
+  --color-mist-300: #ded3c1;
+  --color-mist-400: #c9baa3;
 
   /* Light text on dark panels ("emerald") and body greys ("slate"),
      re-tuned to warm, neutral tones. */
-  --color-emerald-50: #f8f6f2;
-  --color-emerald-100: #ece8e1;
-  --color-emerald-200: #d9d4cb;
-  --color-emerald-300: #bfb9af;
-  --color-emerald-400: #a8a299;
-  --color-emerald-600: #5e5a53;
-  --color-emerald-700: #48453f;
-  --color-emerald-800: #35322e;
-  --color-emerald-900: #25231f;
+  --color-emerald-50: #fffdf8;
+  --color-emerald-100: #f4f0e6;
+  --color-emerald-200: #e8e4d8;
+  --color-emerald-300: #cfd9cf;
+  --color-emerald-400: #aabeb2;
+  --color-emerald-600: #5f8a7c;
+  --color-emerald-700: #3e6c5e;
+  --color-emerald-800: #245347;
+  --color-emerald-900: #123d34;
 
   --color-slate-50: #f8f7f5;
   --color-slate-100: #efede9;
@@ -67,7 +64,7 @@
   --color-whatsapp-dark: #20ba59;
 
   /* Elevation */
-  --shadow-lift: 0 18px 40px rgba(12, 11, 10, 0.16);
+  --shadow-lift: 0 18px 40px rgba(8, 43, 36, 0.14);
 }
 
 /* Custom scrollbar and smooth scrolling */
@@ -76,14 +73,16 @@ html {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: #f2eee8;
+  background: #f7f2e8;
 }
 
 body {
   font-family: var(--font-sans);
-  color: #171614;
-  background: #f2eee8;
+  color: #18352e;
+  background: #f7f2e8;
   font-feature-settings: "ss01", "cv11";
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 img {
@@ -134,7 +133,7 @@ textarea {
 
 :where(button, a) {
   touch-action: manipulation;
-  -webkit-tap-highlight-color: rgba(240, 180, 41, 0.25);
+  -webkit-tap-highlight-color: rgba(14, 58, 49, 0.2);
 }
 
 :where(h1, h2, h3, h4, h5, h6)[id] {
@@ -153,12 +152,12 @@ textarea:disabled {
 /* Typography system (unlayered, so it wins over Tailwind utilities)   */
 /* ================================================================== */
 
-/* Headlines: heavy, tightly set Inter Tight. */
+/* Headlines: calm editorial serif, paired with a practical sans-serif body. */
 .font-serif-title,
 .font-display {
   font-family: var(--font-display) !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.03em;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em;
 }
 
 h1.font-serif-title,
@@ -173,8 +172,8 @@ h3.font-serif-title,
 h4.font-serif-title,
 p.font-serif-title,
 span.font-serif-title {
-  font-weight: 700 !important;
-  letter-spacing: -0.02em;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em;
   line-height: 1.2;
 }
 
@@ -208,8 +207,25 @@ span.font-serif-title {
   font-size: 12px;
 }
 
-/* Primary buttons are pills. Exact class tokens only, so tinted panels
-   and option cards keep their shape. */
+/* Public-facing copy should remain comfortable on phones and large screens.
+   A number of legacy views used 12px body copy; lift it without changing the
+   intentionally compact mono labels. */
+.page-warm-bg .text-xs,
+.visit-page-bg .text-xs {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 1rem !important;
+    line-height: 1.5;
+  }
+}
+
+/* Primary actions use restrained, architectural corners. */
 @layer base {
   :where(:is(a, button):is(
       [class~="bg-gold-400"],
@@ -218,12 +234,12 @@ span.font-serif-title {
       [class~="bg-forest-950"],
       [class~="bg-whatsapp"]
     )) {
-    border-radius: 999px;
+    border-radius: 0.45rem;
   }
 }
 
 ::selection {
-  background: rgba(240, 180, 41, 0.35);
+  background: rgba(169, 185, 159, 0.55);
   color: var(--color-forest-950);
 }
 
@@ -241,6 +257,18 @@ span.font-serif-title {
 
 .premium-hero {
   background: var(--color-forest-950);
+}
+
+/* The public masthead is intentionally light; these scoped rules neutralize
+   legacy dark-navigation utilities without affecting the mobile drawer. */
+.nav-light > div nav > button,
+.nav-light > div nav > div > button {
+  color: var(--color-forest-900);
+}
+
+.nav-light > div nav > button:hover,
+.nav-light > div nav > div > button:hover {
+  color: var(--color-forest-700);
 }
 
 .hero-content-column {
@@ -271,13 +299,13 @@ span.font-serif-title {
 }
 
 .cinematic-panel {
-  background: #fbfaf7;
+  background: #fffdf8;
   border: 0;
   box-shadow: none;
 }
 
 .premium-card {
-  background: #fbfaf7;
+  background: #fffdf8;
   border: 1px solid rgba(23, 22, 20, 0.08);
   box-shadow: none;
 }
@@ -288,9 +316,57 @@ span.font-serif-title {
 }
 
 .premium-panel {
-  background: #fbfaf7;
+  background: #fffdf8;
   border: 1px solid rgba(23, 22, 20, 0.08);
   box-shadow: none;
+}
+
+/* Quiet depth and movement shared by inner pages. The effect is limited to
+   interactive content surfaces so forms and long reading areas stay calm. */
+.page-warm-bg .bg-white:has(a, button),
+.visit-page-bg .bg-white:has(a, button),
+.premium-card,
+.editorial-card {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease,
+    border-color 260ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .page-warm-bg .bg-white:has(a, button):hover,
+  .visit-page-bg .bg-white:has(a, button):hover,
+  .premium-card:hover,
+  .editorial-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--color-forest-700) 28%, transparent);
+    box-shadow: 0 20px 42px rgba(8, 43, 36, 0.1);
+  }
+
+  .page-warm-bg .bg-white:has(a, button):hover img,
+  .visit-page-bg .bg-white:has(a, button):hover img,
+  .editorial-card:hover img {
+    transform: scale(1.025);
+  }
+}
+
+.page-warm-bg .bg-white img,
+.visit-page-bg .bg-white img,
+.editorial-card img {
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-warm-bg .bg-white:has(a, button),
+  .visit-page-bg .bg-white:has(a, button),
+  .premium-card,
+  .editorial-card,
+  .page-warm-bg .bg-white img,
+  .visit-page-bg .bg-white img,
+  .editorial-card img {
+    transition: none;
+    transform: none !important;
+  }
 }
 
 .glass-chip {
@@ -309,7 +385,7 @@ span.font-serif-title {
 }
 
 .border-icgc-gold-subtle {
-  border-color: rgba(240, 180, 41, 0.3);
+  border-color: rgba(169, 185, 159, 0.4);
 }
 
 .text-icgc-gold-accent {
@@ -412,7 +488,7 @@ span.font-serif-title {
 
 .visit-page-bg,
 .page-warm-bg {
-  background: #f2eee8;
+  background: #f7f2e8;
 }
 
 /* Fine film grain so large dark areas don't look like a flat fill. */

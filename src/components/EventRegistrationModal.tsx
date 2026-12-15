@@ -5,7 +5,7 @@ import { X, Calendar, MapPin, CheckCircle2, Ticket, Copy, Check } from 'lucide-r
 interface EventRegistrationModalProps {
   event: ChurchEvent | null;
   onClose: () => void;
-  onRegister: (registration: EventRegistration) => void;
+  onRegister: (registration: EventRegistration) => Promise<void>;
 }
 
 export const EventRegistrationModal: React.FC<EventRegistrationModalProps> = ({ event, onClose, onRegister }) => {
@@ -15,10 +15,12 @@ export const EventRegistrationModal: React.FC<EventRegistrationModalProps> = ({ 
   const [attendeesCount, setAttendeesCount] = useState(1);
   const [confirmedRegistration, setConfirmedRegistration] = useState<EventRegistration | null>(null);
   const [copiedCode, setCopiedCode] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   if (!event) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName.trim() || !email.trim()) return;
 
@@ -35,8 +37,16 @@ export const EventRegistrationModal: React.FC<EventRegistrationModalProps> = ({ 
       dateRegistered: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
     };
 
-    onRegister(newReg);
-    setConfirmedRegistration(newReg);
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      await onRegister(newReg);
+      setConfirmedRegistration(newReg);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Registration was not completed. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleCopyCode = (code: string) => {
@@ -207,12 +217,14 @@ export const EventRegistrationModal: React.FC<EventRegistrationModalProps> = ({ 
                 </select>
               </div>
 
+              {submitError && <p role="alert" className="text-sm text-red-300">{submitError}</p>}
               <div className="pt-2">
                 <button
                   type="submit"
+                  disabled={submitting}
                   className="w-full py-3.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider rounded-lg shadow-sm transition-colors cursor-pointer"
                 >
-                  CONFIRM FREE REGISTRATION
+                  {submitting ? 'CONFIRMING…' : 'CONFIRM FREE REGISTRATION'}
                 </button>
                 <p className="text-[11px] text-center text-emerald-200/70 mt-2">
                   Admission is free. Registration helps our ushering and protocol team prepare seating.

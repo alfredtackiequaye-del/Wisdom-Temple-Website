@@ -117,6 +117,12 @@ const submitServerRecord = (collection: string, record: unknown) => {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(record),
+  }).then(async (response) => {
+    if (!response.ok) {
+      const payload = await response.json().catch(() => null);
+      throw new Error(payload?.error || "We could not confirm your submission. Please try again.");
+    }
+    return response;
   });
 };
 
@@ -231,11 +237,17 @@ export default function App() {
   // State Collections for Interactive Church Features
   // Unfilled "[SPEAKER NAME]"-style placeholders never reach visitors.
   const [sermons] = useState<Sermon[]>(() =>
-    INITIAL_SERMONS.map((sermon) =>
+    INITIAL_SERMONS
+      .filter((sermon) => !sermon.videoEmbedUrl?.includes("dQw4w9WgXcQ"))
+      .map((sermon) => ({
+        ...sermon,
+        audioUrl: sermon.audioUrl?.includes("soundhelix.com") ? undefined : sermon.audioUrl,
+      }))
+      .map((sermon) =>
       /^\[.*\]$/.test(sermon.speaker.trim())
         ? { ...sermon, speaker: "ICGC WISDOM TEMPLE" }
         : sermon,
-    ),
+      ),
   );
   const [events, setEvents] = useState<ChurchEvent[]>(INITIAL_EVENTS);
   const { content: siteContent } = useSiteContent();
@@ -459,15 +471,15 @@ export default function App() {
   };
 
   // Submissions Handlers
-  const handleRegisterEventSubmit = (reg: EventRegistration) => {
+  const handleRegisterEventSubmit = async (reg: EventRegistration) => {
+    await submitServerRecord("eventRegistrations", reg);
     setEventRegistrations((prev) => [reg, ...prev]);
-    void submitServerRecord("eventRegistrations", reg);
     showToast(
       `Pass issued for ${reg.fullName}! Pass code: ${reg.registrationCode}`,
     );
   };
 
-  const handleGivingSubmit = (
+  const handleGivingSubmit = async (
     record: Omit<GivingRecord, "id" | "dateSubmitted" | "status">,
   ) => {
     const newRecord: GivingRecord = {
@@ -480,12 +492,12 @@ export default function App() {
       }),
       status: "pending-verification",
     };
+    await submitServerRecord("givingRecords", newRecord);
     setGivingRecords((prev) => [newRecord, ...prev]);
-    void submitServerRecord("givingRecords", newRecord);
     showToast(`Giving logged with reference ${newRecord.referenceCode}`);
   };
 
-  const handlePrayerSubmit = (
+  const handlePrayerSubmit = async (
     req: Omit<PrayerRequest, "id" | "dateSubmitted" | "status">,
   ) => {
     const newReq: PrayerRequest = {
@@ -498,12 +510,12 @@ export default function App() {
       }),
       status: "new",
     };
+    await submitServerRecord("prayerRequests", newReq);
     setPrayerRequests((prev) => [newReq, ...prev]);
-    void submitServerRecord("prayerRequests", newReq);
     showToast("Your prayer request has been placed on the altar.");
   };
 
-  const handleVisitPlanSubmit = (
+  const handleVisitPlanSubmit = async (
     plan: Omit<VisitPlan, "id" | "dateSubmitted" | "status">,
   ) => {
     const newPlan: VisitPlan = {
@@ -516,14 +528,14 @@ export default function App() {
       }),
       status: "planned",
     };
+    await submitServerRecord("visitPlans", newPlan);
     setVisitPlans((prev) => [newPlan, ...prev]);
-    void submitServerRecord("visitPlans", newPlan);
     showToast(
       "Your visit has been scheduled! Our host team will meet you.",
     );
   };
 
-  const handleContactSubmit = (
+  const handleContactSubmit = async (
     msg: Omit<ContactMessage, "id" | "dateSubmitted" | "status">,
   ) => {
     const newMsg: ContactMessage = {
@@ -536,8 +548,8 @@ export default function App() {
       }),
       status: "unread",
     };
+    await submitServerRecord("contactMessages", newMsg);
     setContactMessages((prev) => [newMsg, ...prev]);
-    void submitServerRecord("contactMessages", newMsg);
     showToast("Your message was sent to the church office.");
   };
 

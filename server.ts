@@ -98,6 +98,16 @@ async function start() {
       message: { error: "Too many sign-in attempts. Please wait 15 minutes and try again." },
     }),
   );
+  app.use(
+    "/api/records",
+    rateLimit({
+      windowMs: 60 * 60 * 1000,
+      limit: 30,
+      standardHeaders: true,
+      legacyHeaders: false,
+      message: { error: "Too many submissions from this connection. Please wait and try again." },
+    }),
+  );
   app.post("/api/admin/login", loginAdmin);
   app.post("/api/admin/logout", logoutAdmin);
   app.get("/api/admin/session", requireAdmin, getAdminSession);

@@ -102,11 +102,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
   return (
     <div className="space-y-0 text-slate-900">
       {/* ========================================================================= */}
-      {/* 1. HERO SECTION - Bold, minimal, full-bleed (Legacy Hills Church style) */}
+      {/* 1. HERO SECTION - Modern Heritage: worship image, editorial type, cream welcome band */}
       {/* ========================================================================= */}
       <section
         ref={heroRef}
-        className="premium-hero relative min-h-[92vh] flex flex-col justify-end overflow-hidden pt-28 sm:pt-36 pb-12 sm:pb-16"
+        className="premium-hero relative min-h-[84vh] flex flex-col justify-end overflow-hidden pt-28 sm:pt-32 pb-7 sm:pb-9"
         id="hero-section"
       >
         <m.div className="absolute inset-0 z-0 overflow-hidden" style={{ y: heroImageY }}>
@@ -145,14 +145,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
               referrerPolicy="no-referrer"
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-b from-forest-950/50 via-forest-950/30 to-forest-950 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-forest-950/70 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-forest-950/35 via-forest-950/20 to-forest-950/80 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-forest-950/75 via-forest-950/10 to-transparent pointer-events-none" />
         </m.div>
 
         <div className="hero-content-column relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <h1
             aria-label={content.heroHeadline}
-            className="max-w-5xl text-[3.4rem] sm:text-7xl lg:text-[7.4rem] leading-[0.92] text-white font-display"
+            className="max-w-4xl text-[3.25rem] sm:text-7xl lg:text-[6.4rem] leading-[0.92] text-white font-display text-shadow-title"
           >
             <span aria-hidden="true">
               {heroWords.map((word, i) => (
@@ -171,7 +171,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   }}
                   // The word that closes each sentence carries the meaning.
                   className={`inline-block mr-[0.2em] last:mr-0 ${
-                    /[.!]$/.test(word) ? "text-gold-400 pr-[0.04em]" : ""
+                    /[.!]$/.test(word) ? "text-mist-200 pr-[0.04em]" : ""
                   }`}
                 >
                   {word}
@@ -184,9 +184,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.6, ease: EASE_OUT }}
-            className="mt-10 sm:mt-14 pt-8 border-t border-white/20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end"
+            className="mt-9 sm:mt-12 bg-mist-50 text-forest-950 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center px-6 py-6 sm:px-8 sm:py-7 shadow-lift"
           >
-            <p className="lg:col-span-4 text-lg text-emerald-50/90 leading-relaxed">
+            <p className="lg:col-span-4 text-base sm:text-lg text-slate-700 leading-relaxed lg:border-r lg:border-forest-950/15 lg:pr-8">
               {content.heroSubtitle}
             </p>
 
@@ -196,10 +196,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 { label: content.midweekServiceDay, time: content.midweekServiceTime },
               ].map((service) => (
                 <div key={service.label}>
-                  <dt className="text-xs uppercase tracking-wider text-gold-300">
+                  <dt className="text-xs uppercase tracking-wider text-forest-700">
                     {service.label}
                   </dt>
-                  <dd className="mt-1.5 font-display text-3xl sm:text-4xl text-white">
+                  <dd className="mt-1.5 font-display text-3xl sm:text-4xl text-forest-950">
                     {service.time}
                   </dd>
                 </div>
@@ -209,15 +209,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <div className="lg:col-span-4 flex flex-wrap lg:justify-end items-center gap-x-6 gap-y-4">
               <button
                 onClick={() => onNavigate("new-here")}
-                className="px-8 py-4 bg-gold-500 hover:bg-gold-400 text-forest-950 font-semibold text-base transition-colors cursor-pointer"
+                className="px-8 py-4 bg-forest-900 hover:bg-forest-800 text-white font-semibold text-base transition-colors cursor-pointer"
               >
                 {content.heroButtonPrimary}
               </button>
               <button
-                onClick={() => onNavigate("events")}
-                className="arrow-link text-white hover:text-gold-300 transition-colors cursor-pointer"
+                onClick={() => onNavigate("watch-listen")}
+                className="arrow-link text-forest-900 hover:text-forest-700 transition-colors cursor-pointer"
               >
-                {content.heroButtonSecondary}
+                Watch latest message
               </button>
             </div>
           </m.div>
@@ -227,7 +227,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* ========================================================================= */}
       {/* 2. MODULAR EXPERIENCE ROW - Inspired by connection-rincon.com */}
       {/* ========================================================================= */}
-      <section id="experience-row" className="py-20 sm:py-28">
+      <section id="experience-row" className="py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow={content.experienceSectionBadge}
@@ -302,7 +302,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* ========================================================================= */}
       {latestSermon && (
         <section
-          className="py-20 sm:py-28 bg-forest-950 text-white"
+          className="py-14 sm:py-20 bg-forest-950 text-white"
           id="latest-message"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -436,7 +436,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* ========================================================================= */}
       {/* 6. UPCOMING EVENTS GRID */}
       {/* ========================================================================= */}
-      <section className="py-20 sm:py-28" id="upcoming-events">
+      <section className="py-14 sm:py-20" id="upcoming-events">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Gather, worship & grow"
@@ -489,7 +489,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* ========================================================================= */}
       {/* SCRIPTURE BAND - a pause between sections */}
       {/* ========================================================================= */}
-      <section className="relative isolate overflow-hidden bg-forest-950 py-28 sm:py-40 text-white">
+      <section className="relative isolate overflow-hidden bg-forest-950 py-20 sm:py-28 text-white">
         <img
           src="/assets/photos/wisdom-summit-team-lineup.webp"
           alt=""
@@ -513,7 +513,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* ========================================================================= */}
       {publishedTestimonies.length > 0 && (
         <section
-          className="py-20 sm:py-28 bg-mist-100"
+          className="py-14 sm:py-20 bg-mist-100"
           id="testimonies"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

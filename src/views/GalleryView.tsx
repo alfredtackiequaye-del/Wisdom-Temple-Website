@@ -123,7 +123,7 @@ export const GalleryView: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-mist-50 text-forest-950 pb-20">
+    <div className="min-h-screen bg-mist-50 text-forest-950 pb-16">
       <section className="relative isolate overflow-hidden bg-forest-950 text-white">
         <div className="absolute inset-0 -z-10 pointer-events-none">
           <img
@@ -140,7 +140,7 @@ export const GalleryView: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-r from-forest-950 via-forest-950/90 to-forest-950/55" />
           <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-forest-950/25" />
         </div>
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-32 pb-14 sm:pt-40 sm:pb-20">
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-24 pb-10 sm:pt-28 sm:pb-14">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">
               Life at ICGC Wisdom Temple
@@ -185,7 +185,7 @@ const AlbumGrid: React.FC<{
   error: boolean;
   onOpen: (albumId: string) => void;
 }> = ({ albums, error, onOpen }) => (
-  <section className="pb-20 pt-12 sm:pt-16">
+  <section className="pb-16 pt-8 sm:pt-12">
     <m.div {...reveal()} className="mb-7 flex flex-col gap-3 border-b border-mist-300 pb-6 sm:mb-9 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-700">Program collections</p>

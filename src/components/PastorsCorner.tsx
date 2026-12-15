@@ -58,8 +58,8 @@ export const PastorsCorner: React.FC<PastorsCornerProps> = ({
   const activePastorImage = getBanner('pastoral_couple', pastorImage);
 
   return (
-    <section className="py-20 sm:py-28 bg-white border-b border-mist-200" id="pastors-corner">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+    <section className="py-14 sm:py-20 bg-white border-b border-mist-200" id="pastors-corner">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <m.div {...reveal()} className="lg:col-span-5">
           <img
             src={activePastorImage}

@@ -15,7 +15,7 @@ import {
 import { PageHero } from '../components/PageHero';
 interface PrayerRequestViewProps {
   onNavigate: (page: PageId) => void;
-  onSubmitPrayerRequest: (request: Omit<PrayerRequest, 'id' | 'dateSubmitted' | 'status'>) => void;
+  onSubmitPrayerRequest: (request: Omit<PrayerRequest, 'id' | 'dateSubmitted' | 'status'>) => Promise<void>;
 }
 
 export const PrayerRequestView: React.FC<PrayerRequestViewProps> = ({
@@ -32,6 +32,8 @@ export const PrayerRequestView: React.FC<PrayerRequestViewProps> = ({
   const [wantsFollowup, setWantsFollowup] = useState(true);
   const [submittedCode, setSubmittedCode] = useState<string | null>(null);
   const [copiedCode, setCopiedCode] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const categories = [
     'Healing & Health',
@@ -44,24 +46,31 @@ export const PrayerRequestView: React.FC<PrayerRequestViewProps> = ({
     'Other Petition',
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!requestText.trim()) return;
 
     const randomCode = Math.floor(1000 + Math.random() * 9000);
     const code = `WT-ALTAR-${randomCode}`;
 
-    onSubmitPrayerRequest({
-      fullName: fullName.trim() ? fullName : 'Anonymous Intercession',
-      phone: phone || 'Confidential',
-      email: email || 'Confidential',
-      category,
-      requestText,
-      isConfidential,
-      wantsFollowup,
-    });
-
-    setSubmittedCode(code);
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      await onSubmitPrayerRequest({
+        fullName: fullName.trim() ? fullName : 'Anonymous Intercession',
+        phone: phone || 'Confidential',
+        email: email || 'Confidential',
+        category,
+        requestText,
+        isConfidential,
+        wantsFollowup,
+      });
+      setSubmittedCode(code);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Your request was not delivered. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleCopyCode = () => {
@@ -73,7 +82,7 @@ export const PrayerRequestView: React.FC<PrayerRequestViewProps> = ({
   };
 
   return (
-    <div className="page-warm-bg min-h-screen text-slate-900 pb-24 overflow-x-clip">
+    <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       {/* Header Banner - ICGC Forest & Gold */}
       <PageHero
         image={getBanner('page_prayer_hero', '/assets/optimized/open_bible.webp')}
@@ -83,7 +92,7 @@ export const PrayerRequestView: React.FC<PrayerRequestViewProps> = ({
         text={`"The effectual fervent prayer of a righteous man availeth much." You do not walk alone. Our pastors and Secret Place intercessors stand with you in faith.`}
       />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 space-y-8 sm:space-y-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-6 sm:space-y-8">
         {/* Pastoral Assurance Card */}
         <div className="bg-white rounded-3xl p-5 sm:p-8 border border-mist-300 shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
           <div className="w-12 sm:w-14 h-12 sm:h-14 rounded-2xl bg-mist-100 text-forest-700 border border-mist-400 flex items-center justify-center shrink-0">
@@ -249,13 +258,15 @@ export const PrayerRequestView: React.FC<PrayerRequestViewProps> = ({
                 </label>
               </div>
 
+              {submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
               <div className="pt-2">
                 <button
                   type="submit"
+                  disabled={submitting}
                   className="w-full py-3.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider rounded-lg shadow-sm transition-colors cursor-pointer flex items-center justify-center space-x-2"
                 >
                   <Send className="w-4 h-4" />
-                  <span>PLACE PETITION ON THE ALTAR</span>
+                  <span>{submitting ? 'DELIVERING REQUEST…' : 'PLACE PETITION ON THE ALTAR'}</span>
                 </button>
               </div>
             </form>

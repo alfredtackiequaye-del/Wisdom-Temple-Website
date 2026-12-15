@@ -50,7 +50,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
   }, [initialSubTab]);
 
   return (
-    <div className="bg-mist-50 min-h-screen text-slate-900 pb-24 overflow-x-clip">
+    <div className="bg-mist-50 min-h-screen text-slate-900 pb-16 overflow-x-clip">
       {/* Page Header Banner - ICGC Forest & Gold */}
       <PageHero
         image={getBanner('page_about_hero', '/assets/photos/wisdom-summit-team-red.webp')}
@@ -93,10 +93,10 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
       </div>
 
       {/* Main Content Area */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12">
         {/* Tab 1: Who We Are */}
         {activeTab === 'who-we-are' && (
-          <div className="space-y-20 sm:space-y-24 animate-in fade-in duration-150">
+          <div className="space-y-14 sm:space-y-16 animate-in fade-in duration-150">
             {/* Intro: editorial two-column with an overlapping photo pair */}
             <div className="grid lg:grid-cols-12 gap-12 items-center">
               <m.div {...reveal()} className="lg:col-span-6 space-y-6">
@@ -209,7 +209,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
             </div>
 
             {/* Worship times on a patterned band */}
-            <section aria-labelledby="join-worship" className="pattern-band relative py-16 sm:py-20">
+            <section aria-labelledby="join-worship" className="pattern-band relative py-12 sm:py-16">
               <m.div {...reveal()} className="text-center max-w-2xl mx-auto mb-10 space-y-3">
                 <span className="text-[11px] font-semibold text-gold-300 uppercase tracking-[0.22em]">Worship with us</span>
                 <h3 id="join-worship" className="text-3xl sm:text-4xl text-white font-serif-title">Join us for worship</h3>
@@ -286,7 +286,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
 
         {/* Tab 2: Vision & Mission */}
         {activeTab === 'vision-mission' && (
-          <div className="space-y-20 sm:space-y-24 animate-in fade-in duration-150">
+          <div className="space-y-14 sm:space-y-16 animate-in fade-in duration-150">
             <TabIntro
               eyebrow="Our ICGC identity"
               title="Vision, mission and philosophy"
@@ -294,7 +294,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
             />
 
             {/* Vision and mission on a patterned band */}
-            <section aria-label="Vision and mission" className="pattern-band relative py-16 sm:py-20">
+            <section aria-label="Vision and mission" className="pattern-band relative py-12 sm:py-16">
               <m.div {...staggerContainer(0.18)} className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
                 {[
                   { icon: Compass, label: 'Our vision', title: content.aboutVisionTitle, text: content.aboutVisionText },
@@ -355,7 +355,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
 
         {/* Tab 3: Beliefs */}
         {activeTab === 'beliefs' && (
-          <div className="space-y-20 sm:space-y-24 animate-in fade-in duration-150">
+          <div className="space-y-14 sm:space-y-16 animate-in fade-in duration-150">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
               {/* Pinned introduction */}
               <m.div {...reveal()} className="lg:col-span-5 lg:sticky lg:top-44 space-y-6">
@@ -410,7 +410,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
 
         {/* Tab 4: Leadership */}
         {activeTab === 'leadership' && (
-          <div className="space-y-20 sm:space-y-24 animate-in fade-in duration-150">
+          <div className="space-y-14 sm:space-y-16 animate-in fade-in duration-150">
             <TabIntro
               eyebrow="Spiritual oversight"
               title="Our pastoral leadership"
@@ -562,7 +562,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
 
         {/* Tab 5: Story & Heritage */}
         {activeTab === 'story' && (
-          <div className="space-y-20 sm:space-y-24 animate-in fade-in duration-150">
+          <div className="space-y-14 sm:space-y-16 animate-in fade-in duration-150">
             <TabIntro
               eyebrow="Our journey of faith"
               title={content.heritageStoryHeadline}

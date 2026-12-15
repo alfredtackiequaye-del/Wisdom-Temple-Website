@@ -16,7 +16,7 @@ import {
 import { PageHero } from '../components/PageHero';
 interface ContactViewProps {
   onNavigate: (page: PageId) => void;
-  onSubmitContactMessage: (msg: Omit<ContactMessage, 'id' | 'dateSubmitted' | 'status'>) => void;
+  onSubmitContactMessage: (msg: Omit<ContactMessage, 'id' | 'dateSubmitted' | 'status'>) => Promise<void>;
 }
 
 export const ContactView: React.FC<ContactViewProps> = ({
@@ -31,24 +31,33 @@ export const ContactView: React.FC<ContactViewProps> = ({
   const [subject, setSubject] = useState('General Inquiry');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName.trim() || !message.trim()) return;
 
-    onSubmitContactMessage({
-      fullName,
-      email: email || 'Not provided',
-      phone: phone || 'Not provided',
-      subject,
-      message,
-    });
-
-    setSubmitted(true);
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      await onSubmitContactMessage({
+        fullName,
+        email: email || 'Not provided',
+        phone: phone || 'Not provided',
+        subject,
+        message,
+      });
+      setSubmitted(true);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Your message was not sent. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <div className="page-warm-bg min-h-screen text-slate-900 pb-24 overflow-x-clip">
+    <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       {/* Header Banner - ICGC Forest & Gold */}
       <PageHero
         image={getBanner('page_contact_hero', '/assets/photos/wisdom-summit-sisters.webp')}
@@ -58,7 +67,7 @@ export const ContactView: React.FC<ContactViewProps> = ({
         text="Have questions, counseling requests, or administrative inquiries? We would love to hear from you."
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12 space-y-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Contact Details & Church Info */}
           <div className="lg:col-span-5 space-y-6">
@@ -254,13 +263,15 @@ export const ContactView: React.FC<ContactViewProps> = ({
                   />
                 </div>
 
+                {submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
                 <div className="pt-2">
                   <button
                     type="submit"
+                    disabled={submitting}
                     className="w-full py-3.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider rounded-lg shadow-sm transition-colors cursor-pointer flex items-center justify-center space-x-2"
                   >
                     <Send className="w-4 h-4" />
-                    <span>SEND MESSAGE TO OFFICE</span>
+                    <span>{submitting ? 'SENDING…' : 'SEND MESSAGE TO OFFICE'}</span>
                   </button>
                 </div>
               </form>

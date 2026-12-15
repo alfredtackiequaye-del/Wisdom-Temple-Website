@@ -42,11 +42,11 @@ export const ScrollStory: React.FC<ScrollStoryProps> = ({ steps, stickyTop = "to
   const current = steps[Math.min(active, steps.length - 1)];
 
   return (
-    <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 max-w-6xl mx-auto">
+    <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 max-w-6xl mx-auto">
       {/* Pinned photo (desktop only) */}
       <div className="hidden lg:block">
         <div
-          className={`sticky ${stickyTop} h-[min(32rem,70vh)] rounded-3xl overflow-hidden shadow-lift border border-gold-500/30 bg-forest-900`}
+          className={`sticky ${stickyTop} h-[min(28rem,60vh)] rounded-3xl overflow-hidden shadow-lift border border-gold-500/30 bg-forest-900`}
         >
           {steps.map((step, i) => (
             <img
@@ -92,7 +92,7 @@ export const ScrollStory: React.FC<ScrollStoryProps> = ({ steps, stickyTop = "to
                 refs.current[i] = el;
               }}
               data-index={i}
-              className="lg:min-h-[28rem] lg:flex lg:flex-col lg:justify-center"
+              className="lg:min-h-[24rem] lg:flex lg:flex-col lg:justify-center"
             >
               {/* Phones and tablets: the photo sits above its step (the wrapper hides it on desktop). */}
               <div className="lg:hidden mb-5">

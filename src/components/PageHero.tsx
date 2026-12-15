@@ -50,7 +50,7 @@ export const PageHero: React.FC<PageHeroProps> = ({
   });
 
   return (
-    <section className="relative isolate overflow-hidden bg-forest-950 text-white min-h-[62vh] flex flex-col justify-end pt-32 pb-12 sm:pb-16">
+    <section className="relative isolate overflow-hidden bg-forest-950 text-white min-h-[54vh] flex flex-col justify-end pt-24 pb-10 sm:pb-12">
       <div className="absolute inset-0 -z-10">
         <img
           src={image}
@@ -76,7 +76,7 @@ export const PageHero: React.FC<PageHeroProps> = ({
         {(text || children) && (
           <m.div
             {...rise(0.2)}
-            className="mt-10 pt-7 border-t border-white/20 grid gap-6 lg:grid-cols-12 lg:items-end"
+            className="mt-8 pt-6 border-t border-white/20 grid gap-5 lg:grid-cols-12 lg:items-end"
           >
             {text && (
               <p className="lg:col-span-7 text-lg text-emerald-50/90 leading-relaxed">{text}</p>

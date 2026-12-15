@@ -107,6 +107,14 @@ export async function createPublicRecord(req: Request, res: Response) {
     return;
   }
 
+  const oversizedField = Object.entries(payload).find(
+    ([, value]) => typeof value === "string" && value.length > 5000,
+  );
+  if (oversizedField) {
+    res.status(400).json({ error: `Field is too long: ${oversizedField[0]}.` });
+    return;
+  }
+
   const store = await readStore();
   const record = {
     ...payload,

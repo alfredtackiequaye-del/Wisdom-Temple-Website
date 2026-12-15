@@ -63,7 +63,7 @@ export const GrowView: React.FC<GrowViewProps> = ({ onNavigate }) => {
   ];
 
   return (
-    <div className="page-warm-bg min-h-screen text-slate-900 pb-24 overflow-x-clip">
+    <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       <PageHero
         image={getBanner('page_grow_hero', '/assets/optimized/open_bible.webp')}
         imagePosition="center 40%"
@@ -72,7 +72,7 @@ export const GrowView: React.FC<GrowViewProps> = ({ onNavigate }) => {
         text={`"Grow in the grace and knowledge of our Lord and Savior Jesus Christ." Equipping every believer with sound doctrine, fervent prayer, and daily fellowship with God.`}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 space-y-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-14">
         {/* Daily devotional */}
         <m.section
           {...reveal()}
@@ -125,7 +125,7 @@ export const GrowView: React.FC<GrowViewProps> = ({ onNavigate }) => {
         </m.section>
 
         {/* Growth tracks on a patterned band */}
-        <section aria-labelledby="tracks-heading" className="pattern-band relative py-16 sm:py-20">
+        <section aria-labelledby="tracks-heading" className="pattern-band relative py-12 sm:py-16">
           <SectionHeader
             tone="dark"
             id="tracks-heading"
@@ -247,7 +247,7 @@ export const GrowView: React.FC<GrowViewProps> = ({ onNavigate }) => {
         </m.section>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
         <ClosingInvite onNavigate={onNavigate} />
       </div>
     </div>

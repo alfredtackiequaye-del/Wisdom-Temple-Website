@@ -120,7 +120,7 @@ export const MinistriesView: React.FC<MinistriesViewProps> = ({
   const whatsappHref = `https://wa.me/233${CHURCH_INFO.whatsapp.replace(/^0/, '')}?text=${encodeURIComponent('Hello Wisdom Temple, I would like help finding the right ministry for me.')}`;
 
   return (
-    <div className="page-warm-bg min-h-screen text-slate-900 pb-24 overflow-x-clip">
+    <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       {/* Header Banner - ICGC Forest & Gold */}
       <PageHero
         image={getBanner('page_ministries_hero', '/assets/photos/wisdom-summit-team-lineup.webp')}
@@ -130,7 +130,7 @@ export const MinistriesView: React.FC<MinistriesViewProps> = ({
         text="Every member has a calling. Find your family, sharpen your talents, and impact society through our vibrant ministry departments."
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 space-y-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-14">
         {/* Three visitor-centred pathways */}
         <section aria-labelledby="pathways-heading" className="space-y-8">
           <m.div {...reveal()} className="max-w-3xl">
@@ -169,7 +169,7 @@ export const MinistriesView: React.FC<MinistriesViewProps> = ({
         </section>
 
         {/* Ministries grouped by visitor goal */}
-        <div className="space-y-20" aria-live="polite">
+        <div className="space-y-14" aria-live="polite">
           {PATHWAYS.map((pathway) => {
             const sectionMinistries = filteredMinistries.filter((ministry) => pathway.ministryIds.includes(ministry.id));
             if (!sectionMinistries.length) return null;
@@ -224,7 +224,7 @@ export const MinistriesView: React.FC<MinistriesViewProps> = ({
         </div>
 
         {/* Not sure where to start? */}
-        <section aria-labelledby="start-heading" className="pattern-band relative py-16 sm:py-20">
+        <section aria-labelledby="start-heading" className="pattern-band relative py-12 sm:py-16">
           <m.div {...reveal()} className="text-center max-w-2xl mx-auto space-y-4">
             <span className="text-[11px] font-semibold text-gold-300 uppercase tracking-[0.22em]">Not sure where to start?</span>
             <h2 id="start-heading" className="text-3xl sm:text-4xl text-white font-serif-title">Let us help you find your people</h2>
@@ -349,7 +349,7 @@ export const MinistriesView: React.FC<MinistriesViewProps> = ({
         </div>
       )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
       </div>
     </div>
   );

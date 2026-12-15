@@ -48,11 +48,11 @@ export const CHURCH_INFO = {
     },
   },
   social: {
-    facebook: "https://facebook.com",
-    instagram: "https://instagram.com",
+    facebook: "",
+    instagram: "",
     youtube: "https://www.youtube.com/@icgcwisdomtemple",
-    tiktok: "https://tiktok.com",
-    x: "https://x.com",
+    tiktok: "",
+    x: "",
   },
   paymentPlaceholders: {
     mtnMoMo: "0555577099",

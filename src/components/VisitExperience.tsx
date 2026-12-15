@@ -84,7 +84,7 @@ export const InvitationBand: React.FC<{ ctaHref: string }> = ({ ctaHref }) => {
         aria-hidden="true"
       />
 
-      <div className="max-w-2xl px-7 py-14 sm:px-14 sm:py-20">
+      <div className="max-w-2xl px-7 py-10 sm:px-14 sm:py-14">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold-300">
           This Sunday · 8:00 AM
         </p>
