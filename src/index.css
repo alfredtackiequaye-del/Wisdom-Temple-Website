@@ -560,7 +560,8 @@ span.font-serif-title {
   /* Buttons: pill-shaped, one weight, one size. */
   .btn-primary,
   .btn-dark,
-  .btn-ghost-light {
+  .btn-ghost-light,
+  .btn-outline {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
@@ -598,9 +599,23 @@ span.font-serif-title {
     background: rgb(255 255 255 / 0.1);
     border-color: rgb(255 255 255 / 0.45);
   }
+  .btn-outline {
+    color: var(--color-forest-950);
+    border: 1px solid color-mix(in srgb, var(--color-forest-950) 22%, transparent);
+  }
+  .btn-outline:hover {
+    background: #fff;
+    border-color: color-mix(in srgb, var(--color-forest-950) 45%, transparent);
+  }
+  .btn-primary:disabled,
+  .btn-dark:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
   .btn-primary:active,
   .btn-dark:active,
-  .btn-ghost-light:active {
+  .btn-ghost-light:active,
+  .btn-outline:active {
     transform: scale(0.98);
   }
 

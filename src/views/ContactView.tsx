@@ -143,9 +143,9 @@ export const ContactView: React.FC<ContactViewProps> = ({
               <div className="pt-4 border-t border-slate-100">
                 <button
                   onClick={() => onNavigate('prayer-request')}
-                  className="w-full py-3 bg-forest-900 hover:bg-forest-800 text-white font-bold text-xs rounded-xl transition-[background-color,border-color,color,box-shadow,opacity,transform] cursor-pointer text-center border border-gold-500/30 shadow-sm"
+                  className="btn-dark w-full justify-center"
                 >
-                  REQUEST PASTORAL PRAYER
+                  Request prayer
                 </button>
               </div>
             </div>
@@ -191,7 +191,7 @@ export const ContactView: React.FC<ContactViewProps> = ({
                       setSubmitted(false);
                       setMessage('');
                     }}
-                    className="px-6 py-2.5 bg-forest-900 hover:bg-forest-800 text-white font-bold text-xs rounded-xl cursor-pointer border border-gold-500/30 shadow"
+                    className="btn-dark"
                   >
                     Send Another Message
                   </button>
@@ -268,10 +268,10 @@ export const ContactView: React.FC<ContactViewProps> = ({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full py-3.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider rounded-lg shadow-sm transition-colors cursor-pointer flex items-center justify-center space-x-2"
+                    className="btn-primary w-full justify-center"
                   >
                     <Send className="w-4 h-4" />
-                    <span>{submitting ? 'SENDING…' : 'SEND MESSAGE TO OFFICE'}</span>
+                    <span>{submitting ? 'Sending…' : 'Send message'}</span>
                   </button>
                 </div>
               </form>

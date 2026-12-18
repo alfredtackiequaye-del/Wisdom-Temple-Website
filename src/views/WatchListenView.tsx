@@ -70,10 +70,15 @@ export const WatchListenView: React.FC<WatchListenViewProps> = ({
         title="Watch & Listen"
         text="Feast on the timeless, transformational counsel of God. Explore Sunday messages, midweek encounters at The Secret Place, and Wisdom Summit teachings."
       >
-        <div className="inline-flex items-center space-x-2 px-4 py-2 bg-white/5 backdrop-blur border border-white/15 rounded-full text-xs text-emerald-100">
-          <Youtube className="w-4 h-4 text-red-500" />
-          <span>Official YouTube Channel: <strong className="text-gold-300">{CHURCH_INFO.social.youtube}</strong></span>
-        </div>
+        <a
+          href={CHURCH_INFO.social.youtube}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-ghost-light"
+        >
+          <Youtube className="w-4 h-4" aria-hidden="true" />
+          Subscribe on YouTube
+        </a>
       </PageHero>
 
       {/* Search & Filter Controls */}
@@ -210,7 +215,7 @@ export const WatchListenView: React.FC<WatchListenViewProps> = ({
 
                   <button
                     onClick={() => onWatchVideo(sermons[0])}
-                    className="px-4 py-2.5 bg-forest-800 hover:bg-forest-700 text-emerald-100 font-bold text-xs rounded-xl border border-forest-700 transition-[background-color,border-color,color,box-shadow,opacity,transform] flex items-center space-x-1.5 cursor-pointer"
+                    className="btn-ghost-light"
                   >
                     <Play className="w-3.5 h-3.5 fill-emerald-100" />
                     <span>Video Details & Notes</span>

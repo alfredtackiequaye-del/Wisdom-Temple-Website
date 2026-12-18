@@ -158,7 +158,7 @@ export const EventsView: React.FC<EventsViewProps> = ({
               <div className="mt-7 flex flex-wrap items-center gap-4">
                 <button
                   onClick={() => featuredEvent.registrationRequired ? onRegisterEvent(featuredEvent) : onNavigate('new-here')}
-                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-gold-500 px-6 text-sm font-bold text-forest-950 transition-colors hover:bg-gold-400"
+                  className="btn-primary justify-center"
                 >
                   {featuredEvent.registrationRequired ? 'Register now' : 'Plan your visit'}
                 </button>

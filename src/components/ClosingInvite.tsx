@@ -13,13 +13,13 @@ export const ClosingInvite: React.FC<{ onNavigate: (page: PageId) => void }> = (
     <div className="flex flex-wrap items-center justify-center gap-4">
       <button
         onClick={() => onNavigate("new-here")}
-        className="px-7 py-3.5 rounded-xl bg-forest-900 text-white text-sm font-bold hover:bg-forest-700 transition-colors cursor-pointer"
+        className="btn-dark"
       >
         Plan your visit
       </button>
       <button
         onClick={() => onNavigate("watch-listen")}
-        className="px-7 py-3.5 rounded-xl border border-forest-900/25 text-forest-900 text-sm font-bold hover:bg-white transition-colors cursor-pointer"
+        className="btn-outline"
       >
         Watch online
       </button>

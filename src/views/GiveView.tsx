@@ -146,10 +146,10 @@ export const GiveView: React.FC<GiveViewProps> = ({ onNavigate, onSubmitGiving }
                 <button
                   type="button"
                   onClick={() => setFlyerModalOpen(true)}
-                  className="px-4 sm:px-5 py-2.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider rounded-lg shadow-sm transition-colors flex items-center space-x-2 cursor-pointer"
+                  className="btn-primary"
                 >
                   <ZoomIn className="w-4 h-4" />
-                  <span>VIEW FULL GIVING FLYER</span>
+                  <span>View full giving flyer</span>
                 </button>
                 <a
                   href="/giving_details_official.jpg"
@@ -157,7 +157,7 @@ export const GiveView: React.FC<GiveViewProps> = ({ onNavigate, onSubmitGiving }
                   className="px-3.5 sm:px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs rounded-lg border border-white/20 transition-colors flex items-center space-x-2 cursor-pointer"
                 >
                   <Download className="w-4 h-4 text-gold-400" />
-                  <span>SAVE FLYER</span>
+                  <span>Save flyer</span>
                 </a>
               </div>
             </div>
@@ -274,10 +274,10 @@ export const GiveView: React.FC<GiveViewProps> = ({ onNavigate, onSubmitGiving }
               <button
                 type="button"
                 onClick={handlePrintReceipt}
-                className="flex-1 py-3 px-4 bg-forest-900 hover:bg-forest-800 text-white font-bold text-xs rounded-xl shadow transition-[background-color,border-color,color,box-shadow,opacity,transform] flex items-center justify-center space-x-2 cursor-pointer"
+                className="btn-dark flex-1 justify-center"
               >
                 <Printer className="w-4 h-4 text-gold-300" />
-                <span>PRINT / SAVE RECEIPT</span>
+                <span>Print or save receipt</span>
               </button>
               <button
                 type="button"
@@ -476,10 +476,10 @@ export const GiveView: React.FC<GiveViewProps> = ({ onNavigate, onSubmitGiving }
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider rounded-lg shadow-sm transition-colors cursor-pointer flex items-center justify-center space-x-2"
+                  className="btn-primary w-full justify-center"
                 >
                   <Sparkles className="w-4 h-4" />
-                  <span>{submitting ? 'VERIFYING SUBMISSION…' : 'LOG PAYMENT & GET DIGITAL RECEIPT'}</span>
+                  <span>{submitting ? 'Submitting…' : 'Log payment & get receipt'}</span>
                 </button>
               </form>
             </div>

@@ -208,10 +208,10 @@ export const MinistriesView: React.FC<MinistriesViewProps> = ({
                       </div>
 
                       <div className="px-6 pb-6 grid grid-cols-2 gap-3">
-                        <button onClick={() => setActiveDetailMinistry(ministry)} className="py-3 border border-forest-900/20 text-forest-900 hover:bg-mist-100 font-bold text-xs uppercase tracking-wider rounded-xl transition-colors cursor-pointer inline-flex items-center justify-center gap-2">
+                        <button onClick={() => setActiveDetailMinistry(ministry)} className="btn-outline justify-center">
                           <Eye className="w-4 h-4" /> View ministry
                         </button>
-                        <button onClick={() => setActiveJoinMinistry(ministry)} className="py-3 bg-forest-900 hover:bg-forest-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-colors cursor-pointer border border-gold-500/30">
+                        <button onClick={() => setActiveJoinMinistry(ministry)} className="btn-dark justify-center">
                           Express interest
                         </button>
                       </div>
@@ -338,7 +338,7 @@ export const MinistriesView: React.FC<MinistriesViewProps> = ({
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full py-3 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider rounded-lg transition-colors cursor-pointer shadow-sm"
+                    className="btn-primary w-full justify-center"
                   >
                     Submit interest
                   </button>

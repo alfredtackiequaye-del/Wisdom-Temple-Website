@@ -101,7 +101,7 @@ export const InvitationBand: React.FC<{ ctaHref: string }> = ({ ctaHref }) => {
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
           <a
             href={ctaHref}
-            className="group inline-flex items-center gap-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 px-7 py-4 text-base font-bold text-forest-950 shadow-lg transition-colors"
+            className="btn-primary group"
           >
             Reserve my seat
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />

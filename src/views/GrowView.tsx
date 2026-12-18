@@ -236,7 +236,7 @@ export const GrowView: React.FC<GrowViewProps> = ({ onNavigate }) => {
                   </div>
                   <button
                     type="submit"
-                    className="cta-shine w-full py-3.5 bg-gold-400 hover:bg-gold-300 text-forest-950 font-bold text-xs uppercase tracking-wider rounded-lg shadow-sm transition-colors cursor-pointer"
+                    className="btn-primary w-full justify-center"
                   >
                     Enroll in Foundation School
                   </button>

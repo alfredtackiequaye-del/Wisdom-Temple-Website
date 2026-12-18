@@ -462,7 +462,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-current={["watch-listen"].includes(currentPage) ? "page" : undefined}
                 className={`w-full text-left px-3 py-2.5 rounded-md text-sm transition-colors flex items-center justify-between ${["watch-listen"].includes(currentPage) ? "bg-forest-700 text-gold-300 font-bold border-l-2 border-gold-400" : "font-medium text-emerald-100 hover:bg-forest-700 hover:text-gold-300"}`}
               >
-                <span>WATCH & LISTEN</span>
+                <span>Watch & Listen</span>
                 <Headphones className="w-4 h-4 text-gold-400" />
               </button>
               <button
@@ -484,7 +484,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-current={["events"].includes(currentPage) ? "page" : undefined}
                 className={`w-full text-left px-3 py-2.5 rounded-md text-sm transition-colors flex items-center justify-between ${["events"].includes(currentPage) ? "bg-forest-700 text-gold-300 font-bold border-l-2 border-gold-400" : "font-medium text-emerald-100 hover:bg-forest-700 hover:text-gold-300"}`}
               >
-                <span>EVENTS & WISDOM SUMMIT</span>
+                <span>Events & Wisdom Summit</span>
                 <Sparkles className="w-4 h-4 text-gold-400" />
               </button>
               <button
@@ -492,7 +492,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-current={["gallery"].includes(currentPage) ? "page" : undefined}
                 className={`w-full text-left px-3 py-2.5 rounded-md text-sm transition-colors flex items-center justify-between ${["gallery"].includes(currentPage) ? "bg-forest-700 text-gold-300 font-bold border-l-2 border-gold-400" : "font-medium text-emerald-100 hover:bg-forest-700 hover:text-gold-300"}`}
               >
-                <span>PHOTO GALLERY & MOMENTS</span>
+                <span>Photo Gallery</span>
                 <Camera className="w-4 h-4 text-gold-400" />
               </button>
               <button
@@ -516,10 +516,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => handleNavClick("give")}
-                className="w-full py-3 rounded-lg bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center space-x-2 transition-colors cursor-pointer shadow-sm"
+                className="btn-primary w-full justify-center"
               >
                 <Heart className="w-4 h-4 fill-forest-950" />
-                <span>GIVE / FIRST FRUIT & OFFERINGS</span>
+                <span>Give: tithes & offerings</span>
               </m.button>
 
             </div>

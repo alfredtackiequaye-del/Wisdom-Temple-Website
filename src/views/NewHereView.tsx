@@ -262,7 +262,7 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
               >
                 <a
                   href="#pre-register"
-                  className="group inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-gold-400 hover:bg-gold-300 text-forest-950 font-bold text-base shadow-lg transition-colors"
+                  className="btn-primary group"
                 >
                   Reserve my seat
                   <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
@@ -458,7 +458,7 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CHURCH_INFO.physicalAddress)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gold-400 hover:bg-gold-300 text-forest-950 text-xs font-bold uppercase tracking-wider transition-colors"
+              className="btn-primary relative mt-5"
             >
               <MapPin className="w-4 h-4" /> Open in Maps
             </a>
@@ -540,7 +540,7 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
                 {resolveVisit(serviceDate) && (
                   <button
                     onClick={downloadCalendar}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-forest-900 hover:bg-forest-700 text-white font-bold text-xs rounded-xl cursor-pointer transition-colors"
+                    className="btn-dark"
                   >
                     <CalendarPlus className="w-4 h-4 text-gold-300" /> Add to my calendar
                   </button>
@@ -553,7 +553,7 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
                 </button>
                 <button
                   onClick={() => onNavigate('home')}
-                  className="px-6 py-2.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider rounded-lg cursor-pointer transition-colors"
+                  className="btn-primary"
                 >
                   Return to Home
                 </button>
@@ -738,7 +738,7 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-8 py-3.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider rounded-lg shadow-sm transition-colors cursor-pointer inline-flex items-center gap-2"
+                    className="btn-primary"
                   >
                     Continue <ArrowRight className="w-4 h-4" />
                   </button>
@@ -746,7 +746,7 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-8 py-3.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider rounded-lg shadow-sm transition-colors cursor-pointer"
+                    className="btn-primary"
                   >
                     {submitting ? 'Confirming…' : 'Confirm my visit'}
                   </button>

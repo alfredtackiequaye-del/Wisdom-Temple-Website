@@ -116,7 +116,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <button
                     onClick={() => onNavigate('new-here')}
-                    className="px-6 py-3 rounded-lg bg-forest-900 text-white text-xs font-bold uppercase tracking-wider hover:bg-forest-700 transition-colors cursor-pointer"
+                    className="btn-dark"
                   >
                     Plan your visit
                   </button>
@@ -241,7 +241,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
               <div className="text-center mt-10">
                 <button
                   onClick={() => onNavigate('new-here')}
-                  className="cta-shine px-8 py-3.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-forest-950 font-bold text-sm transition-colors cursor-pointer"
+                  className="btn-primary"
                 >
                   Plan your first visit
                 </button>

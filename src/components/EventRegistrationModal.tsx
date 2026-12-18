@@ -136,7 +136,7 @@ export const EventRegistrationModal: React.FC<EventRegistrationModalProps> = ({ 
 
               <button
                 onClick={onClose}
-                className="w-full py-3 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider rounded-lg transition-colors cursor-pointer shadow-sm"
+                className="btn-primary w-full justify-center"
               >
                 Done
               </button>
@@ -222,9 +222,9 @@ export const EventRegistrationModal: React.FC<EventRegistrationModalProps> = ({ 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider rounded-lg shadow-sm transition-colors cursor-pointer"
+                  className="btn-primary w-full justify-center"
                 >
-                  {submitting ? 'CONFIRMING…' : 'CONFIRM FREE REGISTRATION'}
+                  {submitting ? 'Confirming…' : 'Confirm free registration'}
                 </button>
                 <p className="text-[11px] text-center text-emerald-200/70 mt-2">
                   Admission is free. Registration helps our ushering and protocol team prepare seating.
