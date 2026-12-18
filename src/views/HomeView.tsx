@@ -1,33 +1,25 @@
-import React, { useState, useEffect, useRef } from "react";
-import { m, AnimatePresence, useReducedMotion, useScroll, useTransform } from "motion/react";
-import {
-  PageId,
-  Sermon,
-  ChurchEvent,
-  Testimony,
-} from "../types";
+import React, { useState, useRef } from "react";
+import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { PageId, Sermon, ChurchEvent, Testimony } from "../types";
 import { PastorsCorner } from "../components/PastorsCorner";
 import { useBanners } from "../utils/bannerManager";
-import { optimizedImageUrl } from "../utils/optimizedImage";
 import { useSiteContent } from "../utils/contentManager";
-import { EASE_OUT, reveal, staggerContainer, staggerItem, LIFT_SPRING } from "../utils/motion";
+import { EASE_OUT, reveal, staggerContainer, staggerItem } from "../utils/motion";
 import {
   Play,
   Headphones,
-  Calendar,
-  Clock,
   MapPin,
-  Sparkles,
-  Heart,
+  Clock,
   Flame,
-  ChevronRight,
+  Baby,
+  Users,
+  HeartHandshake,
+  ArrowRight,
+  ArrowUpRight,
   CheckCircle2,
   Quote,
-  Share2,
   Youtube,
-  ExternalLink,
-  ZoomIn,
-  X,
+  Navigation,
 } from "lucide-react";
 import { PosterImage } from "../components/PosterImage";
 import { SectionHeader } from "../components/SectionHeader";
@@ -43,6 +35,18 @@ interface HomeViewProps {
   onShare: (title: string, desc: string) => void;
 }
 
+const directionsUrl = (address: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+
+/** "October 7-9, 2026" → { day: "7", month: "Oct" }; anything unparseable → null. */
+const dateBadge = (date: string): { day: string; month: string } | null => {
+  const match = date.match(/([A-Za-z]{3,})\.?\s+(\d{1,2})/) || date.match(/(\d{1,2})\s+([A-Za-z]{3,})/);
+  if (!match) return null;
+  const [a, b] = [match[1], match[2]];
+  const isDayFirst = /^\d/.test(a);
+  return { day: isDayFirst ? a : b, month: (isDayFirst ? b : a).slice(0, 3) };
+};
+
 export const HomeView: React.FC<HomeViewProps> = ({
   onNavigate,
   sermons,
@@ -51,7 +55,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onPlayAudio,
   onWatchVideo,
   onRegisterEvent,
-  onShare,
 }) => {
   const { getBanner } = useBanners();
   const { content } = useSiteContent();
@@ -62,11 +65,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const heroImageY = useTransform(
-    heroScrollProgress,
-    [0, 1],
-    [0, prefersReducedMotion ? 0 : 110],
-  );
+  const heroImageY = useTransform(heroScrollProgress, [0, 1], [0, prefersReducedMotion ? 0 : 110]);
   const heroWords = content.heroHeadline.split(" ");
   const heroSrc = getBanner("hero_banner", "/hero_icgc_banner.jpg");
 
@@ -75,8 +74,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
     (t) => t.approved && !/^\[.*\]$/.test(t.personName.trim()),
   );
 
-  // Latest message
   const latestSermon = sermons[0];
+  const moreSermons = sermons.slice(1, 4);
   const [playLatestInline, setPlayLatestInline] = useState(false);
 
   // Testimony modal state
@@ -99,14 +98,20 @@ export const HomeView: React.FC<HomeViewProps> = ({
     }, 2000);
   };
 
+  const services = [
+    { label: content.sundayServiceDay, time: content.sundayServiceTime },
+    { label: content.midweekServiceDay, time: content.midweekServiceTime },
+  ];
+
   return (
-    <div className="space-y-0 text-slate-900">
-      {/* ========================================================================= */}
-      {/* 1. HERO SECTION - Modern Heritage: worship image, editorial type, cream welcome band */}
-      {/* ========================================================================= */}
+    <div className="text-slate-900">
+      {/* ===================================================================== */}
+      {/* 1. HERO: one strong photograph, the promise, and the three things a   */}
+      {/*    first-time visitor needs (when, where, how to come).                */}
+      {/* ===================================================================== */}
       <section
         ref={heroRef}
-        className="premium-hero relative min-h-[84vh] flex flex-col justify-end overflow-hidden pt-28 sm:pt-32 pb-7 sm:pb-9"
+        className="premium-hero relative min-h-[88svh] flex flex-col justify-end overflow-hidden pt-28 sm:pt-32"
         id="hero-section"
       >
         <m.div className="absolute inset-0 z-0 overflow-hidden" style={{ y: heroImageY }}>
@@ -114,7 +119,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <video
               className="w-full h-full object-cover object-center"
               src={content.heroVideoUrl}
-              poster={getBanner("hero_banner", "/hero_icgc_banner.jpg")}
+              poster={heroSrc}
               autoPlay
               muted
               loop
@@ -125,9 +130,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               src={heroSrc}
               onError={(e) => {
                 const target = e.currentTarget;
-                if (target.src !== "https://i.imgur.com/0ULg34j.png") {
-                  target.src = "https://i.imgur.com/0ULg34j.png";
-                }
+                if (!target.src.endsWith("/hero_icgc_banner.jpg")) target.src = "/hero_icgc_banner.jpg";
               }}
               srcSet={
                 /hero_icgc_banner\.(webp|jpg)$/.test(heroSrc)
@@ -137,189 +140,198 @@ export const HomeView: React.FC<HomeViewProps> = ({
               sizes="100vw"
               fetchPriority="high"
               decoding="async"
-              alt="Wisdom Temple Official Banner"
-              initial={prefersReducedMotion ? { scale: 1 } : { scale: 1.08 }}
+              alt="Worship at ICGC Wisdom Temple"
+              initial={prefersReducedMotion ? { scale: 1 } : { scale: 1.06 }}
               animate={{ scale: 1 }}
               transition={{ duration: 2.4, ease: "easeOut" }}
-              className="hero-drift w-full h-full object-cover object-center"
-              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover object-center"
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-b from-forest-950/35 via-forest-950/20 to-forest-950/80 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-forest-950/75 via-forest-950/10 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-forest-950/40 via-forest-950/25 to-forest-950/95 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-forest-950/70 via-forest-950/10 to-transparent pointer-events-none" />
         </m.div>
 
-        <div className="hero-content-column relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <m.p
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: EASE_OUT }}
+            className="eyebrow text-gold-300"
+          >
+            {content.churchLandmark} · Accra, Ghana
+          </m.p>
           <h1
             aria-label={content.heroHeadline}
-            className="max-w-4xl text-[3.25rem] sm:text-7xl lg:text-[6.4rem] leading-[0.92] text-white font-display text-shadow-title"
+            className="mt-5 max-w-4xl text-[3.3rem] sm:text-7xl lg:text-[6.6rem] leading-[0.92] text-white font-display text-shadow-title"
           >
             <span aria-hidden="true">
               {heroWords.map((word, i) => (
                 <m.span
                   key={`${word}-${i}`}
-                  initial={
-                    prefersReducedMotion
-                      ? { opacity: 1, y: 0 }
-                      : { opacity: 0, y: 40 }
-                  }
+                  initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.9,
-                    delay: prefersReducedMotion ? 0 : 0.15 + i * 0.07,
-                    ease: EASE_OUT,
-                  }}
+                  transition={{ duration: 0.9, delay: prefersReducedMotion ? 0 : 0.15 + i * 0.07, ease: EASE_OUT }}
                   // The word that closes each sentence carries the meaning.
-                  className={`inline-block mr-[0.2em] last:mr-0 ${
-                    /[.!]$/.test(word) ? "text-mist-200 pr-[0.04em]" : ""
-                  }`}
+                  className={`inline-block mr-[0.2em] last:mr-0 ${/[.!]$/.test(word) ? "accent-serif text-gold-300 pr-[0.04em]" : ""}`}
                 >
                   {word}
                 </m.span>
               ))}
             </span>
           </h1>
-
-          <m.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+          <m.p
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.6, ease: EASE_OUT }}
-            className="mt-9 sm:mt-12 bg-mist-50 text-forest-950 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center px-6 py-6 sm:px-8 sm:py-7 shadow-lift"
+            transition={{ duration: 0.8, delay: 0.5, ease: EASE_OUT }}
+            className="mt-6 max-w-xl text-lg sm:text-xl text-white/85 leading-relaxed"
           >
-            <p className="lg:col-span-4 text-base sm:text-lg text-slate-700 leading-relaxed lg:border-r lg:border-forest-950/15 lg:pr-8">
-              {content.heroSubtitle}
-            </p>
-
-            <dl className="lg:col-span-4 grid grid-cols-2 gap-6">
-              {[
-                { label: content.sundayServiceDay, time: content.sundayServiceTime },
-                { label: content.midweekServiceDay, time: content.midweekServiceTime },
-              ].map((service) => (
-                <div key={service.label}>
-                  <dt className="text-xs uppercase tracking-wider text-forest-700">
-                    {service.label}
-                  </dt>
-                  <dd className="mt-1.5 font-display text-3xl sm:text-4xl text-forest-950">
-                    {service.time}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="lg:col-span-4 flex flex-wrap lg:justify-end items-center gap-x-6 gap-y-4">
-              <button
-                onClick={() => onNavigate("new-here")}
-                className="px-8 py-4 bg-forest-900 hover:bg-forest-800 text-white font-semibold text-base transition-colors cursor-pointer"
-              >
-                {content.heroButtonPrimary}
-              </button>
-              <button
-                onClick={() => onNavigate("watch-listen")}
-                className="arrow-link text-forest-900 hover:text-forest-700 transition-colors cursor-pointer"
-              >
-                Watch latest message
-              </button>
-            </div>
+            {content.heroSubtitle}
+          </m.p>
+          <m.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.62, ease: EASE_OUT }}
+            className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4"
+          >
+            <button onClick={() => onNavigate("new-here")} className="btn-primary">
+              {content.heroButtonPrimary}
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <button
+              onClick={() => onNavigate("watch-listen")}
+              className="group inline-flex items-center gap-3 text-white font-semibold cursor-pointer"
+            >
+              <span className="w-11 h-11 rounded-full border border-white/40 grid place-items-center transition-colors group-hover:bg-white group-hover:text-forest-950">
+                <Play className="w-4 h-4 ml-0.5 fill-current" aria-hidden="true" />
+              </span>
+              Watch the latest message
+            </button>
           </m.div>
         </div>
+
+        {/* Service strip: when and where, answered before anyone scrolls. */}
+        <m.div
+          initial={prefersReducedMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
+          className="relative z-10 mt-14 sm:mt-20 border-t border-white/15 bg-forest-950/55 backdrop-blur-md"
+        >
+          <dl className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-2 lg:grid-cols-4 divide-white/10 lg:divide-x">
+            {services.map((s) => (
+              <div key={s.label} className="py-5 lg:px-8 lg:first:pl-0">
+                <dt className="eyebrow text-white/60">{s.label}</dt>
+                <dd className="mt-1 font-display text-2xl sm:text-3xl text-white">{s.time}</dd>
+              </div>
+            ))}
+            <div className="col-span-2 py-5 lg:px-8 border-t border-white/10 lg:border-t-0">
+              <dt className="eyebrow text-white/60">Find us</dt>
+              <dd className="mt-1 flex items-center justify-between gap-6 text-lg text-white">
+                <span>
+                  <span className="lg:hidden">{content.churchLandmark}</span>
+                  <span className="hidden lg:inline">{content.churchAddress}</span>
+                </span>
+                <a
+                  href={directionsUrl(content.churchAddress)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-gold-300 hover:text-white transition-colors"
+                >
+                  <Navigation className="w-4 h-4" aria-hidden="true" />
+                  Directions
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </m.div>
       </section>
 
-      {/* ========================================================================= */}
-      {/* 2. MODULAR EXPERIENCE ROW - Inspired by connection-rincon.com */}
-      {/* ========================================================================= */}
-      <section id="experience-row" className="py-14 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow={content.experienceSectionBadge}
-            title={content.experienceSectionTitle}
-            subtitle={content.experienceSectionSubtitle}
-          />
+      {/* ===================================================================== */}
+      {/* 2. WELCOME from the pastors                                            */}
+      {/* ===================================================================== */}
+      <PastorsCorner onNavigate={onNavigate} />
 
-          <m.ol
-            {...staggerContainer(0.12)}
-            className="grid grid-cols-1 md:grid-cols-3 gap-5"
-          >
-            {[
-              {
-                icon: MapPin,
-                label: `${content.sundayServiceDay} · ${content.sundayServiceTime}`,
-                title: content.experienceMod1Title,
-                text: content.experienceMod1Desc,
-                cta: "Plan your visit",
-                go: () => onNavigate("new-here"),
-              },
-              {
-                icon: Play,
-                label: "Teaching for every season",
-                title: content.experienceMod2Title,
-                text: content.experienceMod2Desc,
-                cta: "Watch messages",
-                go: () => onNavigate("watch-listen"),
-              },
-              {
-                icon: Flame,
-                label: `${content.midweekServiceDay} · ${content.midweekServiceTime}`,
-                title: content.experienceMod3Title,
-                text: content.experienceMod3Desc,
-                cta: "Request prayer",
-                go: () => onNavigate("prayer"),
-              },
-            ].map((card, i) => (
-              <m.li
-                key={card.title}
-                variants={staggerItem}
-                className="group relative flex flex-col bg-mist-50 p-8 sm:p-10 transition-colors hover:bg-white"
-              >
-                <div className="flex items-start justify-between">
-                  <span className="font-display text-5xl text-forest-950/15 group-hover:text-gold-500 transition-colors">
-                    {String(i + 1).padStart(2, "0")}
+      {/* ===================================================================== */}
+      {/* 3. YOUR FIRST SUNDAY: reassurance, then one clear next step            */}
+      {/* ===================================================================== */}
+      <section className="py-20 sm:py-28 bg-mist-100" id="first-sunday">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <m.div {...reveal()} className="lg:col-span-6 relative">
+            <div className="relative aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] overflow-hidden rounded-[1.75rem]">
+              <img
+                src="/assets/photos/wisdom-summit-full-team.webp"
+                alt="The Wisdom Temple welcome team"
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            </div>
+            <div className="absolute -bottom-6 left-6 right-6 sm:left-auto sm:right-8 sm:w-72 bg-white rounded-2xl p-5 shadow-lift">
+              <p className="eyebrow text-gold-700">Doors open</p>
+              <p className="mt-1 font-display text-2xl text-forest-950">45 minutes early</p>
+              <p className="mt-1 text-sm text-slate-600">Our hosts will meet you at the door and help you find a seat.</p>
+            </div>
+          </m.div>
+
+          <div className="lg:col-span-6 pt-6 lg:pt-0">
+            <m.p {...reveal()} className="eyebrow text-gold-700">{content.firstTimeVisitorEyebrow}</m.p>
+            <m.h2 {...reveal(0.05)} className="mt-4 font-display text-5xl sm:text-6xl text-forest-950">
+              {content.firstTimeVisitorTitle}
+            </m.h2>
+            <m.p {...reveal(0.1)} className="mt-5 text-lg text-slate-600 leading-relaxed max-w-xl">
+              {content.firstTimeVisitorDesc}
+            </m.p>
+
+            <m.ul {...staggerContainer(0.08)} className="mt-10 divide-y divide-forest-950/10 border-y border-forest-950/10">
+              {[
+                { icon: Clock, title: "About two hours", text: `Praise, prayer and the Word. ${content.sundayServiceDay} at ${content.sundayServiceTime}, starting on time.` },
+                { icon: Baby, title: "Kingdom Kids", text: "A safe, joyful Bible class for children aged 1 to 12 during the service." },
+                { icon: Users, title: "Come as you are", text: "Wear what makes you comfortable. You will be welcomed, not singled out." },
+              ].map((item) => (
+                <m.li key={item.title} variants={staggerItem} className="flex gap-5 py-5">
+                  <span className="mt-0.5 w-11 h-11 shrink-0 rounded-full bg-forest-950 text-gold-300 grid place-items-center">
+                    <item.icon className="w-5 h-5" aria-hidden="true" />
                   </span>
-                  <card.icon className="w-6 h-6 text-forest-950" aria-hidden="true" />
-                </div>
-                <p className="mt-10 text-xs uppercase tracking-wider text-gold-700">
-                  {card.label}
-                </p>
-                <h3 className="mt-2 font-display text-3xl text-forest-950">
-                  {card.title}
-                </h3>
-                <p className="mt-4 text-base text-slate-600 leading-relaxed flex-1">
-                  {card.text}
-                </p>
-                <button
-                  onClick={card.go}
-                  className="arrow-link mt-8 self-start text-forest-950 group-hover:text-gold-700 transition-colors cursor-pointer"
-                >
-                  {card.cta}
-                </button>
-              </m.li>
-            ))}
-          </m.ol>
+                  <div>
+                    <h3 className="font-display text-xl text-forest-950">{item.title}</h3>
+                    <p className="mt-1 text-slate-600 leading-relaxed">{item.text}</p>
+                  </div>
+                </m.li>
+              ))}
+            </m.ul>
+
+            <m.div {...reveal(0.1)} className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <button onClick={() => onNavigate("new-here")} className="btn-dark">
+                Plan your visit
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <a
+                href={directionsUrl(content.churchAddress)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link text-forest-950"
+              >
+                Get directions
+              </a>
+            </m.div>
+          </div>
         </div>
       </section>
 
-      {/* ========================================================================= */}
-      {/* 3. LATEST MESSAGE (MEDIA SECTION) - ICGC Deep Forest Theme */}
-      {/* ========================================================================= */}
+      {/* ===================================================================== */}
+      {/* 4. LATEST MESSAGE + recent messages                                    */}
+      {/* ===================================================================== */}
       {latestSermon && (
-        <section
-          className="py-14 sm:py-20 bg-forest-950 text-white"
-          id="latest-message"
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="py-20 sm:py-28 bg-forest-950 text-white" id="latest-message">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
             <SectionHeader
               tone="dark"
               eyebrow="Latest message"
-              title="A Message for Your Journey"
+              title="A word for your week"
               action={{ label: "All messages", onClick: () => onNavigate("watch-listen") }}
             />
 
-            {/* Featured Message Layout */}
-            <m.div
-              {...reveal(0.1)}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
-            >
-              {/* Media Thumbnail Container / Embedded Player */}
-              <div className="lg:col-span-7 relative rounded-2xl overflow-hidden aspect-video bg-black">
+            <m.div {...reveal(0.1)} className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+              <div className="lg:col-span-7 relative rounded-[1.5rem] overflow-hidden aspect-video bg-black ring-1 ring-white/10">
                 {playLatestInline && latestSermon.videoEmbedUrl ? (
                   <iframe
                     src={`${latestSermon.videoEmbedUrl}?autoplay=1&rel=0`}
@@ -329,328 +341,424 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     allowFullScreen
                   />
                 ) : (
-                  <div className="relative w-full h-full group">
+                  <button
+                    onClick={() => (latestSermon.videoEmbedUrl ? setPlayLatestInline(true) : onWatchVideo(latestSermon))}
+                    className="group relative block w-full h-full cursor-pointer"
+                    aria-label={`Play ${latestSermon.title}`}
+                  >
                     <img
                       src={latestSermon.thumbnail}
-                      alt={latestSermon.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+                      alt=""
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
-                    <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center">
-                      <button
-                        onClick={() => setPlayLatestInline(true)}
-                        className="w-16 h-16 rounded-full bg-gold-500 hover:bg-gold-400 text-forest-950 flex items-center justify-center shadow-lg transition-transform hover:scale-105 active:scale-95 cursor-pointer mb-2"
-                        aria-label="Play Message Video inline"
-                      >
-                        <Play className="w-7 h-7 ml-1 fill-forest-950" />
-                      </button>
-                      <span className="text-xs font-medium text-white uppercase tracking-wider bg-black/80 px-3 py-1 rounded-md">
-                        Click to Play Video
+                    <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+                    <span className="absolute inset-0 grid place-items-center">
+                      <span className="w-20 h-20 rounded-full bg-white/95 text-forest-950 grid place-items-center shadow-2xl transition-transform duration-300 group-hover:scale-105">
+                        <Play className="w-8 h-8 ml-1 fill-current" aria-hidden="true" />
                       </span>
-                    </div>
-                    <span className="absolute top-4 left-4 px-3 py-1 bg-forest-950/90 rounded text-xs font-bold text-gold-400">
-                      {latestSermon.category}
                     </span>
-                    <span className="absolute bottom-4 right-4 px-2.5 py-1 bg-black/80 rounded text-xs text-white">
+                    <span className="absolute bottom-4 right-4 px-2.5 py-1 bg-black/70 rounded-md text-xs text-white">
                       {latestSermon.duration}
                     </span>
-                  </div>
+                  </button>
                 )}
               </div>
 
-              {/* Message Details */}
-              <div className="lg:col-span-5 space-y-4">
-                <div className="space-y-1">
-                  <div className="flex items-center space-x-2">
-                    <span className="text-xs text-emerald-300/70">
-                      {latestSermon.date}
-                    </span>
-                    <span className="text-emerald-700">•</span>
-                    <span className="text-xs text-gold-400 font-semibold">
-                      {latestSermon.series}
-                    </span>
-                  </div>
-                  <h3 className="text-2xl sm:text-3xl text-white leading-snug font-display">
-                    {latestSermon.title}
-                  </h3>
-                  <p className="text-sm text-gold-400 font-medium">
-                    {latestSermon.speaker}
-                  </p>
-                  <p className="text-xs text-emerald-200/80 mt-1">
-                    Scripture: {latestSermon.scripture}
-                  </p>
-                </div>
-
-                <p className="text-sm text-emerald-100/90 leading-relaxed line-clamp-3">
-                  {latestSermon.summary}
+              <div className="lg:col-span-5">
+                <p className="eyebrow text-gold-300">
+                  {latestSermon.category}
+                  {latestSermon.series ? ` · ${latestSermon.series}` : ""}
                 </p>
-
-                <div className="pt-3 flex flex-wrap gap-3">
+                <h3 className="mt-3 font-display text-4xl sm:text-5xl text-white">{latestSermon.title}</h3>
+                <p className="mt-3 text-white/70">
+                  {latestSermon.speaker} · {latestSermon.date}
+                </p>
+                <p className="mt-1 text-sm text-gold-300/90">{latestSermon.scripture}</p>
+                <p className="mt-5 text-white/80 leading-relaxed line-clamp-4">{latestSermon.summary}</p>
+                <div className="mt-8 flex flex-wrap items-center gap-3">
                   <button
-                    onClick={() => {
-                      if (!playLatestInline) {
-                        setPlayLatestInline(true);
-                      } else {
-                        onWatchVideo(latestSermon);
-                      }
-                    }}
-                    className="px-6 py-3 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider rounded-lg transition-colors flex items-center space-x-2 cursor-pointer shadow-sm"
+                    onClick={() => (latestSermon.videoEmbedUrl && !playLatestInline ? setPlayLatestInline(true) : onWatchVideo(latestSermon))}
+                    className="btn-primary"
                   >
-                    <Play className="w-4 h-4 fill-forest-950" />
-                    <span>
-                      {playLatestInline ? "EXPAND PLAYER" : "WATCH MESSAGE"}
-                    </span>
+                    <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+                    Watch
                   </button>
-
-                  <button
-                    onClick={() => onPlayAudio(latestSermon)}
-                    className="px-5 py-3 bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider rounded-lg border border-white/15 transition-colors flex items-center space-x-2 cursor-pointer"
-                  >
-                    <Headphones className="w-4 h-4 text-gold-400" />
-                    <span>LISTEN AUDIO</span>
+                  <button onClick={() => onPlayAudio(latestSermon)} className="btn-ghost-light">
+                    <Headphones className="w-4 h-4" aria-hidden="true" />
+                    Listen
                   </button>
-
                   {latestSermon.youtubeUrl && (
                     <a
                       href={latestSermon.youtubeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-3 bg-red-950/70 hover:bg-red-900/80 text-red-200 font-bold text-xs rounded-xl border border-red-800/60 transition-[background-color,border-color,color,box-shadow,opacity,transform] flex items-center space-x-1.5"
+                      className="btn-ghost-light"
                     >
-                      <Youtube className="w-4 h-4 text-red-500" />
-                      <span>YouTube</span>
-                      <ExternalLink className="w-3 h-3 text-red-400" />
+                      <Youtube className="w-4 h-4" aria-hidden="true" />
+                      YouTube
                     </a>
                   )}
                 </div>
               </div>
             </m.div>
+
+            {moreSermons.length > 0 && (
+              <m.ul {...staggerContainer(0.08)} className="mt-16 pt-10 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-8">
+                {moreSermons.map((s) => (
+                  <m.li key={s.id} variants={staggerItem}>
+                    <button onClick={() => onWatchVideo(s)} className="group text-left w-full cursor-pointer">
+                      <span className="block relative aspect-video overflow-hidden rounded-2xl bg-black ring-1 ring-white/10">
+                        <img
+                          src={s.thumbnail}
+                          alt=""
+                          loading="lazy"
+                          className="w-full h-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-[1.04]"
+                        />
+                        <span className="absolute bottom-3 left-3 w-10 h-10 rounded-full bg-white/95 text-forest-950 grid place-items-center">
+                          <Play className="w-4 h-4 ml-0.5 fill-current" aria-hidden="true" />
+                        </span>
+                      </span>
+                      <span className="mt-4 block eyebrow text-white/55">{s.date}</span>
+                      <span className="mt-1 block font-display text-2xl text-white group-hover:text-gold-300 transition-colors">
+                        {s.title}
+                      </span>
+                      <span className="mt-1 block text-sm text-white/60">{s.speaker}</span>
+                    </button>
+                  </m.li>
+                ))}
+              </m.ul>
+            )}
           </div>
         </section>
       )}
 
-      {/* ========================================================================= */}
-      {/* 4. PASTOR'S CORNER - WEEKLY PASTORAL MESSAGE & GREETING */}
-      {/* ========================================================================= */}
-      <PastorsCorner onNavigate={onNavigate} />
-
-      {/* ========================================================================= */}
-      {/* 6. UPCOMING EVENTS GRID */}
-      {/* ========================================================================= */}
-      <section className="py-14 sm:py-20" id="upcoming-events">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* ===================================================================== */}
+      {/* 5. FIND YOUR PLACE: next steps as a photo grid                         */}
+      {/* ===================================================================== */}
+      <section className="py-20 sm:py-28" id="next-steps">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <SectionHeader
-            eyebrow="Gather, worship & grow"
-            title="Upcoming Events"
-            action={{ label: "All events", onClick: () => onNavigate("events") }}
+            eyebrow="Find your place"
+            title={content.experienceSectionTitle}
+            subtitle={content.experienceSectionSubtitle}
           />
 
-          <m.ul {...staggerContainer(0.1)} className="divide-y divide-forest-950/15 border-b border-forest-950/15">
-            {events.slice(0, 3).map((event) => (
-              <m.li
-                key={event.id}
-                variants={staggerItem}
-                className="group grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-8 items-center py-7 first:pt-0"
-              >
-                <div className="sm:col-span-3 relative aspect-[16/10] overflow-hidden rounded-2xl bg-forest-900">
-                  <PosterImage
-                    src={getBanner("event_" + event.id, event.image)}
-                    alt={event.name}
-                  />
-                </div>
-                <div className="sm:col-span-6">
-                  <p className="text-xs uppercase tracking-wider text-gold-700">
-                    {event.category} · {event.date}
-                  </p>
-                  <h3 className="mt-2 font-display text-2xl sm:text-3xl text-forest-950">
-                    {event.name}
-                  </h3>
-                  <p className="mt-2 text-base text-slate-600 line-clamp-2">
-                    {event.shortDescription}
-                  </p>
-                  <p className="mt-3 flex items-center gap-2 text-sm text-slate-500">
-                    <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span className="truncate">{event.venue}</span>
-                  </p>
-                </div>
-                <div className="sm:col-span-3 sm:text-right">
-                  <button
-                    onClick={() => onRegisterEvent(event)}
-                    className="px-6 py-3 bg-forest-950 hover:bg-forest-800 text-white font-semibold text-sm transition-colors cursor-pointer"
-                  >
-                    Event details
-                  </button>
-                </div>
-              </m.li>
-            ))}
-          </m.ul>
+          <m.div {...staggerContainer(0.08)} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2 gap-4 sm:gap-5 lg:h-[640px]">
+            {/* Ministries: the largest tile */}
+            <m.button
+              variants={staggerItem}
+              onClick={() => onNavigate("ministries")}
+              className="bento-tile group sm:col-span-2 lg:col-span-6 lg:row-span-2 min-h-[380px]"
+            >
+              <img src="/assets/photos/wisdom-summit-sisters.webp" alt="" loading="lazy" className="bento-img" />
+              <span className="bento-shade" />
+              <span className="bento-body">
+                <span className="eyebrow text-gold-300">Ministries</span>
+                <span className="mt-2 block font-display text-4xl sm:text-5xl text-white">Find your people</span>
+                <span className="mt-3 block max-w-md text-white/80">
+                  Men, women, youth, children and service teams: there is a place for your gifts.
+                </span>
+              </span>
+              <ArrowUpRight className="bento-arrow" aria-hidden="true" />
+            </m.button>
+
+            {/* Grow */}
+            <m.button
+              variants={staggerItem}
+              onClick={() => onNavigate("grow")}
+              className="bento-tile group lg:col-span-3 min-h-[280px]"
+            >
+              <img src="/assets/optimized/open_bible.webp" alt="" loading="lazy" className="bento-img" />
+              <span className="bento-shade" />
+              <span className="bento-body">
+                <span className="eyebrow text-gold-300">Grow</span>
+                <span className="mt-2 block font-display text-3xl text-white">Grow in the Word</span>
+              </span>
+              <ArrowUpRight className="bento-arrow" aria-hidden="true" />
+            </m.button>
+
+            {/* Prayer: solid evergreen tile */}
+            <m.button
+              variants={staggerItem}
+              onClick={() => onNavigate("prayer")}
+              className="bento-tile group lg:col-span-3 min-h-[230px] sm:min-h-[280px] bg-forest-900"
+            >
+              <span className="bento-body">
+                <Flame className="w-8 h-8 text-gold-300" aria-hidden="true" />
+                <span className="mt-auto pt-8 eyebrow text-gold-300">
+                  {content.midweekServiceDay} · {content.midweekServiceTime}
+                </span>
+                <span className="mt-2 block font-display text-3xl text-white">{content.experienceMod3Title}</span>
+                <span className="mt-2 block text-sm text-white/70">Ask us to pray with you, any day.</span>
+              </span>
+              <ArrowUpRight className="bento-arrow" aria-hidden="true" />
+            </m.button>
+
+            {/* Events */}
+            <m.button
+              variants={staggerItem}
+              onClick={() => onNavigate("events")}
+              className="bento-tile group lg:col-span-3 min-h-[280px]"
+            >
+              <img src="/assets/photos/wisdom-summit-team-lineup.webp" alt="" loading="lazy" className="bento-img" />
+              <span className="bento-shade" />
+              <span className="bento-body">
+                <span className="eyebrow text-gold-300">Events</span>
+                <span className="mt-2 block font-display text-3xl text-white">Gather with us</span>
+              </span>
+              <ArrowUpRight className="bento-arrow" aria-hidden="true" />
+            </m.button>
+
+            {/* Give: solid accent tile */}
+            <m.button
+              variants={staggerItem}
+              onClick={() => onNavigate("give")}
+              className="bento-tile group lg:col-span-3 min-h-[230px] sm:min-h-[280px] bg-gold-400"
+            >
+              <span className="bento-body">
+                <HeartHandshake className="w-8 h-8 text-forest-950" aria-hidden="true" />
+                <span className="mt-auto pt-8 eyebrow text-forest-950/70">Generosity</span>
+                <span className="mt-2 block font-display text-3xl text-forest-950">Give online</span>
+                <span className="mt-2 block text-sm text-forest-950/75">Tithes, offerings and pledges by MoMo or bank.</span>
+              </span>
+              <ArrowUpRight className="bento-arrow !text-forest-950" aria-hidden="true" />
+            </m.button>
+          </m.div>
         </div>
       </section>
 
-      {/* ========================================================================= */}
-      {/* SCRIPTURE BAND - a pause between sections */}
-      {/* ========================================================================= */}
-      <section className="relative isolate overflow-hidden bg-forest-950 py-20 sm:py-28 text-white">
+      {/* ===================================================================== */}
+      {/* 6. UPCOMING EVENTS                                                     */}
+      {/* ===================================================================== */}
+      {events.length > 0 && (
+        <section className="pb-20 sm:pb-28" id="upcoming-events">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <SectionHeader
+              eyebrow="What's on"
+              title="Upcoming events"
+              action={{ label: "All events", onClick: () => onNavigate("events") }}
+            />
+
+            <m.ul {...staggerContainer(0.08)} className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {events.slice(0, 3).map((event) => {
+                const badge = dateBadge(event.date);
+                return (
+                  <m.li key={event.id} variants={staggerItem}>
+                    <button
+                      onClick={() => onRegisterEvent(event)}
+                      className="group w-full h-full text-left flex flex-col bg-white rounded-[1.5rem] overflow-hidden ring-1 ring-forest-950/8 transition-shadow hover:shadow-lift cursor-pointer"
+                    >
+                      <span className="relative block aspect-[16/10] overflow-hidden bg-forest-900">
+                        <PosterImage src={getBanner("event_" + event.id, event.image)} alt={event.name} />
+                        {badge && (
+                          <span className="absolute top-4 left-4 w-16 rounded-xl bg-white text-center py-2 shadow-md">
+                            <span className="block font-display text-2xl leading-none text-forest-950">{badge.day}</span>
+                            <span className="mt-1 block eyebrow text-[0.65rem] text-gold-700">{badge.month}</span>
+                          </span>
+                        )}
+                      </span>
+                      <span className="flex-1 flex flex-col p-6">
+                        <span className="eyebrow text-gold-700">{event.category}</span>
+                        <span className="mt-2 font-display text-2xl text-forest-950">{event.name}</span>
+                        <span className="mt-2 text-slate-600 line-clamp-2">{event.shortDescription}</span>
+                        <span className="mt-auto pt-5 flex items-center gap-2 text-sm text-slate-500">
+                          <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
+                          <span className="truncate">
+                            {event.date} · {event.venue}
+                          </span>
+                        </span>
+                      </span>
+                    </button>
+                  </m.li>
+                );
+              })}
+            </m.ul>
+          </div>
+        </section>
+      )}
+
+      {/* ===================================================================== */}
+      {/* 7. SCRIPTURE BAND: a pause between sections                            */}
+      {/* ===================================================================== */}
+      <section className="relative isolate overflow-hidden bg-forest-950 py-24 sm:py-32 text-white">
         <img
           src="/assets/photos/wisdom-summit-team-lineup.webp"
           alt=""
           aria-hidden="true"
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 -z-10 w-full h-full object-cover object-center opacity-25 grayscale"
+          className="absolute inset-0 -z-10 w-full h-full object-cover object-center opacity-20 grayscale"
         />
         <m.figure {...reveal()} className="max-w-5xl mx-auto px-6 text-center">
-          <blockquote className="font-serif text-4xl sm:text-6xl lg:text-7xl leading-[1.08] tracking-[-0.01em]">
-            “Happy is the one who finds <span className="italic text-gold-400">wisdom</span>, and the one who gets understanding.”
+          <blockquote className="font-display text-4xl sm:text-6xl lg:text-7xl leading-[1.08]">
+            “Happy is the one who finds <span className="accent-serif text-gold-300">wisdom</span>, and the one who gets understanding.”
           </blockquote>
-          <figcaption className="mt-8 text-sm uppercase tracking-wider text-gold-300">
-            Proverbs 3:13
-          </figcaption>
+          <figcaption className="mt-8 eyebrow text-gold-300">Proverbs 3:13</figcaption>
         </m.figure>
       </section>
 
-      {/* ========================================================================= */}
-      {/* 10. TESTIMONIES SECTION */}
-      {/* ========================================================================= */}
+      {/* ===================================================================== */}
+      {/* 8. TESTIMONIES                                                         */}
+      {/* ===================================================================== */}
       {publishedTestimonies.length > 0 && (
-        <section
-          className="py-14 sm:py-20 bg-mist-100"
-          id="testimonies"
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="py-20 sm:py-28 bg-mist-100" id="testimonies">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
             <SectionHeader
               eyebrow="Stories of faith"
-              title="Stories of hope, faith & transformation"
+              title="What God is doing"
               action={{ label: "Share your story", onClick: () => setShowTestimonyModal(true) }}
             />
-
             <m.div
               {...staggerContainer(0.08)}
-              className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="flex gap-5 overflow-x-auto pb-3 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {publishedTestimonies.map((item) => (
-                <m.div
+                <m.figure
                   key={item.id}
                   variants={staggerItem}
-                  className="min-w-[min(86vw,330px)] sm:min-w-[360px] snap-start bg-mist-50 p-8 flex flex-col justify-between min-h-[300px]"
+                  className="min-w-[min(86vw,360px)] sm:min-w-[400px] snap-start bg-white rounded-[1.5rem] p-8 flex flex-col justify-between min-h-[300px] ring-1 ring-forest-950/8"
                 >
-                  <div className="space-y-4">
-                    <Quote className="w-7 h-7 text-gold-500" aria-hidden="true" />
-                    <h3 className="font-display text-2xl text-forest-950">
-                      {item.title}
-                    </h3>
-                    <p className="text-slate-600 text-base leading-relaxed">
-                      “{item.testimony}”
-                    </p>
+                  <div>
+                    <Quote className="w-8 h-8 text-gold-500" aria-hidden="true" />
+                    <h3 className="mt-4 font-display text-2xl text-forest-950">{item.title}</h3>
+                    <blockquote className="mt-3 text-slate-600 leading-relaxed">“{item.testimony}”</blockquote>
                   </div>
-
-                  <div className="pt-6 mt-6 border-t border-forest-950/10 flex items-end justify-between gap-4">
-                    <div>
-                      <span className="text-forest-950 font-semibold block">
-                        {item.personName}
-                      </span>
-                      <span className="text-slate-500 text-sm">
-                        {item.date}
-                      </span>
-                    </div>
-                    <span className="text-xs uppercase tracking-wider text-gold-700">
-                      {item.category}
+                  <figcaption className="pt-6 mt-6 border-t border-forest-950/10 flex items-end justify-between gap-4">
+                    <span>
+                      <span className="block text-forest-950 font-semibold">{item.personName}</span>
+                      <span className="text-slate-500 text-sm">{item.date}</span>
                     </span>
-                  </div>
-                </m.div>
+                    <span className="eyebrow text-gold-700">{item.category}</span>
+                  </figcaption>
+                </m.figure>
               ))}
             </m.div>
           </div>
         </section>
       )}
 
+      {/* ===================================================================== */}
+      {/* 9. VISIT US: the closing invitation                                    */}
+      {/* ===================================================================== */}
+      <section className="py-20 sm:py-28" id="visit-us">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <m.div
+            {...reveal()}
+            className="relative overflow-hidden rounded-[2rem] bg-forest-900 text-white px-7 py-14 sm:px-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end"
+          >
+            <div className="lg:col-span-7">
+              <p className="eyebrow text-gold-300">There's a seat saved for you</p>
+              <h2 className="mt-4 font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.98]">
+                Come and see <span className="accent-serif text-gold-300">for yourself.</span>
+              </h2>
+              <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
+                <button onClick={() => onNavigate("new-here")} className="btn-primary">
+                  Plan your visit
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+                <button onClick={() => onNavigate("contact")} className="text-link text-white">
+                  Get in touch
+                </button>
+              </div>
+            </div>
+            <dl className="lg:col-span-5 grid grid-cols-2 gap-x-8 gap-y-7 lg:border-l lg:border-white/15 lg:pl-12">
+              {services.map((s) => (
+                <div key={s.label}>
+                  <dt className="eyebrow text-white/55">{s.label}</dt>
+                  <dd className="mt-1 font-display text-3xl">{s.time}</dd>
+                </div>
+              ))}
+              <div className="col-span-2">
+                <dt className="eyebrow text-white/55">Where</dt>
+                <dd className="mt-1 text-lg text-white/90">
+                  {content.churchAddress}
+                  <a
+                    href={directionsUrl(content.churchAddress)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 flex w-fit items-center gap-2 text-sm font-semibold text-gold-300 hover:text-white transition-colors"
+                  >
+                    <Navigation className="w-4 h-4" aria-hidden="true" />
+                    Open in Google Maps
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </m.div>
+        </div>
+      </section>
+
       {/* Share Testimony Modal */}
       {showTestimonyModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-lg bg-forest-900 border border-forest-700 rounded-2xl p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-forest-700 pb-3">
-              <h3 className="font-bold text-white text-base font-serif-title">
-                Share Your Testimony
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="testimony-title"
+        >
+          <div className="w-full max-w-lg bg-white rounded-[1.5rem] p-7 shadow-2xl">
+            <div className="flex items-center justify-between">
+              <h3 id="testimony-title" className="font-display text-2xl text-forest-950">
+                Share your testimony
               </h3>
               <button
                 onClick={() => setShowTestimonyModal(false)}
-                className="text-emerald-300 hover:text-white cursor-pointer"
+                className="w-9 h-9 rounded-full grid place-items-center text-slate-500 hover:bg-mist-100 cursor-pointer"
+                aria-label="Close"
               >
                 ✕
               </button>
             </div>
 
             {testimonySuccess ? (
-              <div className="py-8 text-center text-emerald-300 space-y-2">
-                <CheckCircle2 className="w-10 h-10 mx-auto text-gold-300" />
-                <p className="text-sm font-bold text-white">
-                  Thank you for sharing what God has done!
-                </p>
-                <p className="text-xs text-emerald-300/70">
-                  Your praise report has been submitted to the pastoral team.
-                </p>
+              <div className="py-10 text-center">
+                <CheckCircle2 className="w-10 h-10 mx-auto text-gold-600" aria-hidden="true" />
+                <p className="mt-3 font-semibold text-forest-950">Thank you for sharing what God has done!</p>
+                <p className="mt-1 text-sm text-slate-600">Your praise report has been sent to the pastoral team.</p>
               </div>
             ) : (
-              <form
-                onSubmit={handleTestimonySubmit}
-                className="space-y-3 text-xs"
-              >
+              <form onSubmit={handleTestimonySubmit} className="mt-6 space-y-4">
+                {[
+                  { id: "t-name", label: "Your name", value: testimonyName, set: setTestimonyName, placeholder: "e.g. Brother Kojo" },
+                  { id: "t-title", label: "Title", value: testimonyTitle, set: setTestimonyTitle, placeholder: "e.g. Breakthrough in employment" },
+                ].map((f) => (
+                  <div key={f.id}>
+                    <label htmlFor={f.id} className="block text-sm font-semibold text-forest-950 mb-1.5">
+                      {f.label}
+                    </label>
+                    <input
+                      id={f.id}
+                      type="text"
+                      required
+                      value={f.value}
+                      onChange={(e) => f.set(e.target.value)}
+                      placeholder={f.placeholder}
+                      className="w-full px-4 py-3 bg-mist-50 border border-forest-950/15 rounded-xl text-forest-950 focus:outline-none focus:ring-2 focus:ring-gold-500"
+                    />
+                  </div>
+                ))}
                 <div>
-                  <label className="block text-emerald-200 font-semibold uppercase mb-1">
-                    Your Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={testimonyName}
-                    onChange={(e) => setTestimonyName(e.target.value)}
-                    placeholder="e.g. Brother Kojo"
-                    className="w-full px-3.5 py-2.5 bg-forest-950 border border-forest-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-gold-500"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-emerald-200 font-semibold uppercase mb-1">
-                    Testimony Title *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={testimonyTitle}
-                    onChange={(e) => setTestimonyTitle(e.target.value)}
-                    placeholder="e.g. Breakthrough in Employment"
-                    className="w-full px-3.5 py-2.5 bg-forest-950 border border-forest-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-gold-500"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-emerald-200 font-semibold uppercase mb-1">
-                    Your Praise Report *
+                  <label htmlFor="t-body" className="block text-sm font-semibold text-forest-950 mb-1.5">
+                    Your praise report
                   </label>
                   <textarea
+                    id="t-body"
                     rows={4}
                     required
                     value={testimonyContent}
                     onChange={(e) => setTestimonyContent(e.target.value)}
-                    placeholder="Describe how the Lord intervened or answered prayer..."
-                    className="w-full px-3.5 py-2.5 bg-forest-950 border border-forest-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-gold-500"
+                    placeholder="Tell us how the Lord answered prayer…"
+                    className="w-full px-4 py-3 bg-mist-50 border border-forest-950/15 rounded-xl text-forest-950 focus:outline-none focus:ring-2 focus:ring-gold-500"
                   />
                 </div>
-
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    className="w-full py-3 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider rounded-lg transition-colors cursor-pointer"
-                  >
-                    SUBMIT PRAISE REPORT
-                  </button>
-                </div>
+                <button type="submit" className="btn-dark w-full justify-center">
+                  Send praise report
+                </button>
               </form>
             )}
           </div>
         </div>
       )}
-
-
     </div>
   );
 };

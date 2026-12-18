@@ -373,11 +373,11 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="hidden xl:flex items-center space-x-2.5">
             <button
               onClick={() => handleNavClick("give")}
-              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-lg border border-forest-900 text-forest-900 hover:bg-forest-900 hover:text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+              className="btn-dark !min-h-[2.75rem] !px-5 !text-sm"
               id="nav-give-btn"
             >
-              <Heart className="w-3.5 h-3.5" />
-              <span>GIVE</span>
+              <Heart className="w-4 h-4" aria-hidden="true" />
+              <span>Give</span>
             </button>
           </div>
 
@@ -385,10 +385,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex xl:hidden items-center space-x-2">
             <button
               onClick={() => handleNavClick("give")}
-              className="px-3.5 py-1.5 rounded-md border border-forest-900 text-forest-900 font-bold text-xs uppercase tracking-wider flex items-center space-x-1"
+              className="btn-dark !min-h-[2.4rem] !px-4 !text-sm !gap-1.5"
             >
-              <Heart className="w-3 h-3 fill-forest-950" />
-              <span>GIVE</span>
+              <Heart className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Give</span>
             </button>
 
             <button

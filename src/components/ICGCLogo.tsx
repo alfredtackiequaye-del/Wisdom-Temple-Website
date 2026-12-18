@@ -34,26 +34,26 @@ export const ICGCLogo: React.FC<ICGCLogoProps> = ({
       case "sm":
         return {
           wrapper: "h-8 w-10 aspect-[580/470]",
-          title: "text-sm font-bold",
+          title: "text-base",
           tagline: "text-[8.5px]",
         };
       case "lg":
         return {
           wrapper: "h-12 w-[60px] aspect-[580/470]",
-          title: "text-xl font-bold",
+          title: "text-2xl",
           tagline: "text-[11px]",
         };
       case "xl":
         return {
           wrapper: "h-16 w-[80px] aspect-[580/470]",
-          title: "text-2xl font-bold",
+          title: "text-3xl",
           tagline: "text-[13px]",
         };
       case "md":
       default:
         return {
           wrapper: "h-10 w-[50px] aspect-[580/470]",
-          title: "text-base sm:text-lg font-bold",
+          title: "text-xl sm:text-[1.4rem]",
           tagline: "text-[9.5px]",
         };
     }
@@ -128,11 +128,16 @@ export const ICGCLogo: React.FC<ICGCLogoProps> = ({
   return (
     <div className={`flex items-center space-x-3 select-none ${className}`}>
       {emblem}
-      <div className="flex flex-col justify-center">
+      <div className="flex flex-col justify-center leading-none">
         <span
-          className={`${dims.title} tracking-tight font-sans ${isLight ? "text-forest-800" : "text-white"}`}
+          className={`text-[0.62rem] font-semibold uppercase tracking-[0.22em] ${isLight ? "text-forest-700" : "text-gold-300"}`}
         >
-          ICGC WISDOM TEMPLE
+          ICGC
+        </span>
+        <span
+          className={`${dims.title} mt-1 font-display !font-semibold tracking-tight ${isLight ? "text-forest-950" : "text-white"}`}
+        >
+          Wisdom Temple
         </span>
       </div>
     </div>

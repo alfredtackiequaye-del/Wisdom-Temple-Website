@@ -58,53 +58,52 @@ export const PastorsCorner: React.FC<PastorsCornerProps> = ({
   const activePastorImage = getBanner('pastoral_couple', pastorImage);
 
   return (
-    <section className="py-14 sm:py-20 bg-white border-b border-mist-200" id="pastors-corner">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        <m.div {...reveal()} className="lg:col-span-5">
-          <img
-            src={activePastorImage}
-            onError={(e) => {
-              const target = e.currentTarget;
-              if (target.src !== '/rev_gabriel_and_helena_dela.jpg') {
-                target.src = '/rev_gabriel_and_helena_dela.jpg';
-              }
-            }}
-            alt={`${pastorName} - ${pastorTitle}`}
-            className="w-full max-w-md mx-auto aspect-[4/5] object-cover object-top rounded-2xl shadow-lg"
-          />
+    <section className="py-20 sm:py-28 bg-mist-50" id="pastors-corner">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+        <m.div {...reveal()} className="lg:col-span-5 relative">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-mist-200">
+            <img
+              src={activePastorImage}
+              onError={(e) => {
+                const target = e.currentTarget;
+                if (!target.src.endsWith('/rev_gabriel_and_helena_dela.jpg')) {
+                  target.src = '/rev_gabriel_and_helena_dela.jpg';
+                }
+              }}
+              alt={`${content.combinedPastoralTitle || pastorName}`}
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover object-top"
+            />
+          </div>
+          <p className="mt-5 text-sm text-slate-600">
+            <span className="font-semibold text-forest-950">{content.combinedPastoralTitle || pastorName}</span>
+            <br />
+            Senior Pastors, ICGC Wisdom Temple
+          </p>
         </m.div>
 
         <m.div {...reveal(0.1)} className="lg:col-span-7">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-700">
-            A word from our pastor
-          </p>
-          <h2 className="mt-3 font-serif-title text-3xl sm:text-4xl lg:text-5xl text-forest-900">
-            {weeklyTheme}
+          <p className="eyebrow text-gold-700">A welcome from our pastors</p>
+          <h2 className="mt-4 font-display text-5xl sm:text-6xl text-forest-950">
+            You are <span className="accent-serif text-gold-600">home.</span>
           </h2>
-          <p className="mt-3 text-sm text-slate-500 italic">{weeklyScripture}</p>
 
-          <blockquote className="mt-7 border-l-2 border-gold-500 pl-6 text-lg leading-relaxed text-slate-700 line-clamp-6">
-            {greetingSummary}
+          <blockquote className="mt-8 font-display text-2xl sm:text-[1.7rem] leading-snug text-forest-950/90 line-clamp-6">
+            “{greetingSummary}”
           </blockquote>
-          <p className="mt-5 pl-6 text-sm text-slate-600">
-            <span className="font-semibold text-forest-900">{pastorName}</span>
-            {' · '}
-            {pastorTitle}
-          </p>
+
+          <div className="mt-8 pt-6 border-t border-forest-950/10">
+            <p className="eyebrow text-slate-500">This week's charge</p>
+            <p className="mt-2 font-display text-xl text-forest-950">{weeklyTheme}</p>
+            <p className="mt-1 text-sm text-slate-500 italic">{weeklyScripture}</p>
+          </div>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <button
-              onClick={() => setIsModalOpen(true)}
-              className="px-6 py-3.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-semibold text-sm transition-colors cursor-pointer"
-            >
+            <button onClick={() => setIsModalOpen(true)} className="btn-dark">
               Read the full message
             </button>
-            <button
-              onClick={() => onNavigate('about', 'leadership')}
-              className="group inline-flex items-center gap-2 text-sm font-semibold text-forest-900 hover:text-gold-700 transition-colors cursor-pointer"
-            >
+            <button onClick={() => onNavigate('about', 'leadership')} className="text-link text-forest-950">
               Meet our pastors
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
           </div>
         </m.div>

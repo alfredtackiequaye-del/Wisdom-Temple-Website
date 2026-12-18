@@ -20,8 +20,8 @@ const splitLastWord = (title: string): [string, string] => {
 };
 
 /**
- * The site's one section heading: mono eyebrow, heavy headline with the last
- * word in Instrument Serif italic, an optional arrow link, and a hairline.
+ * The site's one section heading: small eyebrow, serif headline with the last
+ * word in serif italic, an optional arrow link, and a hairline.
  */
 export const SectionHeader: React.FC<SectionHeaderProps> = ({
   eyebrow,
@@ -42,7 +42,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       <div className="lg:col-span-8">
         {eyebrow && (
           <p
-            className={`text-xs uppercase tracking-wider ${dark ? "text-gold-300" : "text-gold-700"}`}
+            className={`eyebrow ${dark ? "text-gold-300" : "text-gold-700"}`}
           >
             {eyebrow}
           </p>
@@ -52,7 +52,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
           className={`mt-3 font-display text-4xl sm:text-5xl lg:text-6xl ${dark ? "text-white" : "text-forest-950"}`}
         >
           {lead && <>{lead} </>}
-          <span className={dark ? "text-gold-400" : "text-gold-600"}>{last}</span>
+          <span className={`accent-serif ${dark ? "text-gold-300" : "text-gold-600"}`}>{last}</span>
         </h2>
         {subtitle && (
           <p
