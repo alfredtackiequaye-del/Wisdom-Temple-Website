@@ -1,18 +1,18 @@
 import React, { useState } from 'react';
 import { PageId } from '../types';
 import { useSiteContent } from '../utils/contentManager';
-import { 
-  Clock, 
-  MapPin, 
-  Phone, 
-  Mail, 
-  Heart, 
-  CheckCircle2, 
-  ArrowRight, 
-  Sparkles, 
-  Youtube, 
-  Send, 
-  Lock 
+import { ICGCLogo } from './ICGCLogo';
+import {
+  Clock,
+  MapPin,
+  Phone,
+  Mail,
+  Heart,
+  CheckCircle2,
+  Youtube,
+  Facebook,
+  Instagram,
+  Music2,
 } from 'lucide-react';
 
 interface FooterProps {
@@ -32,25 +32,32 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
     }
   };
 
+  const socials = [
+    { href: content.socialYoutube, label: 'YouTube', Icon: Youtube },
+    { href: content.socialFacebook, label: 'Facebook', Icon: Facebook },
+    { href: content.socialInstagram, label: 'Instagram', Icon: Instagram },
+    { href: content.socialTiktok, label: 'TikTok', Icon: Music2 },
+  ].filter((s) => s.href);
+
   const handleNav = (page: PageId, subTab?: string) => {
     onNavigate(page, subTab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="bg-forest-950 text-emerald-100/80 border-t-2 border-gold-500/40 relative overflow-hidden" id="main-footer">
+    <footer className="bg-forest-950 text-emerald-100/85 relative overflow-hidden" id="main-footer">
       {/* Newsletter / Bulletin Bar */}
-      <div className="bg-forest-900 border-b border-forest-700/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-7">
-              <div className="text-xs font-semibold text-gold-400 uppercase tracking-[0.2em] mb-2">
+              <div className="eyebrow text-gold-300 mb-3">
                 {content.bulletinEyebrow}
               </div>
-              <h3 className="text-xl sm:text-2xl text-white font-serif-title">
+              <h3 className="text-2xl sm:text-3xl text-white font-serif-title">
                 {content.bulletinTitle}
               </h3>
-              <p className="text-xs sm:text-sm text-emerald-200/70 mt-1 max-w-xl">
+              <p className="text-[0.95rem] text-emerald-100/80 mt-2 max-w-xl">
                 {content.bulletinDescription}
               </p>
             </div>
@@ -69,7 +76,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     value={newsletterEmail}
                     onChange={(e) => setNewsletterEmail(e.target.value)}
                     placeholder="Enter your email address"
-                    className="flex-1 px-4 py-2.5 bg-forest-950 border border-forest-700 rounded-lg text-white placeholder-emerald-400/50 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500"
+                    className="flex-1 min-h-[3.25rem] px-5 bg-white/5 border border-white/20 rounded-full text-white placeholder-emerald-100/50 text-[0.95rem] focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400"
                   />
                   <button
                     type="submit"
@@ -84,191 +91,130 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         </div>
       </div>
 
-      {/* Main Footer Directory - Clean, Simple, Professional 3-Column Layout */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-          {/* Column 1: Connect & Social Channels */}
-          <div className="space-y-4">
-            <h4 className="text-xs font-bold text-gold-300 uppercase tracking-wider border-b border-forest-700 pb-2">
-              Connect With Us
-            </h4>
-            <p className="text-xs text-emerald-200/70 leading-relaxed">
+      {/* Main footer: brand, visit, explore, contact */}
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-16 pb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
+          {/* Brand */}
+          <div className="lg:col-span-4 space-y-6">
+            <button onClick={() => handleNav('home')} className="cursor-pointer rounded-md" aria-label="ICGC Wisdom Temple home">
+              <ICGCLogo size="lg" variant="horizontal" theme="dark" />
+            </button>
+            <p className="max-w-sm text-[0.95rem] leading-relaxed text-emerald-100/85">
               {content.footerConnectDescription}
             </p>
+            <dl className="grid grid-cols-2 gap-4 max-w-sm">
+              <div>
+                <dt className="eyebrow text-gold-300">{content.sundayServiceDay}</dt>
+                <dd className="mt-1 font-display text-2xl text-white">{content.sundayServiceTime}</dd>
+              </div>
+              <div>
+                <dt className="eyebrow text-gold-300">{content.midweekServiceDay}</dt>
+                <dd className="mt-1 font-display text-2xl text-white">{content.midweekServiceTime}</dd>
+              </div>
+            </dl>
+            {socials.length > 0 && (
+              <ul className="flex items-center gap-2.5" aria-label="Social media">
+                {socials.map(({ href, label, Icon }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      title={label}
+                      className="w-10 h-10 rounded-full border border-white/20 text-white hover:bg-gold-400 hover:border-gold-400 hover:text-forest-950 flex items-center justify-center transition-colors"
+                    >
+                      <Icon className="w-[18px] h-[18px]" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
 
-            {/* Official Social Links */}
-            <div className="pt-1">
-              <div className="flex items-center space-x-2.5">
-                {content.socialFacebook && <a
-                  href={content.socialYoutube}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-forest-900 border border-forest-700 hover:border-gold-500 text-emerald-300 hover:text-gold-300 flex items-center justify-center transition-[background-color,border-color,color,box-shadow,opacity,transform] hover:scale-105 shadow-sm"
-                  aria-label="YouTube"
-                  title="YouTube"
-                >
-                  <Youtube className="w-4 h-4" />
-                </a>}
-                {content.socialInstagram && <a
-                  href={content.socialFacebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-forest-900 border border-forest-700 hover:border-gold-500 text-emerald-300 hover:text-gold-300 flex items-center justify-center transition-[background-color,border-color,color,box-shadow,opacity,transform] hover:scale-105 shadow-sm font-bold text-xs"
-                  aria-label="Facebook"
-                  title="Facebook"
-                >
-                  f
-                </a>}
-                {content.socialTiktok && <a
-                  href={content.socialInstagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-forest-900 border border-forest-700 hover:border-gold-500 text-emerald-300 hover:text-gold-300 flex items-center justify-center transition-[background-color,border-color,color,box-shadow,opacity,transform] hover:scale-105 shadow-sm font-bold text-xs"
-                  aria-label="Instagram"
-                  title="Instagram"
-                >
-                  ig
-                </a>}
+          {/* Visit */}
+          <div className="lg:col-span-3">
+            <h4 className="eyebrow text-gold-300">Visit us</h4>
+            <ul className="mt-5 space-y-4 text-[0.95rem]">
+              <li className="flex gap-3">
+                <MapPin className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <span className="leading-relaxed text-emerald-100/90">{content.churchAddress}</span>
+              </li>
+              <li className="flex gap-3">
+                <Clock className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <span className="leading-relaxed text-emerald-100/90">
+                  <span className="block text-white font-medium">Office hours</span>
+                  {content.officeHours}
+                </span>
+              </li>
+            </ul>
+            <button onClick={() => handleNav('new-here')} className="mt-6 text-link text-white">
+              Plan your visit
+            </button>
+          </div>
+
+          {/* Explore */}
+          <nav className="lg:col-span-2" aria-label="Footer">
+            <h4 className="eyebrow text-gold-300">Explore</h4>
+            <ul className="mt-5 space-y-3 text-[0.95rem]">
+              {([
+                ['about', 'About us'],
+                ['watch-listen', 'Sermons'],
+                ['ministries', 'Ministries'],
+                ['events', 'Events'],
+                ['gallery', 'Gallery'],
+                ['prayer', 'Prayer requests'],
+              ] as [PageId, string][]).map(([page, label]) => (
+                <li key={page}>
+                  <button onClick={() => handleNav(page)} className="text-emerald-100/90 hover:text-gold-300 transition-colors cursor-pointer">
+                    {label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Contact */}
+          <div className="lg:col-span-3">
+            <h4 className="eyebrow text-gold-300">Contact</h4>
+            <ul className="mt-5 space-y-4 text-[0.95rem]">
+              <li className="flex gap-3">
+                <Phone className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" aria-hidden="true" />
                 <a
-                  href={content.socialTiktok}
+                  href={`https://wa.me/233${content.churchWhatsApp.replace(/^0/, '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-forest-900 border border-forest-700 hover:border-gold-500 text-emerald-300 hover:text-gold-300 flex items-center justify-center transition-[background-color,border-color,color,box-shadow,opacity,transform] hover:scale-105 shadow-sm font-bold text-xs"
-                  aria-label="TikTok"
-                  title="TikTok"
+                  className="text-emerald-100/90 hover:text-gold-300 transition-colors"
                 >
-                  tt
+                  <span className="block text-white font-medium">WhatsApp / Phone</span>
+                  {content.churchPhone}
                 </a>
-                <button
-                  onClick={() => handleNav('contact')}
-                  className="w-9 h-9 rounded-full bg-forest-900 border border-forest-700 hover:border-gold-500 text-emerald-300 hover:text-gold-300 flex items-center justify-center transition-[background-color,border-color,color,box-shadow,opacity,transform] hover:scale-105 shadow-sm cursor-pointer"
-                  aria-label="Send Message"
-                  title="Contact Church Office"
-                >
-                  <Send className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Column 2: Quick Navigation */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-bold text-gold-300 uppercase tracking-wider border-b border-forest-700 pb-2">
-              Quick Links
-            </h4>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-xs sm:text-sm">
-              <button onClick={() => handleNav('about')} className="text-left hover:text-gold-300 transition-colors cursor-pointer py-0.5">
-                About Us
-              </button>
-              <button onClick={() => handleNav('watch-listen')} className="text-left hover:text-gold-300 transition-colors cursor-pointer py-0.5">
-                Sermons & Media
-              </button>
-              <button onClick={() => handleNav('ministries')} className="text-left hover:text-gold-300 transition-colors cursor-pointer py-0.5">
-                Ministries
-              </button>
-              <button onClick={() => handleNav('events')} className="text-left hover:text-gold-300 transition-colors cursor-pointer py-0.5">
-                Events Calendar
-              </button>
-              <button onClick={() => handleNav('gallery')} className="text-left hover:text-gold-300 transition-colors cursor-pointer py-0.5">
-                Photo Gallery
-              </button>
-              <button onClick={() => handleNav('prayer')} className="text-left hover:text-gold-300 transition-colors cursor-pointer py-0.5">
-                Prayer Requests
-              </button>
-              <button onClick={() => handleNav('new-here')} className="text-left hover:text-gold-300 transition-colors cursor-pointer py-0.5">
-                Plan a Visit
-              </button>
-              <button onClick={() => handleNav('contact')} className="text-left hover:text-gold-300 transition-colors cursor-pointer py-0.5">
-                Contact Office
-              </button>
-              <button 
-                onClick={() => handleNav('give')} 
-                className="col-span-2 text-left hover:text-white transition-colors text-gold-300 font-bold flex items-center space-x-1.5 cursor-pointer pt-1"
-              >
-                <Heart className="w-3.5 h-3.5 fill-gold-500 text-gold-500" />
-                <span>Give Online (Tithes & Offering)</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Column 3: Church Office & Location */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-bold text-gold-300 uppercase tracking-wider border-b border-forest-700 pb-2">
-              Church Office & Sanctuary
-            </h4>
-            <div className="space-y-3 text-xs text-emerald-200/80">
-              <div className="flex items-start space-x-2.5">
-                <MapPin className="w-4 h-4 text-gold-500 shrink-0 mt-0.5" />
-                <div>
-                  <span className="text-white font-medium block text-xs">Sanctuary</span>
-                  <span className="text-emerald-300/80 text-[11px] leading-relaxed block">
-                    {content.churchAddress}
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-2.5">
-                <Phone className="w-4 h-4 text-gold-500 shrink-0 mt-0.5" />
-                <div>
-                  <span className="text-white font-medium block text-xs">WhatsApp / Phone</span>
-                  <a 
-                    href={`https://wa.me/233${content.churchWhatsApp.replace(/^0/, '')}`} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="text-emerald-300 hover:text-gold-300 transition-colors text-xs"
-                  >
-                    {content.churchPhone}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-2.5">
-                <Mail className="w-4 h-4 text-gold-500 shrink-0 mt-0.5" />
-                <div>
-                  <span className="text-white font-medium block text-xs">Official Email</span>
-                  <a 
-                    href={`mailto:${content.churchEmail}`} 
-                    className="text-emerald-300 hover:text-gold-300 transition-colors text-xs"
-                  >
-                    {content.churchEmail}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-2.5">
-                <Clock className="w-4 h-4 text-gold-500 shrink-0 mt-0.5" />
-                <div>
-                  <span className="text-white font-medium block text-xs">Office Hours</span>
-                  <span className="text-emerald-300/80 text-[11px] block">
-                    {content.officeHours}
-                  </span>
-                </div>
-              </div>
-
-              <div className="pt-1">
-                <button
-                  onClick={() => handleNav('contact')}
-                  className="w-full py-2 px-3 bg-forest-900 hover:bg-forest-800 border border-forest-700 hover:border-gold-500/50 rounded-lg text-emerald-200 hover:text-white text-xs font-semibold text-center transition-[background-color,border-color,color,box-shadow,opacity,transform] cursor-pointer"
-                >
-                  Get Directions & Contact Form
-                </button>
-              </div>
-            </div>
+              </li>
+              <li className="flex gap-3">
+                <Mail className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <a href={`mailto:${content.churchEmail}`} className="min-w-0 break-words text-emerald-100/90 hover:text-gold-300 transition-colors">
+                  <span className="block text-white font-medium">Email</span>
+                  {content.churchEmail}
+                </a>
+              </li>
+            </ul>
+            <button onClick={() => handleNav('give')} className="mt-6 btn-primary !min-h-11 !text-sm">
+              <Heart className="w-4 h-4" aria-hidden="true" />
+              Give online
+            </button>
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright & Clean Links */}
-        <div className="mt-10 pt-6 border-t border-forest-700/60 flex flex-col sm:flex-row justify-between items-center text-xs text-emerald-300 gap-3 pb-16 sm:pb-12">
+        {/* Bottom bar */}
+        <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center text-sm text-emerald-100/70 gap-3 pb-16 sm:pb-6">
           <p>© {new Date().getFullYear()} {content.footerCopyrightNotice}</p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px]">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <button onClick={() => handleNav('about', 'beliefs')} className="hover:text-white transition-colors cursor-pointer">
               Statement of Faith
             </button>
-            <span aria-hidden="true">·</span>
             <button onClick={() => handleNav('contact')} className="hover:text-white transition-colors cursor-pointer">
-              Privacy & data enquiries
+              Privacy
             </button>
-            <span aria-hidden="true">·</span>
             <button onClick={() => handleNav('admin')} className="hover:text-white transition-colors cursor-pointer">
               Staff login
             </button>

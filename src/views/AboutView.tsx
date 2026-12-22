@@ -249,7 +249,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
             </section>
 
             {/* Pastoral leadership feature */}
-            <m.div {...reveal()} className="surface-gold ambient-glow relative overflow-hidden rounded-[2rem]">
+            <m.div {...reveal()} className="ambient-glow relative overflow-hidden rounded-[2rem] bg-forest-950 text-white shadow-xl">
               <div className="relative grid md:grid-cols-12 gap-8 p-6 sm:p-10 items-center">
                 <button
                   type="button"
@@ -369,7 +369,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
                 <p className="text-lg text-slate-600 leading-relaxed">
                   Our faith is rooted in classical charismatic orthodoxy, centered on the infallible authority of the Holy Scriptures.
                 </p>
-                <div className="surface-gold ambient-glow relative overflow-hidden rounded-3xl p-7">
+                <div className="ambient-glow relative overflow-hidden rounded-3xl bg-forest-950 text-white p-7 shadow-xl">
                   <BookOpen className="w-7 h-7 text-gold-300" aria-hidden="true" />
                   <p className="mt-4 font-serif-title text-2xl leading-snug">
                     {BELIEFS.length} articles of faith that guide how we worship, teach and live.
@@ -418,7 +418,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
             />
 
             {/* Shepherd spotlight */}
-            <m.div {...reveal()} className="surface-gold ambient-glow relative overflow-hidden rounded-[2rem]">
+            <m.div {...reveal()} className="ambient-glow relative overflow-hidden rounded-[2rem] bg-forest-950 text-white shadow-xl">
               <div className="relative grid lg:grid-cols-12 gap-10 p-6 sm:p-10 lg:p-12 items-start">
                 <div className="lg:col-span-5 lg:sticky lg:top-44">
                   <div className="on-photo relative aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl">

@@ -25,15 +25,15 @@
 
   --color-gold-700: #845a0f;
   --color-gold-600: #a8761b;
-  --color-gold-500: #d29a2e;
-  --color-gold-400: #e8b84e;
+  --color-gold-500: #c9932c;
+  --color-gold-400: #e2ad4a;
   --color-gold-300: #f0d081;
   --color-gold-200: #f7e5b0;
   --color-gold-50: #fdf7e7;
 
   /* The signature gold surface that replaces the old dark-green panels. */
-  --color-surface-gold: #e9b64c;
-  --color-surface-gold-deep: #dba43a;
+  --color-surface-gold: #e0aa48;
+  --color-surface-gold-deep: #d09a38;
 
   --color-mist-50: #fffdf8;
   --color-mist-100: #f7f2e8;
@@ -57,10 +57,10 @@
   --color-slate-100: #efede9;
   --color-slate-200: #e2dfd9;
   --color-slate-300: #c9c5bd;
-  --color-slate-400: #9b968d;
-  --color-slate-500: #6d6962;
-  --color-slate-600: #524f49;
-  --color-slate-700: #3c3a35;
+  --color-slate-400: #8a857c;
+  --color-slate-500: #5d5952;
+  --color-slate-600: #45423c;
+  --color-slate-700: #33312c;
   --color-slate-800: #282622;
   --color-slate-900: #171614;
 
@@ -110,6 +110,11 @@ textarea {
 :where(h1, h2, h3, h4, h5, h6) {
   font-family: var(--font-display);
   text-wrap: balance;
+}
+
+/* A heading styled as a small label keeps the label face. */
+:is(h1, h2, h3, h4, h5, h6).eyebrow {
+  font-family: var(--font-sans);
 }
 
 :where(button, a, input, select, textarea):focus-visible {
@@ -247,6 +252,14 @@ span.font-serif-title {
 ::selection {
   background: rgba(233, 182, 76, 0.55);
   color: var(--color-forest-950);
+}
+
+/* Hero photo shade: neutral (not green-tinted) so photographs keep their
+   natural colour, deep on the left and bottom where the words sit. */
+.hero-scrim {
+  background:
+    linear-gradient(90deg, rgb(4 12 10 / 0.86) 0%, rgb(4 12 10 / 0.6) 42%, rgb(4 12 10 / 0.18) 100%),
+    linear-gradient(0deg, rgb(4 12 10 / 0.7) 0%, rgb(4 12 10 / 0) 50%);
 }
 
 .text-shadow-hero {
@@ -564,8 +577,8 @@ span.font-serif-title {
   --color-emerald-400: #aabeb2;
   --color-gold-200: #f7e5b0;
   --color-gold-300: #f0d081;
-  --color-gold-400: #e8b84e;
-  --color-gold-500: #d29a2e;
+  --color-gold-400: #e2ad4a;
+  --color-gold-500: #c9932c;
 }
 
 /* Dark tiles nested in a gold panel become a quiet ink wash. */

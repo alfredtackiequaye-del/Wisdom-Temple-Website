@@ -77,7 +77,7 @@ export const GrowView: React.FC<GrowViewProps> = ({ onNavigate }) => {
         <m.section
           {...reveal()}
           aria-labelledby="devotional-heading"
-          className="surface-gold ambient-glow relative overflow-hidden rounded-[2rem]"
+          className="ambient-glow relative overflow-hidden rounded-[2rem] bg-forest-950 text-white shadow-xl"
         >
           <div className="relative grid lg:grid-cols-12 gap-10 p-6 sm:p-10 lg:p-14">
             <div className="lg:col-span-7 space-y-6">
@@ -94,7 +94,7 @@ export const GrowView: React.FC<GrowViewProps> = ({ onNavigate }) => {
               </h2>
 
               <blockquote className="relative rounded-2xl bg-white/[0.06] border border-white/15 p-6 pl-8 text-emerald-50">
-                <Quote className="absolute -top-3 left-5 w-7 h-7 text-forest-950 bg-surface-gold px-1" aria-hidden="true" />
+                <Quote className="absolute -top-3 left-5 w-7 h-7 text-gold-400 bg-forest-950 px-1" aria-hidden="true" />
                 <p className="font-serif-title text-xl leading-relaxed !font-normal italic">
                   "A prudent man foreseeth the evil, and hideth himself; but the simple pass on, and are punished."
                 </p>
@@ -180,7 +180,7 @@ export const GrowView: React.FC<GrowViewProps> = ({ onNavigate }) => {
           {...reveal()}
           id="foundation-school"
           aria-labelledby="foundation-heading"
-          className="surface-gold ambient-glow relative overflow-hidden rounded-[2rem] p-6 sm:p-10 lg:p-14 scroll-mt-28"
+          className="ambient-glow relative overflow-hidden rounded-[2rem] bg-forest-950 text-white shadow-xl p-6 sm:p-10 lg:p-14 scroll-mt-28"
         >
           <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">

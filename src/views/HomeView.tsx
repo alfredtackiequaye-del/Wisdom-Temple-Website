@@ -321,7 +321,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* 4. LATEST MESSAGE + recent messages                                    */}
       {/* ===================================================================== */}
       {latestSermon && (
-        <section className="surface-gold py-20 sm:py-28" id="latest-message">
+        <section className="py-20 sm:py-28 bg-forest-950 text-white" id="latest-message">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
             <SectionHeader
               tone="dark"
@@ -580,20 +580,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* ===================================================================== */}
       {/* 7. SCRIPTURE BAND: a pause between sections                            */}
       {/* ===================================================================== */}
-      <section className="surface-gold relative isolate overflow-hidden py-24 sm:py-32">
-        <img
-          src="/assets/photos/wisdom-summit-team-lineup.webp"
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          className="absolute inset-0 -z-10 w-full h-full object-cover object-center opacity-[0.07] grayscale mix-blend-multiply"
-        />
+      <section className="relative py-24 sm:py-32 bg-mist-50 text-forest-950">
         <m.figure {...reveal()} className="max-w-5xl mx-auto px-6 text-center">
           <blockquote className="font-display text-4xl sm:text-6xl lg:text-7xl leading-[1.08]">
-            “Happy is the one who finds <span className="accent-serif text-gold-300">wisdom</span>, and the one who gets understanding.”
+            “Happy is the one who finds <span className="accent-serif text-gold-600">wisdom</span>, and the one who gets understanding.”
           </blockquote>
-          <figcaption className="mt-8 eyebrow text-gold-300">Proverbs 3:13</figcaption>
+          <figcaption className="mt-8 flex items-center justify-center gap-4 eyebrow text-gold-700"><span className="h-px w-10 bg-gold-500" aria-hidden="true" />Proverbs 3:13<span className="h-px w-10 bg-gold-500" aria-hidden="true" /></figcaption>
         </m.figure>
       </section>
 

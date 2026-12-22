@@ -623,7 +623,7 @@ export const GiveView: React.FC<GiveViewProps> = ({ onNavigate, onSubmitGiving }
         )}
 
         {/* Accountability & Integrity Pledge */}
-        <div className="surface-gold rounded-3xl p-6 sm:p-12 space-y-4">
+        <div className="bg-forest-950 text-white rounded-3xl p-6 sm:p-12 space-y-4 shadow-xl">
           <div className="flex items-center space-x-2 text-gold-300 text-xs font-bold uppercase">
             <ShieldCheck className="w-4 h-4" />
             <span>FINANCIAL INTEGRITY & GOVERNANCE</span>

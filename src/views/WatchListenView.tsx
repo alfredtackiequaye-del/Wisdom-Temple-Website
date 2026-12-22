@@ -142,10 +142,10 @@ export const WatchListenView: React.FC<WatchListenViewProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         {/* Latest Message Hero Player (Displayed when not filtering search) */}
         {!searchQuery && selectedCategory === 'All' && selectedSpeaker === 'All' && sermons.length > 0 && (
-          <div className="surface-gold mb-12 rounded-3xl p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-forest-950/15">
+          <div className="mb-12 bg-forest-950 rounded-3xl p-6 sm:p-8 shadow-2xl text-white">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
               <div className="flex items-center space-x-2.5">
-                <span className="px-3 py-1 bg-red-700/10 text-red-800 text-xs font-bold rounded-full border border-red-800/30 flex items-center space-x-1.5">
+                <span className="px-3 py-1 bg-red-600/20 text-red-300 text-xs font-bold rounded-full border border-red-500/30 flex items-center space-x-1.5">
                   <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
                   <span>LATEST MESSAGE</span>
                 </span>

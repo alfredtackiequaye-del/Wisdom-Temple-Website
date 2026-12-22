@@ -135,10 +135,9 @@ export const GalleryView: React.FC = () => {
             width={1920}
             height={1080}
             decoding="async"
-            className="hero-drift w-full h-full object-cover opacity-30"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-forest-950 via-forest-950/90 to-forest-950/55" />
-          <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-forest-950/25" />
+          <div className="absolute inset-0 hero-scrim" />
         </div>
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-24 pb-10 sm:pt-28 sm:pb-14">
           <div className="max-w-3xl">
@@ -324,7 +323,7 @@ const AlbumDetail: React.FC<{ albumId: string; onBack: () => void }> = ({
   };
 
   return (
-    <section className="surface-gold mt-10 space-y-8 rounded-3xl p-5 sm:mt-12 sm:p-8">
+    <section className="mt-10 space-y-8 rounded-3xl bg-forest-950 p-5 sm:mt-12 sm:p-8">
       <button
         onClick={onBack}
         className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold-300 hover:text-white transition-colors cursor-pointer"

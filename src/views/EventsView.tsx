@@ -83,23 +83,32 @@ export const EventsView: React.FC<EventsViewProps> = ({
 
   return (
     <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
-      <section className="surface-gold relative overflow-hidden">
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-24 pb-10 sm:pt-28 sm:pb-12">
+      <section className="relative isolate overflow-hidden bg-forest-950 text-white min-h-[62vh] flex flex-col justify-end">
+        <div className="absolute inset-0 -z-10">
+          <img
+            src={getBanner('page_events_hero', '/assets/photos/wisdom-summit-full-team.webp')}
+            alt=""
+            decoding="async"
+            className="w-full h-full object-cover object-[center_35%]"
+          />
+          <div className="absolute inset-0 hero-scrim" />
+        </div>
+        <div className="relative w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-32 pb-14 sm:pb-20">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
             <div className="lg:col-span-7">
-              <p className="text-xs uppercase tracking-[0.2em] text-gold-300">Church services & special gatherings</p>
-              <h1 className="mt-5 max-w-3xl font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.98] text-white">
-                Make room for <span className="font-serif font-normal italic text-gold-400">what matters.</span>
+              <p className="eyebrow text-gold-300 text-shadow-hero">Church services & special gatherings</p>
+              <h1 className="mt-5 max-w-3xl font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.98] text-white text-shadow-title">
+                Make room for <span className="accent-serif text-gold-300">what matters.</span>
               </h1>
-              <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-emerald-100/75">
+              <p className="mt-6 max-w-xl text-lg font-medium leading-relaxed text-white text-shadow-hero">
                 Join us for worship, prayer and moments that bring our church family together.
                 There is always a place for you.
               </p>
             </div>
 
             <div className="lg:col-span-5 lg:pb-1">
-              <p className="mb-3 text-[11px] uppercase tracking-[0.18em] text-emerald-200/60">Gather with us every week</p>
-              <div className="grid grid-cols-2 divide-x divide-white/10 border-y border-white/15">
+              <p className="mb-3 eyebrow text-white/80">Gather with us every week</p>
+              <div className="grid grid-cols-2 divide-x divide-white/15 border-y border-white/20 bg-black/25 backdrop-blur-sm rounded-xl px-5">
                 {[
                   { icon: Sun, ...CHURCH_INFO.services.sunday },
                   { icon: Flame, ...CHURCH_INFO.services.midweek },
@@ -110,7 +119,7 @@ export const EventsView: React.FC<EventsViewProps> = ({
                       <span className="text-[11px] font-semibold uppercase tracking-wider">{service.day}</span>
                     </div>
                     <p className="mt-2 font-display text-2xl sm:text-3xl text-white">{service.time}</p>
-                    <p className="mt-1 text-xs text-emerald-100/65">{service.name}</p>
+                    <p className="mt-1 text-sm text-white/80">{service.name}</p>
                   </div>
                 ))}
               </div>

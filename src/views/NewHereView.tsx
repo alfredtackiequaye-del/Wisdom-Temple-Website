@@ -448,7 +448,7 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
         {/* Plan Your Visit Interactive Form */}
         <div id="pre-register" className="grid lg:grid-cols-12 gap-8 items-start scroll-mt-28">
         <m.aside {...reveal()} className="lg:col-span-4 lg:sticky lg:top-28 space-y-5">
-          <div className="surface-gold relative overflow-hidden rounded-3xl p-7">
+          <div className="relative overflow-hidden rounded-3xl bg-forest-950 text-white p-7 shadow-lg">
             <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-gold-400/15 blur-3xl" aria-hidden="true" />
             <h2 className="relative text-2xl font-serif-title text-gold-300">Find us</h2>
             <p className="relative mt-2 text-sm text-emerald-100/85 leading-relaxed">

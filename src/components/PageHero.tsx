@@ -28,7 +28,7 @@ const AccentLast: React.FC<{ text: string }> = ({ text: raw }) => {
 };
 
 /**
- * The shared page header: a full-bleed photo under an ink fade, a small eyebrow,
+ * The shared page header: a full-bleed photo under a neutral shade, a small eyebrow,
  * and a heavy left-aligned headline anchored to the bottom, ruled off from the
  * intro text. Every inner page opens the same way.
  */
@@ -48,17 +48,16 @@ export const PageHero: React.FC<PageHeroProps> = ({
   });
 
   return (
-    <section className="relative isolate overflow-hidden bg-forest-950 text-white min-h-[58vh] flex flex-col justify-end pt-28 pb-12 sm:pb-16">
+    <section className="relative isolate overflow-hidden bg-forest-950 text-white min-h-[62vh] flex flex-col justify-end pt-32 pb-14 sm:pb-20">
       <div className="absolute inset-0 -z-10">
         <img
           src={image}
           alt=""
           decoding="async"
           style={{ objectPosition: imagePosition }}
-          className="w-full h-full object-cover opacity-55"
+          className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-forest-950/60 via-forest-950/40 to-forest-950" />
-        <div className="absolute inset-0 bg-gradient-to-r from-forest-950/75 to-transparent" />
+        <div className="absolute inset-0 hero-scrim" />
       </div>
 
       <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">

@@ -11,8 +11,7 @@ import {
   MessageCircle,
   Heart,
   BookOpen,
-  Sparkles,
-  Eye
+  Sparkles
 } from 'lucide-react';
 import { PosterImage } from '../components/PosterImage';
 import { CHURCH_INFO } from '../data/churchData';
@@ -208,11 +207,11 @@ export const MinistriesView: React.FC<MinistriesViewProps> = ({
                       </div>
 
                       <div className="px-6 pb-6 grid grid-cols-2 gap-3">
-                        <button onClick={() => setActiveDetailMinistry(ministry)} className="btn-outline justify-center">
-                          <Eye className="w-4 h-4" /> View ministry
+                        <button onClick={() => setActiveDetailMinistry(ministry)} className="btn-outline justify-center whitespace-nowrap !px-3 !min-h-11 !text-sm">
+                          Learn more
                         </button>
-                        <button onClick={() => setActiveJoinMinistry(ministry)} className="btn-dark justify-center">
-                          Express interest
+                        <button onClick={() => setActiveJoinMinistry(ministry)} className="btn-dark justify-center whitespace-nowrap !px-3 !min-h-11 !text-sm">
+                          Get involved
                         </button>
                       </div>
                     </m.article>
