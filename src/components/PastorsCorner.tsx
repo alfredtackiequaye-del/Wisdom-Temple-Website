@@ -61,21 +61,23 @@ export const PastorsCorner: React.FC<PastorsCornerProps> = ({
     <section className="py-20 sm:py-28 bg-mist-50" id="pastors-corner">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
         <m.div {...reveal()} className="lg:col-span-5 relative">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-mist-200">
-            <img
-              src={activePastorImage}
-              onError={(e) => {
-                const target = e.currentTarget;
-                if (!target.src.endsWith('/rev_gabriel_and_helena_dela.jpg')) {
-                  target.src = '/rev_gabriel_and_helena_dela.jpg';
-                }
-              }}
-              alt={`${content.combinedPastoralTitle || pastorName}`}
-              loading="lazy"
-              className="absolute inset-0 w-full h-full object-cover object-top"
-            />
+          <div className="photo-frame">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-mist-200">
+              <img
+                src={activePastorImage}
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (!target.src.endsWith('/rev_gabriel_and_helena_dela.jpg')) {
+                    target.src = '/rev_gabriel_and_helena_dela.jpg';
+                  }
+                }}
+                alt={`${content.combinedPastoralTitle || pastorName}`}
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover object-top"
+              />
+            </div>
           </div>
-          <p className="mt-5 text-sm text-slate-600">
+          <p className="mt-9 text-sm text-slate-600">
             <span className="font-semibold text-forest-950">{content.combinedPastoralTitle || pastorName}</span>
             <br />
             Senior Pastors, ICGC Wisdom Temple

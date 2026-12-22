@@ -26,14 +26,14 @@
   --color-gold-700: #845a0f;
   --color-gold-600: #a8761b;
   --color-gold-500: #c9932c;
-  --color-gold-400: #e2ad4a;
-  --color-gold-300: #f0d081;
+  --color-gold-400: #e6bb66;
+  --color-gold-300: #f1d796;
   --color-gold-200: #f7e5b0;
   --color-gold-50: #fdf7e7;
 
   /* The signature gold surface that replaces the old dark-green panels. */
-  --color-surface-gold: #e0aa48;
-  --color-surface-gold-deep: #d09a38;
+  --color-surface-gold: #ebc884;
+  --color-surface-gold-deep: #ddb46a;
 
   --color-mist-50: #fffdf8;
   --color-mist-100: #f7f2e8;
@@ -576,8 +576,8 @@ span.font-serif-title {
   --color-emerald-300: #cfd9cf;
   --color-emerald-400: #aabeb2;
   --color-gold-200: #f7e5b0;
-  --color-gold-300: #f0d081;
-  --color-gold-400: #e2ad4a;
+  --color-gold-300: #f1d796;
+  --color-gold-400: #e6bb66;
   --color-gold-500: #c9932c;
 }
 
@@ -611,6 +611,34 @@ span.font-serif-title {
 .surface-gold .ambient-glow::before,
 .surface-gold.ambient-glow::before {
   content: none;
+}
+
+/* Feature photo frame: a fine gold line set just behind the photo, like a
+   mounted print. Wrap the rounded photo box in .photo-frame. */
+.photo-frame {
+  position: relative;
+  isolation: isolate;
+}
+
+.photo-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1.5px solid color-mix(in srgb, var(--color-gold-500) 75%, transparent);
+  border-radius: 1.75rem;
+  transform: translate(0.65rem, 0.65rem);
+  pointer-events: none;
+}
+
+.photo-frame > :first-child {
+  box-shadow: 0 24px 48px -26px rgb(8 43 36 / 0.5);
+}
+
+@media (min-width: 640px) {
+  .photo-frame::before {
+    transform: translate(1rem, 1rem);
+  }
 }
 
 /* Arrow link: label, then a line that extends on hover. */

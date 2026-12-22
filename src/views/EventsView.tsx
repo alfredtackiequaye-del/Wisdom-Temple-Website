@@ -142,7 +142,7 @@ export const EventsView: React.FC<EventsViewProps> = ({
             aria-label="Featured event"
             className="grid overflow-hidden rounded-3xl border border-mist-300 bg-white shadow-sm lg:grid-cols-12"
           >
-            <div className="relative min-h-56 overflow-hidden bg-forest-950 sm:min-h-72 lg:col-span-5">
+            <div className="relative min-h-56 overflow-hidden bg-mist-200 sm:min-h-72 lg:col-span-5">
               <PosterImage
                 src={getBanner('event_' + featuredEvent.id, featuredEvent.image)}
                 alt={featuredEvent.name}
@@ -233,7 +233,7 @@ export const EventsView: React.FC<EventsViewProps> = ({
                 transition={LIFT_SPRING}
                 className={`group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-mist-300 bg-white transition-[border-color,box-shadow,opacity] hover:border-gold-500/50 hover:shadow-lg ${ended ? 'opacity-70' : ''}`}
               >
-                <div className="relative aspect-[16/9] overflow-hidden bg-forest-950">
+                <div className="relative aspect-[16/9] overflow-hidden bg-mist-200">
                   <PosterImage
                     src={getBanner('event_' + event.id, event.image)}
                     alt={event.name}

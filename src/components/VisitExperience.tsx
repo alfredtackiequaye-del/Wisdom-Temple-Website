@@ -39,12 +39,13 @@ export const WelcomePhoto: React.FC = () => {
       transition={{ duration: 1, delay: 0.25, ease: EASE_OUT }}
       className="relative"
     >
-      <div className="absolute -inset-4 rounded-[2rem] border border-gold-400/25" aria-hidden="true" />
-      <img
-        src="/assets/photos/wisdom-summit-full-team.webp"
-        alt="The Wisdom Temple welcome team smiling together"
-        className="relative w-full aspect-[4/3] object-cover rounded-3xl shadow-[0_30px_70px_rgba(0,0,0,0.45)]"
-      />
+      <div className="photo-frame">
+        <img
+          src="/assets/photos/wisdom-summit-full-team.webp"
+          alt="The Wisdom Temple welcome team smiling together"
+          className="relative w-full aspect-[4/3] object-cover rounded-[1.75rem]"
+        />
+      </div>
       <figcaption className="absolute -bottom-6 left-6 right-6 sm:left-auto sm:right-8 sm:w-72 rounded-2xl bg-white px-5 py-4 shadow-xl">
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-700">
           Look for our hosts

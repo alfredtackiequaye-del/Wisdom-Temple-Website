@@ -192,7 +192,7 @@ export const MinistriesView: React.FC<MinistriesViewProps> = ({
                       transition={LIFT_SPRING}
                       className="group bg-white rounded-3xl border border-mist-300 overflow-hidden shadow-sm hover:shadow-lift hover:border-gold-500/40 transition-shadow flex flex-col"
                     >
-                      <div className="relative aspect-[16/10] bg-forest-950 overflow-hidden">
+                      <div className="relative aspect-[16/10] bg-mist-200 overflow-hidden">
                         <PosterImage src={getBanner('ministry_' + ministry.id, ministry.image)} alt={ministry.name} />
                         <span className="absolute top-3 left-3 px-2.5 py-1 bg-forest-950/90 backdrop-blur-md rounded-full text-[11px] font-bold text-gold-300 border border-gold-500/40">{pathway.eyebrow}</span>
                       </div>

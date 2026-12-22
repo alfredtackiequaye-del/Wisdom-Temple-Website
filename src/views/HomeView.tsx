@@ -256,14 +256,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <section className="py-20 sm:py-28 bg-mist-100" id="first-sunday">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <m.div {...reveal()} className="lg:col-span-6 relative">
-            <div className="relative aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] overflow-hidden rounded-[1.75rem]">
-              <img
-                src="/assets/photos/wisdom-summit-full-team.webp"
-                alt="The Wisdom Temple welcome team"
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 w-full h-full object-cover"
-              />
+            <div className="photo-frame">
+              <div className="relative aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] overflow-hidden rounded-[1.75rem]">
+                <img
+                  src="/assets/photos/wisdom-summit-full-team.webp"
+                  alt="The Wisdom Temple welcome team"
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              </div>
             </div>
             <div className="absolute -bottom-6 left-6 right-6 sm:left-auto sm:right-8 sm:w-72 bg-white rounded-2xl p-5 shadow-lift">
               <p className="eyebrow text-gold-700">Doors open</p>
@@ -548,7 +550,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       onClick={() => onRegisterEvent(event)}
                       className="group w-full h-full text-left flex flex-col bg-white rounded-[1.5rem] overflow-hidden ring-1 ring-forest-950/8 transition-shadow hover:shadow-lift cursor-pointer"
                     >
-                      <span className="relative block aspect-[16/10] overflow-hidden bg-forest-900">
+                      <span className="relative block aspect-[16/10] overflow-hidden bg-mist-200">
                         <PosterImage src={getBanner("event_" + event.id, event.image)} alt={event.name} />
                         {badge && (
                           <span className="absolute top-4 left-4 w-16 rounded-xl bg-white text-center py-2 shadow-md">
