@@ -21,7 +21,7 @@ export const ICGCLogo: React.FC<ICGCLogoProps> = ({
 
   // Authentic pure white ICGC emblem assets for dark backgrounds
   const logoSrc = isLight
-    ? "/church_logo_trimmed.png"
+    ? "/church_logo_ink.png"
     : isGold
       ? "/church_logo_gold.png"
       : "/church_logo_white.png"; // Pure white emblem

@@ -1,5 +1,6 @@
 import React, { useState, useRef } from "react";
 import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { getEventStatus } from "../utils/eventStatus";
 import { PageId, Sermon, ChurchEvent, Testimony } from "../types";
 import { PastorsCorner } from "../components/PastorsCorner";
 import { useBanners } from "../utils/bannerManager";
@@ -67,6 +68,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
   });
   const heroImageY = useTransform(heroScrollProgress, [0, 1], [0, prefersReducedMotion ? 0 : 110]);
   const heroWords = content.heroHeadline.split(" ");
+  // The homepage only advertises what is still ahead.
+  const upcomingEvents = events.filter((e) => getEventStatus(e.date, e.time).kind !== "past");
   const heroSrc = getBanner("hero_banner", "/hero_icgc_banner.jpg");
 
   // Placeholder testimonies (e.g. "[CHURCH MEMBER NAME]") are never shown publicly.
@@ -225,7 +228,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             ))}
             <div className="col-span-2 py-5 lg:px-8 border-t border-white/10 lg:border-t-0">
               <dt className="eyebrow text-white/80">Find us</dt>
-              <dd className="mt-1 flex items-center justify-between gap-6 text-lg text-white">
+              <dd className="mt-1 flex items-center justify-between gap-6 pr-16 sm:pr-0 text-lg text-white">
                 <span>
                   <span className="lg:hidden">{content.churchLandmark}</span>
                   <span className="hidden lg:inline">{content.churchAddress}</span>
@@ -532,7 +535,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* ===================================================================== */}
       {/* 6. UPCOMING EVENTS                                                     */}
       {/* ===================================================================== */}
-      {events.length > 0 && (
+      {upcomingEvents.length > 0 && (
         <section className="pb-20 sm:pb-28" id="upcoming-events">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
             <SectionHeader
@@ -542,7 +545,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             />
 
             <m.ul {...staggerContainer(0.08)} className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {events.slice(0, 3).map((event) => {
+              {upcomingEvents.slice(0, 3).map((event) => {
                 const badge = dateBadge(event.date);
                 return (
                   <m.li key={event.id} variants={staggerItem}>

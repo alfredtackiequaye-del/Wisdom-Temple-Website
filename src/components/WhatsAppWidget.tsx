@@ -76,12 +76,12 @@ export const WhatsAppWidget: React.FC = () => {
       {/* Floating Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center space-x-2 p-3 sm:px-4 sm:py-3 bg-forest-900 hover:bg-forest-800 text-white rounded-full shadow-2xl transition-[background-color,border-color,color,box-shadow,opacity,transform] transform hover:scale-105 active:scale-95 cursor-pointer border-2 border-gold-500"
-        aria-label="Contact Wisdom Temple on WhatsApp"
+        className="w-14 h-14 grid place-items-center bg-whatsapp hover:bg-whatsapp-dark text-white rounded-full shadow-[0_10px_30px_-6px_rgba(0,0,0,0.35)] ring-4 ring-white/70 transition-[background-color,transform] hover:scale-105 active:scale-95 cursor-pointer"
+        aria-label="Chat with Wisdom Temple on WhatsApp"
+        title="Chat with us on WhatsApp"
         id="whatsapp-floating-btn"
       >
-        <MessageCircle className="w-5 h-5 text-gold-300 fill-gold-300" />
-        <span className="text-xs font-bold text-gold-300 hidden sm:inline">WhatsApp Us</span>
+        <MessageCircle className="w-6 h-6 fill-white" aria-hidden="true" />
       </button>
     </div>
   );

@@ -57,6 +57,18 @@ export const PastorsCorner: React.FC<PastorsCornerProps> = ({
 
   const activePastorImage = getBanner('pastoral_couple', pastorImage);
 
+  // Show whole sentences only (never cut mid-word); the full letter is one
+  // click away in "Read the full message".
+  const welcomeExcerpt = (() => {
+    const sentences = (greetingSummary || '').match(/[^.!?]+[.!?]+["”’]?\s*/g) || [greetingSummary || ''];
+    let out = '';
+    for (const sentence of sentences) {
+      if (out && (out + sentence).length > 300) break;
+      out += sentence;
+    }
+    return out.trim();
+  })();
+
   return (
     <section className="py-20 sm:py-28 bg-mist-50" id="pastors-corner">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
@@ -90,8 +102,8 @@ export const PastorsCorner: React.FC<PastorsCornerProps> = ({
             You are <span className="accent-serif text-gold-600">home.</span>
           </h2>
 
-          <blockquote className="mt-8 font-display text-2xl sm:text-[1.7rem] leading-snug text-forest-950/90 line-clamp-6">
-            “{greetingSummary}”
+          <blockquote className="mt-8 font-display text-2xl sm:text-[1.7rem] leading-snug text-forest-950/90">
+            “{welcomeExcerpt}”
           </blockquote>
 
           <div className="mt-8 pt-6 border-t border-forest-950/10">

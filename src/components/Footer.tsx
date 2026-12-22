@@ -208,7 +208,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         {/* Bottom bar */}
         <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center text-sm text-emerald-100/70 gap-3 pb-16 sm:pb-6">
           <p>© {new Date().getFullYear()} {content.footerCopyrightNotice}</p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:pr-20">
             <button onClick={() => handleNav('about', 'beliefs')} className="hover:text-white transition-colors cursor-pointer">
               Statement of Faith
             </button>
