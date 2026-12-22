@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { m, AnimatePresence, useReducedMotion } from 'motion/react';
+import { m, AnimatePresence, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { PageId, VisitPlan } from '../types';
 import { CHURCH_INFO } from '../data/churchData';
+import { useBanners } from '../utils/bannerManager';
 import { 
   Clock, 
   MapPin, 
@@ -67,6 +68,8 @@ interface NewHereViewProps {
 }
 
 export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVisitPlan }) => {
+  const { getBanner } = useBanners();
+  const heroBg = getBanner('page_newhere_hero', '/assets/optimized/hero_icgc_banner.webp');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -81,7 +84,10 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
   const [submitError, setSubmitError] = useState('');
   const prefersReducedMotion = useReducedMotion();
 
+  // Hero photo drifts slightly slower than the page.
   const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: heroProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
+  const heroBgY = useTransform(heroProgress, [0, 1], prefersReducedMotion ? ['0%', '0%'] : ['0%', '18%']);
 
   // Mobile sticky call-to-action: show once the hero is gone, hide while the form is on screen.
   const [showStickyCta, setShowStickyCta] = useState(false);
@@ -190,7 +196,26 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
   return (
     <div className="visit-page-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       {/* Hero: a cinematic welcome with the people who will greet you */}
-      <section ref={heroRef} className="surface-gold relative isolate overflow-hidden pt-[76px] lg:min-h-[82vh] flex flex-col">
+      <section ref={heroRef} className="relative isolate bg-forest-950 text-white overflow-hidden border-b border-gold-500/30 lg:min-h-[82vh] flex flex-col">
+        <m.div className="absolute -inset-y-10 inset-x-0 -z-20" style={{ y: heroBgY }}>
+          <img
+            src={heroBg}
+            srcSet={
+              /hero_icgc_banner\.(webp|jpg)$/.test(heroBg)
+                ? '/assets/optimized/hero_icgc_banner-mobile.webp 900w, /assets/optimized/hero_icgc_banner.webp 2048w'
+                : undefined
+            }
+            sizes="100vw"
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            className="w-full h-full object-cover opacity-30"
+          />
+          {/* Keeps the headline readable on the left while the photo glows on the right. */}
+          <div className="absolute inset-0 bg-gradient-to-r from-forest-950 via-forest-950/85 to-forest-950/40" />
+          <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-forest-950 to-transparent" />
+        </m.div>
+        <div className="absolute inset-0 -z-10 hero-grain" aria-hidden="true" />
 
         <div className="flex-1 flex items-center">
           <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -223,7 +248,7 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.25, ease: EASE_OUT }}
-                className="text-lg sm:text-xl text-emerald-100/90 max-w-xl leading-relaxed"
+                className="text-lg sm:text-xl font-medium text-white max-w-xl leading-relaxed"
               >
                 Visiting a church for the first time should feel warm, easy and
                 unhurried. Here is exactly what to expect, from the car park to
@@ -262,14 +287,14 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
               </m.div>
             </div>
 
-            <div className="on-photo lg:col-span-6 pb-6">
+            <div className="lg:col-span-6 pb-6">
               <WelcomePhoto />
             </div>
           </div>
         </div>
 
         {/* Quick facts */}
-        <div className="border-t border-forest-950/15">
+        <div className="border-t border-white/10 bg-forest-950/70 backdrop-blur-sm">
           <m.ul
             initial="hidden"
             animate="visible"

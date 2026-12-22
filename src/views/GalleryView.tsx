@@ -124,38 +124,38 @@ export const GalleryView: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-mist-50 text-forest-950 pb-16">
-      <section className="surface-gold relative isolate overflow-hidden">
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-24 pb-12 sm:pt-28 sm:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
-          <div className="lg:col-span-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-forest-900">
+      <section className="relative isolate overflow-hidden bg-forest-950 text-white">
+        <div className="absolute inset-0 -z-10 pointer-events-none">
+          <img
+            src={getBanner(
+              "page_gallery_hero",
+              "/assets/optimized/hero_icgc_banner.webp",
+            )}
+            alt=""
+            width={1920}
+            height={1080}
+            decoding="async"
+            className="hero-drift w-full h-full object-cover opacity-30"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-forest-950 via-forest-950/90 to-forest-950/55" />
+          <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-forest-950/25" />
+        </div>
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-24 pb-10 sm:pt-28 sm:pb-14">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">
               Life at ICGC Wisdom Temple
             </p>
-            <h1 className="mt-5 font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.98] text-forest-950">
-              Church life, <span className="font-serif font-normal italic text-forest-800">captured.</span>
+            <h1 className="mt-5 font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.98] text-white">
+              Church life, <span className="font-serif font-normal italic text-gold-400">captured.</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-forest-950/85">
+            <p className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed font-medium text-white">
               Browse photo albums from our worship services, conferences and
               church programs. Each collection brings the moments of a program
               together in one place.
             </p>
-            <div className="mt-8 flex items-center gap-3 border-t border-forest-950/20 pt-5 text-sm text-forest-950/80">
-              <Camera className="h-4 w-4" aria-hidden="true" />
+            <div className="mt-8 flex items-center gap-3 border-t border-white/15 pt-5 text-sm text-emerald-100/75">
+              <Camera className="h-4 w-4 text-gold-300" aria-hidden="true" />
               <span>{albumSummary}</span>
-            </div>
-          </div>
-          <div className="lg:col-span-5">
-            <div className="relative aspect-[16/10] lg:aspect-[4/5] overflow-hidden rounded-[2rem] bg-forest-950 shadow-[0_30px_60px_-20px_rgba(8,43,36,0.45)]">
-              <img
-                src={getBanner(
-                  "page_gallery_hero",
-                  "/assets/optimized/hero_icgc_banner.webp",
-                )}
-                alt=""
-                width={1920}
-                height={1080}
-                decoding="async"
-                className="absolute inset-0 w-full h-full object-cover"
-              />
             </div>
           </div>
         </div>

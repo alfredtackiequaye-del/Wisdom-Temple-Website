@@ -187,7 +187,7 @@ span.font-serif-title {
 .accent-serif {
   font-family: var(--font-serif) !important;
   font-style: italic;
-  font-weight: 400 !important;
+  font-weight: 500 !important;
   letter-spacing: -0.01em;
 }
 
