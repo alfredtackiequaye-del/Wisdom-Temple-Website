@@ -85,8 +85,9 @@ export const PrayerRequestView: React.FC<PrayerRequestViewProps> = ({
     <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       {/* Header Banner - ICGC Forest & Gold */}
       <PageHero
-        image={getBanner('page_prayer_hero', '/assets/optimized/open_bible.webp')}
-        imagePosition="center 40%"
+        image={getBanner('page_prayer_hero', '/assets/photos/pastor-preaching-centre.webp')}
+        imagePosition="center 20%"
+        imageZoom={1.45}
         eyebrow="The altar of intercession"
         title="Submit a Prayer Request"
         text={`"The effectual fervent prayer of a righteous man availeth much." You do not walk alone. Our pastors and Secret Place intercessors stand with you in faith.`}

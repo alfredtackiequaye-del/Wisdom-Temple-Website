@@ -65,8 +65,8 @@ export const GrowView: React.FC<GrowViewProps> = ({ onNavigate }) => {
   return (
     <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       <PageHero
-        image={getBanner('page_grow_hero', '/assets/optimized/open_bible.webp')}
-        imagePosition="center 40%"
+        image={getBanner('page_grow_hero', '/assets/photos/auditorium-congregation.webp')}
+        imagePosition="center 45%"
         eyebrow="Spiritual maturity & discipleship"
         title="Grow in Christ"
         text={`"Grow in the grace and knowledge of our Lord and Savior Jesus Christ." Equipping every believer with sound doctrine, fervent prayer, and daily fellowship with God.`}

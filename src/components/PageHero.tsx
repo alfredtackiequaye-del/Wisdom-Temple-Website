@@ -1,11 +1,15 @@
 import React from "react";
 import { m, useReducedMotion } from "motion/react";
 import { EASE_OUT } from "../utils/motion";
+import { mobileSrcSet } from "../utils/optimizedImage";
 
 interface PageHeroProps {
   image: string;
   /** CSS object-position for the photo, e.g. "center 30%". */
   imagePosition?: string;
+  /** Widen the photo past the frame (e.g. 1.4) so a centred subject moves
+      to the right of the headline instead of sitting under it. */
+  imageZoom?: number;
   eyebrow: string;
   title: React.ReactNode;
   text?: React.ReactNode;
@@ -35,6 +39,7 @@ const AccentLast: React.FC<{ text: string }> = ({ text: raw }) => {
 export const PageHero: React.FC<PageHeroProps> = ({
   image,
   imagePosition = "center 30%",
+  imageZoom,
   eyebrow,
   title,
   text,
@@ -52,9 +57,14 @@ export const PageHero: React.FC<PageHeroProps> = ({
       <div className="absolute inset-0 -z-10">
         <img
           src={image}
+          srcSet={mobileSrcSet(image)}
+          sizes="100vw"
           alt=""
           decoding="async"
-          style={{ objectPosition: imagePosition }}
+          style={{
+            objectPosition: imagePosition,
+            ...(imageZoom ? { width: `${imageZoom * 100}%`, maxWidth: "none" } : {}),
+          }}
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 hero-scrim" />

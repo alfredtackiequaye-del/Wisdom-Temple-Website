@@ -473,7 +473,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               onClick={() => onNavigate("grow")}
               className="bento-tile group lg:col-span-3 min-h-[280px]"
             >
-              <img src="/assets/optimized/open_bible.webp" alt="" loading="lazy" className="bento-img" />
+              <img src="/assets/photos/auditorium-congregation-mobile.webp" alt="" loading="lazy" className="bento-img" />
               <span className="bento-shade" />
               <span className="bento-body">
                 <span className="eyebrow text-gold-300">Grow</span>

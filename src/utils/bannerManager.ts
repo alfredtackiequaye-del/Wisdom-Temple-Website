@@ -347,9 +347,9 @@ export const DEFAULT_BANNERS: BannerConfig[] = [
     categoryLabel: "Page Header Banners",
     location: "About View (Top Header)",
     currentUrl:
-      "/assets/photos/wisdom-summit-team-red.webp",
+      "/assets/photos/choir-white-gold.webp",
     defaultUrl:
-      "/assets/photos/wisdom-summit-team-red.webp",
+      "/assets/photos/choir-white-gold.webp",
     recommendedSize: "1920 × 600 px",
     aspectRatio: "3.2:1 Panoramic",
     width: 1920,
@@ -366,9 +366,9 @@ export const DEFAULT_BANNERS: BannerConfig[] = [
     categoryLabel: "Page Header Banners",
     location: "Ministries View (Top Header)",
     currentUrl:
-      "/assets/photos/wisdom-summit-team-lineup.webp",
+      "/assets/photos/youth-dance-ministry.webp",
     defaultUrl:
-      "/assets/photos/wisdom-summit-team-lineup.webp",
+      "/assets/photos/youth-dance-ministry.webp",
     recommendedSize: "1920 × 600 px",
     aspectRatio: "3.2:1 Panoramic",
     width: 1920,
@@ -382,8 +382,8 @@ export const DEFAULT_BANNERS: BannerConfig[] = [
     category: "pages",
     categoryLabel: "Page Header Banners",
     location: "Events View (Top Header)",
-    currentUrl: "/assets/photos/wisdom-summit-full-team.webp",
-    defaultUrl: "/assets/photos/wisdom-summit-full-team.webp",
+    currentUrl: "/assets/photos/christmas-youth-choir.webp",
+    defaultUrl: "/assets/photos/christmas-youth-choir.webp",
     recommendedSize: "1920 × 600 px",
     aspectRatio: "3.2:1 Panoramic",
     width: 1920,
@@ -398,9 +398,9 @@ export const DEFAULT_BANNERS: BannerConfig[] = [
     categoryLabel: "Page Header Banners",
     location: "Watch & Listen View (Top Header)",
     currentUrl:
-      "/assets/optimized/hero_icgc_banner.webp",
+      "/assets/photos/pastor-preaching.webp",
     defaultUrl:
-      "/assets/optimized/hero_icgc_banner.webp",
+      "/assets/photos/pastor-preaching.webp",
     recommendedSize: "1920 × 600 px",
     aspectRatio: "3.2:1 Panoramic",
     width: 1920,
@@ -417,9 +417,9 @@ export const DEFAULT_BANNERS: BannerConfig[] = [
     categoryLabel: "Page Header Banners",
     location: "Grow View (Top Header)",
     currentUrl:
-      "/assets/optimized/open_bible.webp",
+      "/assets/photos/auditorium-congregation.webp",
     defaultUrl:
-      "/assets/optimized/open_bible.webp",
+      "/assets/photos/auditorium-congregation.webp",
     recommendedSize: "1920 × 600 px",
     aspectRatio: "3.2:1 Panoramic",
     width: 1920,
@@ -486,9 +486,9 @@ export const DEFAULT_BANNERS: BannerConfig[] = [
     categoryLabel: "Page Header Banners",
     location: "Prayer Request View (Top Header)",
     currentUrl:
-      "/assets/photos/wisdom-summit-sisters.webp",
+      "/assets/photos/pastor-preaching-centre.webp",
     defaultUrl:
-      "/assets/photos/wisdom-summit-sisters.webp",
+      "/assets/photos/pastor-preaching-centre.webp",
     recommendedSize: "1920 × 600 px",
     aspectRatio: "3.2:1 Panoramic",
     width: 1920,

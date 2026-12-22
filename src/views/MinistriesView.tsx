@@ -122,8 +122,8 @@ export const MinistriesView: React.FC<MinistriesViewProps> = ({
     <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       {/* Header Banner - ICGC Forest & Gold */}
       <PageHero
-        image={getBanner('page_ministries_hero', '/assets/photos/wisdom-summit-team-lineup.webp')}
-        imagePosition="center 8%"
+        image={getBanner('page_ministries_hero', '/assets/photos/youth-dance-ministry.webp')}
+        imagePosition="center 30%"
         eyebrow="Body of Christ · Wisdom Temple"
         title="Ministries Directory"
         text="Every member has a calling. Find your family, sharpen your talents, and impact society through our vibrant ministry departments."

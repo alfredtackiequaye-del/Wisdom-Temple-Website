@@ -64,8 +64,8 @@ export const WatchListenView: React.FC<WatchListenViewProps> = ({
     <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       {/* Header Banner - ICGC Forest & Gold */}
       <PageHero
-        image={getBanner('page_watch_hero', '/assets/optimized/hero_icgc_banner.webp')}
-        imagePosition="center 30%"
+        image={getBanner('page_watch_hero', '/assets/photos/pastor-preaching.webp')}
+        imagePosition="center 25%"
         eyebrow="Digital sanctuary & teachings"
         title="Watch & Listen"
         text="Feast on the timeless, transformational counsel of God. Explore Sunday messages, midweek encounters at The Secret Place, and Wisdom Summit teachings."

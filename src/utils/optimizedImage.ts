@@ -23,3 +23,20 @@ export function galleryThumbnailUrl(source: string): string {
 
   return source;
 }
+
+/** Church photos that ship with a 900px-wide "-mobile" copy for phones. */
+const PHOTOS_WITH_MOBILE = new Set([
+  "auditorium-congregation",
+  "christmas-youth-choir",
+  "pastor-preaching",
+  "choir-white-gold",
+  "pastor-preaching-centre",
+  "youth-dance-ministry",
+]);
+
+/** A srcSet that lets phones download the small copy of a church photo. */
+export function mobileSrcSet(source: string): string | undefined {
+  const match = source.match(/^\/assets\/photos\/([a-z0-9-]+)\.webp$/);
+  if (!match || !PHOTOS_WITH_MOBILE.has(match[1])) return undefined;
+  return `/assets/photos/${match[1]}-mobile.webp 900w, ${source} 2000w`;
+}

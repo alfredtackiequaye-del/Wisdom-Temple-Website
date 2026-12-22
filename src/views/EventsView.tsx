@@ -3,6 +3,7 @@ import { m } from 'motion/react';
 import { ChurchEvent, PageId } from '../types';
 import { CHURCH_INFO } from '../data/churchData';
 import { useBanners } from '../utils/bannerManager';
+import { mobileSrcSet } from '../utils/optimizedImage';
 import { reveal, staggerContainer, staggerItem, LIFT_SPRING } from '../utils/motion';
 import { getEventStatus, EventStatus } from '../utils/eventStatus';
 import { parseEventDates } from '../utils/structuredData';
@@ -86,9 +87,11 @@ export const EventsView: React.FC<EventsViewProps> = ({
       <section className="relative isolate overflow-hidden bg-forest-950 text-white min-h-[62vh] flex flex-col justify-end">
         <div className="absolute inset-0 -z-10">
           <img
-            src={getBanner('page_events_hero', '/assets/photos/wisdom-summit-full-team.webp')}
+            src={getBanner('page_events_hero', '/assets/photos/christmas-youth-choir.webp')}
             alt=""
             decoding="async"
+            srcSet={mobileSrcSet(getBanner('page_events_hero', '/assets/photos/christmas-youth-choir.webp'))}
+            sizes="100vw"
             className="w-full h-full object-cover object-[center_35%]"
           />
           <div className="absolute inset-0 hero-scrim" />

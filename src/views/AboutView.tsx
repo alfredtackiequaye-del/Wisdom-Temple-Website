@@ -53,8 +53,8 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
     <div className="bg-mist-50 min-h-screen text-slate-900 pb-16 overflow-x-clip">
       {/* Page Header Banner - ICGC Forest & Gold */}
       <PageHero
-        image={getBanner('page_about_hero', '/assets/photos/wisdom-summit-team-red.webp')}
-        imagePosition="center 30%"
+        image={getBanner('page_about_hero', '/assets/photos/choir-white-gold.webp')}
+        imagePosition="center 35%"
         eyebrow={content.churchAddress}
         title={content.aboutHeadline}
         text={content.churchDescription}
