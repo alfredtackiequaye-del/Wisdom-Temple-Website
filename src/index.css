@@ -613,48 +613,46 @@ span.font-serif-title {
   content: none;
 }
 
-/* Feature photo frame: the photo sits in a white mount, like a framed
-   print, with a soft gold block behind it that peeks out at the lower
-   right. Wrap the rounded photo box in .photo-frame. */
+/* Feature photo frame: the photo sits in a fine white mount with a slim
+   soft-gold edge peeking out at the lower right. Wrap the rounded photo
+   box in .photo-frame. */
 .photo-frame {
   position: relative;
   isolation: isolate;
-  margin-right: 1rem;
-  margin-bottom: 1rem;
+  margin-right: 0.6rem;
+  margin-bottom: 0.6rem;
 }
 
 .photo-frame::before {
   content: "";
   position: absolute;
   z-index: -1;
-  top: 2rem;
-  left: 2rem;
-  right: -1rem;
-  bottom: -1rem;
+  top: 1.25rem;
+  left: 1.25rem;
+  right: -0.6rem;
+  bottom: -0.6rem;
   border-radius: 1.75rem;
   background: var(--color-surface-gold);
   pointer-events: none;
 }
 
 .photo-frame > :first-child {
-  border: 8px solid #fff;
+  border: 5px solid #fff;
   border-radius: 1.75rem;
-  box-shadow: 0 24px 50px -24px rgb(8 43 36 / 0.45);
+  box-shadow: 0 20px 44px -26px rgb(8 43 36 / 0.45);
 }
 
 @media (min-width: 640px) {
   .photo-frame {
-    margin-right: 1.5rem;
-    margin-bottom: 1.5rem;
+    margin-right: 0.85rem;
+    margin-bottom: 0.85rem;
   }
   .photo-frame::before {
-    top: 3rem;
-    left: 3rem;
-    right: -1.5rem;
-    bottom: -1.5rem;
+    right: -0.85rem;
+    bottom: -0.85rem;
   }
   .photo-frame > :first-child {
-    border-width: 10px;
+    border-width: 6px;
   }
 }
 
