@@ -74,11 +74,17 @@ export const EventsView: React.FC<EventsViewProps> = ({
 
   const countFor = (cat: string) => (cat === 'All' ? events.length : events.filter((e) => e.category === cat).length);
 
+  // Feature the flagged event while it is still ahead, then the next one coming.
+  const isAhead = (e: ChurchEvent) => getEventStatus(e.date, e.time).kind !== 'past';
+  const featuredEvent =
+    events.find(e => e.isFeatured && isAhead(e)) ||
+    events.find(e => isAhead(e) && getEventStatus(e.date, e.time).kind !== 'recurring') ||
+    events[0];
+
   const filteredEvents = selectedCategory === 'All'
-    ? events.filter((event) => event.id !== (events.find((item) => item.isFeatured)?.id))
+    ? events.filter((event) => event.id !== featuredEvent?.id)
     : events.filter(e => e.category === selectedCategory);
 
-  const featuredEvent = events.find(e => e.isFeatured) || events.find(e => getEventStatus(e.date, e.time).kind !== 'past') || events[0];
   const featuredStatus = featuredEvent ? getEventStatus(featuredEvent.date, featuredEvent.time) : null;
   const featuredSlot = featuredEvent ? slotForEvent(featuredEvent) : null;
 

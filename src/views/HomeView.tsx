@@ -69,8 +69,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
   });
   const heroImageY = useTransform(heroScrollProgress, [0, 1], [0, prefersReducedMotion ? 0 : 110]);
   const heroWords = content.heroHeadline.split(" ");
-  // The homepage only advertises what is still ahead.
-  const upcomingEvents = events.filter((e) => getEventStatus(e.date, e.time).kind !== "past");
+  // The homepage only advertises what is still ahead, one card per flyer, so a
+  // programme that shares one banner does not fill every slot.
+  const upcomingEvents = events
+    .filter((e) => getEventStatus(e.date, e.time).kind !== "past")
+    .filter((e, i, all) => all.findIndex((other) => other.image === e.image) === i);
   const heroSrc = getBanner("hero_banner", "/assets/photos/auditorium-hall.webp");
   // Two views of the auditorium crossfade slowly behind the headline. They are
   // fixed here, because the admin hero banner is the same congregation photo.
