@@ -13,8 +13,8 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Existing token names are retained to re-theme the whole application.
-     forest = evergreen identity, gold = softened lemon-green accent,
-     mist = cream paper. */
+     forest = evergreen ink, gold = warm harvest gold (the signature surface
+     and accent), mist = cream paper. */
   --color-forest-950: #082b24;
   --color-forest-900: #0e3a31;
   --color-forest-850: #13463b;
@@ -23,13 +23,17 @@
   --color-forest-600: #3f7d6e;
   --color-forest-500: #65998c;
 
-  --color-gold-700: #526b1f;
-  --color-gold-600: #6f8e26;
-  --color-gold-500: #9fbe3b;
-  --color-gold-400: #c5db72;
-  --color-gold-300: #dce9a7;
-  --color-gold-200: #eef4d5;
-  --color-gold-50: #f8fbef;
+  --color-gold-700: #845a0f;
+  --color-gold-600: #a8761b;
+  --color-gold-500: #d29a2e;
+  --color-gold-400: #e8b84e;
+  --color-gold-300: #f0d081;
+  --color-gold-200: #f7e5b0;
+  --color-gold-50: #fdf7e7;
+
+  /* The signature gold surface that replaces the old dark-green panels. */
+  --color-surface-gold: #e9b64c;
+  --color-surface-gold-deep: #dba43a;
 
   --color-mist-50: #fffdf8;
   --color-mist-100: #f7f2e8;
@@ -241,7 +245,7 @@ span.font-serif-title {
 }
 
 ::selection {
-  background: rgba(159, 190, 59, 0.42);
+  background: rgba(233, 182, 76, 0.55);
   color: var(--color-forest-950);
 }
 
@@ -387,7 +391,7 @@ span.font-serif-title {
 }
 
 .border-icgc-gold-subtle {
-  border-color: rgba(159, 190, 59, 0.4);
+  border-color: rgba(210, 154, 46, 0.4);
 }
 
 .text-icgc-gold-accent {
@@ -410,7 +414,7 @@ span.font-serif-title {
   animation: scroll-cue-bob 2.2s ease-in-out infinite;
 }
 
-/* Dark sections: one soft lemon-green light, barely there. */
+/* Dark sections: one soft gold light, barely there. */
 .ambient-glow {
   position: relative;
   isolation: isolate;
@@ -427,7 +431,7 @@ span.font-serif-title {
   height: 40rem;
   border-radius: 999px;
   pointer-events: none;
-  background: radial-gradient(circle, rgba(159, 190, 59, 0.12), transparent 65%);
+  background: radial-gradient(circle, rgba(233, 182, 76, 0.12), transparent 65%);
 }
 
 /* Hero photo: a very slow drift so the scene breathes. */
@@ -515,7 +519,85 @@ span.font-serif-title {
   left: 50%;
   width: 100vw;
   transform: translateX(-50%);
-  background: var(--color-forest-950);
+  background: var(--color-surface-gold);
+}
+
+/* ================================================================== */
+/* Gold surface: the signature panel. Evergreen ink on warm gold.      */
+/* Tailwind v4 colour utilities read CSS variables, so re-pointing the */
+/* "light on dark" tokens here turns every light-text utility inside a */
+/* gold panel into evergreen ink, opacity steps included.              */
+/* Wrap photos/video overlays in .on-photo to keep their light text.   */
+/* ================================================================== */
+.surface-gold,
+.pattern-band {
+  --color-white: #082b24;
+  --color-emerald-50: #082b24;
+  --color-emerald-100: #082b24;
+  --color-emerald-200: #0e3a31;
+  --color-emerald-300: #13463b;
+  --color-emerald-400: #195246;
+  --color-gold-200: #0e3a31;
+  --color-gold-300: #0e3a31;
+  --color-gold-400: #0e3a31;
+  --color-gold-500: #082b24;
+  background-color: var(--color-surface-gold);
+  color: #082b24;
+}
+
+/* The band paints its full-bleed gold with ::before. */
+.pattern-band {
+  background-color: transparent;
+}
+
+/* Solid white cards stay white on gold. */
+:is(.surface-gold, .pattern-band) .bg-white:not(.on-photo *) {
+  background-color: #fffdf8;
+}
+
+:is(.surface-gold, .pattern-band) .on-photo {
+  --color-white: #fff;
+  --color-emerald-50: #fffdf8;
+  --color-emerald-100: #f4f0e6;
+  --color-emerald-200: #e8e4d8;
+  --color-emerald-300: #cfd9cf;
+  --color-emerald-400: #aabeb2;
+  --color-gold-200: #f7e5b0;
+  --color-gold-300: #f0d081;
+  --color-gold-400: #e8b84e;
+  --color-gold-500: #d29a2e;
+}
+
+/* Dark tiles nested in a gold panel become a quiet ink wash. */
+:is(.surface-gold, .pattern-band) :is(.bg-forest-950, .bg-forest-900, .bg-forest-850, .bg-forest-800):not(.on-photo, .on-photo *) {
+  background-color: rgb(8 43 36 / 0.08);
+}
+
+/* Form fields on gold: clean cream wells with ink text. */
+:is(.surface-gold, .pattern-band) :is(input, select, textarea):not([type="checkbox"], [type="radio"], .on-photo *) {
+  background-color: #fffdf8;
+  color: #082b24;
+  border-color: rgb(8 43 36 / 0.22);
+}
+
+:is(.surface-gold, .pattern-band) :is(input, textarea)::placeholder {
+  color: rgb(8 43 36 / 0.5);
+}
+
+/* Gold buttons can't sit on gold: they turn evergreen. */
+:is(.surface-gold, .pattern-band) :is(.bg-gold-400, .bg-gold-500):not(.on-photo, .on-photo *) {
+  background-color: #082b24;
+  color: #f7e5b0;
+}
+
+:is(.surface-gold, .pattern-band) :where(button, a, input, select, textarea):focus-visible {
+  outline-color: #082b24;
+}
+
+/* Gold panels stay flat: no glow. */
+.surface-gold .ambient-glow::before,
+.surface-gold.ambient-glow::before {
+  content: none;
 }
 
 /* Arrow link: label, then a line that extends on hover. */
@@ -598,6 +680,22 @@ span.font-serif-title {
   .btn-ghost-light:hover {
     background: rgb(255 255 255 / 0.1);
     border-color: rgb(255 255 255 / 0.45);
+  }
+  /* On gold: the primary turns evergreen, ghost buttons take ink lines. */
+  :is(.surface-gold, .pattern-band) .btn-primary {
+    background: var(--color-forest-950);
+    color: var(--color-gold-50);
+  }
+  :is(.surface-gold, .pattern-band) .btn-primary:hover {
+    background: var(--color-forest-800);
+  }
+  :is(.surface-gold, .pattern-band) .btn-ghost-light {
+    color: var(--color-forest-950);
+    border-color: rgb(8 43 36 / 0.3);
+  }
+  :is(.surface-gold, .pattern-band) .btn-ghost-light:hover {
+    background: rgb(8 43 36 / 0.08);
+    border-color: rgb(8 43 36 / 0.6);
   }
   .btn-outline {
     color: var(--color-forest-950);

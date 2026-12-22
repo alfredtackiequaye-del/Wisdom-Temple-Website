@@ -83,11 +83,7 @@ export const EventsView: React.FC<EventsViewProps> = ({
 
   return (
     <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
-      <section className="relative overflow-hidden bg-forest-950 text-white">
-        <div className="absolute inset-0 pointer-events-none opacity-60" aria-hidden="true">
-          <div className="absolute -top-40 right-[-8rem] h-[28rem] w-[28rem] rounded-full bg-gold-500/10 blur-3xl" />
-          <div className="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-white/[0.03] to-transparent" />
-        </div>
+      <section className="surface-gold relative overflow-hidden">
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-24 pb-10 sm:pt-28 sm:pb-12">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
             <div className="lg:col-span-7">

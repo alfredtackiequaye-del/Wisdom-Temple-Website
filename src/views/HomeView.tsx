@@ -65,7 +65,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const heroImageY = useTransform(heroScrollProgress, [0, 1], [0, prefersReducedMotion ? 0 : 110]);
+  const heroImageY = useTransform(heroScrollProgress, [0, 1], [0, prefersReducedMotion ? 0 : 36]);
   const heroWords = content.heroHeadline.split(" ");
   const heroSrc = getBanner("hero_banner", "/hero_icgc_banner.jpg");
 
@@ -111,101 +111,111 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* ===================================================================== */}
       <section
         ref={heroRef}
-        className="premium-hero relative min-h-[88svh] flex flex-col justify-end overflow-hidden pt-28 sm:pt-32"
+        className="surface-gold relative overflow-hidden pt-28 sm:pt-32"
         id="hero-section"
       >
-        <m.div className="absolute inset-0 z-0 overflow-hidden" style={{ y: heroImageY }}>
-          {content.heroVideoUrl ? (
-            <video
-              className="w-full h-full object-cover object-center"
-              src={content.heroVideoUrl}
-              poster={heroSrc}
-              autoPlay
-              muted
-              loop
-              playsInline
-            />
-          ) : (
-            <m.img
-              src={heroSrc}
-              onError={(e) => {
-                const target = e.currentTarget;
-                if (!target.src.endsWith("/hero_icgc_banner.jpg")) target.src = "/hero_icgc_banner.jpg";
-              }}
-              srcSet={
-                /hero_icgc_banner\.(webp|jpg)$/.test(heroSrc)
-                  ? "/assets/optimized/hero_icgc_banner-mobile.webp 900w, /assets/optimized/hero_icgc_banner.webp 2048w"
-                  : undefined
-              }
-              sizes="100vw"
-              fetchPriority="high"
-              decoding="async"
-              alt="Worship at ICGC Wisdom Temple"
-              initial={prefersReducedMotion ? { scale: 1 } : { scale: 1.06 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 2.4, ease: "easeOut" }}
-              className="w-full h-full object-cover object-center"
-            />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-b from-forest-950/40 via-forest-950/25 to-forest-950/95 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-forest-950/70 via-forest-950/10 to-transparent pointer-events-none" />
-        </m.div>
-
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-          <m.p
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: EASE_OUT }}
-            className="eyebrow text-gold-300"
-          >
-            {content.churchLandmark} · Accra, Ghana
-          </m.p>
-          <h1
-            aria-label={content.heroHeadline}
-            className="mt-5 max-w-4xl text-[3.3rem] sm:text-7xl lg:text-[6.6rem] leading-[0.92] text-white font-display text-shadow-title"
-          >
-            <span aria-hidden="true">
-              {heroWords.map((word, i) => (
-                <m.span
-                  key={`${word}-${i}`}
-                  initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.9, delay: prefersReducedMotion ? 0 : 0.15 + i * 0.07, ease: EASE_OUT }}
-                  // The word that closes each sentence carries the meaning.
-                  className={`inline-block mr-[0.2em] last:mr-0 ${/[.!]$/.test(word) ? "accent-serif text-gold-300 pr-[0.04em]" : ""}`}
-                >
-                  {word}
-                </m.span>
-              ))}
-            </span>
-          </h1>
-          <m.p
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5, ease: EASE_OUT }}
-            className="mt-6 max-w-xl text-lg sm:text-xl text-white/85 leading-relaxed"
-          >
-            {content.heroSubtitle}
-          </m.p>
-          <m.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.62, ease: EASE_OUT }}
-            className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4"
-          >
-            <button onClick={() => onNavigate("new-here")} className="btn-primary">
-              {content.heroButtonPrimary}
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-            <button
-              onClick={() => onNavigate("watch-listen")}
-              className="group inline-flex items-center gap-3 text-white font-semibold cursor-pointer"
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-6">
+            <m.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: EASE_OUT }}
+              className="eyebrow text-forest-900"
             >
-              <span className="w-11 h-11 rounded-full border border-white/40 grid place-items-center transition-colors group-hover:bg-white group-hover:text-forest-950">
-                <Play className="w-4 h-4 ml-0.5 fill-current" aria-hidden="true" />
+              {content.churchLandmark} · Accra, Ghana
+            </m.p>
+            <h1
+              aria-label={content.heroHeadline}
+              className="mt-5 text-[3.2rem] sm:text-7xl lg:text-[5.4rem] xl:text-[6rem] leading-[0.94] text-forest-950 font-display"
+            >
+              <span aria-hidden="true">
+                {heroWords.map((word, i) => (
+                  <m.span
+                    key={`${word}-${i}`}
+                    initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.9, delay: prefersReducedMotion ? 0 : 0.15 + i * 0.07, ease: EASE_OUT }}
+                    // The word that closes each sentence carries the meaning.
+                    className={`inline-block mr-[0.2em] last:mr-0 ${/[.!]$/.test(word) ? "accent-serif text-forest-800 pr-[0.04em]" : ""}`}
+                  >
+                    {word}
+                  </m.span>
+                ))}
               </span>
-              Watch the latest message
-            </button>
+            </h1>
+            <m.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.5, ease: EASE_OUT }}
+              className="mt-6 max-w-xl text-lg sm:text-xl text-forest-950/85 leading-relaxed"
+            >
+              {content.heroSubtitle}
+            </m.p>
+            <m.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.62, ease: EASE_OUT }}
+              className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4"
+            >
+              <button onClick={() => onNavigate("new-here")} className="btn-primary">
+                {content.heroButtonPrimary}
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <button
+                onClick={() => onNavigate("watch-listen")}
+                className="group inline-flex items-center gap-3 text-forest-950 font-semibold cursor-pointer"
+              >
+                <span className="w-11 h-11 rounded-full border border-forest-950/40 grid place-items-center transition-colors group-hover:bg-forest-950 group-hover:text-gold-200">
+                  <Play className="w-4 h-4 ml-0.5 fill-current" aria-hidden="true" />
+                </span>
+                Watch the latest message
+              </button>
+            </m.div>
+          </div>
+
+          {/* The photograph, framed on the gold rather than spread under the text. */}
+          <m.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.2, ease: EASE_OUT }}
+            className="lg:col-span-6"
+          >
+            <div className="relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[5/6] overflow-hidden rounded-[2rem] bg-forest-950 shadow-[0_30px_60px_-20px_rgba(8,43,36,0.45)]">
+              <m.div className="absolute inset-[-6%_0]" style={{ y: heroImageY }}>
+                {content.heroVideoUrl ? (
+                  <video
+                    className="absolute inset-0 w-full h-full object-cover object-center"
+                    src={content.heroVideoUrl}
+                    poster={heroSrc}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                  />
+                ) : (
+                  <m.img
+                    src={heroSrc}
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (!target.src.endsWith("/hero_icgc_banner.jpg")) target.src = "/hero_icgc_banner.jpg";
+                    }}
+                    srcSet={
+                      /hero_icgc_banner\.(webp|jpg)$/.test(heroSrc)
+                        ? "/assets/optimized/hero_icgc_banner-mobile.webp 900w, /assets/optimized/hero_icgc_banner.webp 2048w"
+                        : undefined
+                    }
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    fetchPriority="high"
+                    decoding="async"
+                    alt="Worship at ICGC Wisdom Temple"
+                    initial={prefersReducedMotion ? { scale: 1 } : { scale: 1.06 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 2.4, ease: "easeOut" }}
+                    className="absolute inset-0 w-full h-full object-cover object-center"
+                  />
+                )}
+              </m.div>
+            </div>
           </m.div>
         </div>
 
@@ -214,18 +224,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
           initial={prefersReducedMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.8 }}
-          className="relative z-10 mt-14 sm:mt-20 border-t border-white/15 bg-forest-950/55 backdrop-blur-md"
+          className="relative z-10 mt-14 sm:mt-20 border-t border-forest-950/15"
         >
-          <dl className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-2 lg:grid-cols-4 divide-white/10 lg:divide-x">
+          <dl className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-2 lg:grid-cols-4 divide-forest-950/15 lg:divide-x">
             {services.map((s) => (
-              <div key={s.label} className="py-5 lg:px-8 lg:first:pl-0">
-                <dt className="eyebrow text-white/60">{s.label}</dt>
-                <dd className="mt-1 font-display text-2xl sm:text-3xl text-white">{s.time}</dd>
+              <div key={s.label} className="py-6 lg:px-8 lg:first:pl-0">
+                <dt className="eyebrow text-forest-950/65">{s.label}</dt>
+                <dd className="mt-1 font-display text-2xl sm:text-3xl text-forest-950">{s.time}</dd>
               </div>
             ))}
-            <div className="col-span-2 py-5 lg:px-8 border-t border-white/10 lg:border-t-0">
-              <dt className="eyebrow text-white/60">Find us</dt>
-              <dd className="mt-1 flex items-center justify-between gap-6 text-lg text-white">
+            <div className="col-span-2 py-6 lg:px-8 border-t border-forest-950/15 lg:border-t-0">
+              <dt className="eyebrow text-forest-950/65">Find us</dt>
+              <dd className="mt-1 flex items-center justify-between gap-6 text-lg text-forest-950">
                 <span>
                   <span className="lg:hidden">{content.churchLandmark}</span>
                   <span className="hidden lg:inline">{content.churchAddress}</span>
@@ -234,7 +244,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   href={directionsUrl(content.churchAddress)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-gold-300 hover:text-white transition-colors"
+                  className="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-forest-950 underline underline-offset-4 decoration-forest-950/30 hover:decoration-forest-950 transition-colors"
                 >
                   <Navigation className="w-4 h-4" aria-hidden="true" />
                   Directions
@@ -321,7 +331,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* 4. LATEST MESSAGE + recent messages                                    */}
       {/* ===================================================================== */}
       {latestSermon && (
-        <section className="py-20 sm:py-28 bg-forest-950 text-white" id="latest-message">
+        <section className="surface-gold py-20 sm:py-28" id="latest-message">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
             <SectionHeader
               tone="dark"
@@ -331,7 +341,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             />
 
             <m.div {...reveal(0.1)} className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-              <div className="lg:col-span-7 relative rounded-[1.5rem] overflow-hidden aspect-video bg-black ring-1 ring-white/10">
+              <div className="on-photo lg:col-span-7 relative rounded-[1.5rem] overflow-hidden aspect-video bg-black shadow-[0_24px_50px_-20px_rgba(8,43,36,0.5)]">
                 {playLatestInline && latestSermon.videoEmbedUrl ? (
                   <iframe
                     src={`${latestSermon.videoEmbedUrl}?autoplay=1&rel=0`}
@@ -407,7 +417,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 {moreSermons.map((s) => (
                   <m.li key={s.id} variants={staggerItem}>
                     <button onClick={() => onWatchVideo(s)} className="group text-left w-full cursor-pointer">
-                      <span className="block relative aspect-video overflow-hidden rounded-2xl bg-black ring-1 ring-white/10">
+                      <span className="on-photo block relative aspect-video overflow-hidden rounded-2xl bg-black">
                         <img
                           src={s.thumbnail}
                           alt=""
@@ -580,14 +590,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* ===================================================================== */}
       {/* 7. SCRIPTURE BAND: a pause between sections                            */}
       {/* ===================================================================== */}
-      <section className="relative isolate overflow-hidden bg-forest-950 py-24 sm:py-32 text-white">
+      <section className="surface-gold relative isolate overflow-hidden py-24 sm:py-32">
         <img
           src="/assets/photos/wisdom-summit-team-lineup.webp"
           alt=""
           aria-hidden="true"
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 -z-10 w-full h-full object-cover object-center opacity-20 grayscale"
+          className="absolute inset-0 -z-10 w-full h-full object-cover object-center opacity-[0.07] grayscale mix-blend-multiply"
         />
         <m.figure {...reveal()} className="max-w-5xl mx-auto px-6 text-center">
           <blockquote className="font-display text-4xl sm:text-6xl lg:text-7xl leading-[1.08]">
@@ -644,7 +654,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <m.div
             {...reveal()}
-            className="relative overflow-hidden rounded-[2rem] bg-forest-900 text-white px-7 py-14 sm:px-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end"
+            className="surface-gold relative overflow-hidden rounded-[2rem] px-7 py-14 sm:px-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end"
           >
             <div className="lg:col-span-7">
               <p className="eyebrow text-gold-300">There's a seat saved for you</p>

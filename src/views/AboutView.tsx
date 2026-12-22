@@ -249,13 +249,13 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
             </section>
 
             {/* Pastoral leadership feature */}
-            <m.div {...reveal()} className="ambient-glow relative overflow-hidden rounded-[2rem] bg-forest-950 text-white border border-gold-500/30 shadow-xl">
+            <m.div {...reveal()} className="surface-gold ambient-glow relative overflow-hidden rounded-[2rem]">
               <div className="relative grid md:grid-cols-12 gap-8 p-6 sm:p-10 items-center">
                 <button
                   type="button"
                   onClick={() => setActiveTab('leadership')}
                   aria-label="Read the full leadership profile"
-                  className="md:col-span-4 group relative aspect-[3/4] rounded-2xl overflow-hidden border-2 border-gold-500/50 shadow-2xl cursor-pointer"
+                  className="md:col-span-4 group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl cursor-pointer"
                 >
                   <img
                     src={getBanner('pastoral_couple', PASTORAL_COUPLE_IMAGE)}
@@ -369,7 +369,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
                 <p className="text-lg text-slate-600 leading-relaxed">
                   Our faith is rooted in classical charismatic orthodoxy, centered on the infallible authority of the Holy Scriptures.
                 </p>
-                <div className="ambient-glow relative overflow-hidden rounded-3xl bg-forest-950 text-white p-7 border border-gold-500/30 shadow-xl">
+                <div className="surface-gold ambient-glow relative overflow-hidden rounded-3xl p-7">
                   <BookOpen className="w-7 h-7 text-gold-300" aria-hidden="true" />
                   <p className="mt-4 font-serif-title text-2xl leading-snug">
                     {BELIEFS.length} articles of faith that guide how we worship, teach and live.
@@ -418,10 +418,10 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
             />
 
             {/* Shepherd spotlight */}
-            <m.div {...reveal()} className="ambient-glow relative overflow-hidden rounded-[2rem] bg-forest-950 text-white border border-gold-500/30 shadow-xl">
+            <m.div {...reveal()} className="surface-gold ambient-glow relative overflow-hidden rounded-[2rem]">
               <div className="relative grid lg:grid-cols-12 gap-10 p-6 sm:p-10 lg:p-12 items-start">
                 <div className="lg:col-span-5 lg:sticky lg:top-44">
-                  <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border-2 border-gold-500/50 shadow-2xl">
+                  <div className="on-photo relative aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl">
                     <img
                       src={getBanner('pastoral_couple', PASTORAL_COUPLE_IMAGE)}
                       onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/rev_gabriel_and_helena_dela.jpg'; }}

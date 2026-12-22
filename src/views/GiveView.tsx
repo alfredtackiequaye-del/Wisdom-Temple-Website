@@ -128,7 +128,7 @@ export const GiveView: React.FC<GiveViewProps> = ({ onNavigate, onSubmitGiving }
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-6 sm:space-y-8">
         {/* Official Giving Flyer Banner Display */}
-        <div className="bg-forest-900 rounded-2xl p-5 sm:p-8 border border-white/10 shadow-xl overflow-hidden relative">
+        <div className="surface-gold rounded-2xl p-5 sm:p-8 overflow-hidden relative">
           <div className="relative z-10 flex flex-col lg:flex-row items-center gap-6 sm:gap-8 justify-between">
             <div className="space-y-3 sm:space-y-4 text-center lg:text-left flex-1">
               <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-forest-950 border border-white/10 text-gold-400 text-[11px] sm:text-xs font-bold uppercase">
@@ -623,7 +623,7 @@ export const GiveView: React.FC<GiveViewProps> = ({ onNavigate, onSubmitGiving }
         )}
 
         {/* Accountability & Integrity Pledge */}
-        <div className="bg-forest-900 text-white rounded-3xl p-6 sm:p-12 border border-forest-700 space-y-4 shadow-xl">
+        <div className="surface-gold rounded-3xl p-6 sm:p-12 space-y-4">
           <div className="flex items-center space-x-2 text-gold-300 text-xs font-bold uppercase">
             <ShieldCheck className="w-4 h-4" />
             <span>FINANCIAL INTEGRITY & GOVERNANCE</span>

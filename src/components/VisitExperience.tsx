@@ -70,21 +70,9 @@ export const InvitationBand: React.FC<{ ctaHref: string }> = ({ ctaHref }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -80px 0px" }}
       transition={{ duration: 0.9, ease: EASE_OUT }}
-      className="relative isolate overflow-hidden rounded-[2rem] bg-forest-900 text-white shadow-[0_30px_70px_rgba(4,23,15,0.35)]"
+      className="surface-gold relative isolate overflow-hidden rounded-[2rem] grid lg:grid-cols-12 items-stretch"
     >
-      <img
-        src="/assets/optimized/hero_icgc_banner.webp"
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        className="absolute inset-0 -z-10 h-full w-full object-cover"
-      />
-      <div
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-950 via-forest-950/90 to-forest-950/40"
-        aria-hidden="true"
-      />
-
-      <div className="max-w-2xl px-7 py-10 sm:px-14 sm:py-14">
+      <div className="lg:col-span-7 px-7 py-10 sm:px-14 sm:py-14">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold-300">
           This Sunday · 8:00 AM
         </p>
@@ -92,7 +80,7 @@ export const InvitationBand: React.FC<{ ctaHref: string }> = ({ ctaHref }) => {
           id="seat-waiting"
           className="font-serif-title mt-4 text-4xl sm:text-5xl lg:text-6xl text-white"
         >
-          Your seat is <span className="text-gold-300">waiting.</span>
+          Your seat is <span className="accent-serif text-forest-800">waiting.</span>
         </h2>
         <p className="mt-5 text-base sm:text-lg leading-relaxed text-emerald-50/90">
           Tell us you are coming and our hosts will have a seat ready, your
@@ -110,6 +98,15 @@ export const InvitationBand: React.FC<{ ctaHref: string }> = ({ ctaHref }) => {
             Takes under a minute · Free · No obligation
           </span>
         </div>
+      </div>
+      <div className="lg:col-span-5 p-3 lg:p-4 lg:pl-0">
+        <img
+          src="/assets/optimized/hero_icgc_banner.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="h-56 lg:h-full w-full object-cover rounded-[1.5rem]"
+        />
       </div>
     </m.section>
   );
