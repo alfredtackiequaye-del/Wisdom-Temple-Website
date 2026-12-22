@@ -129,7 +129,7 @@ export const GalleryView: React.FC = () => {
           <img
             src={getBanner(
               "page_gallery_hero",
-              "/assets/optimized/hero_icgc_banner.webp",
+              "/assets/photos/christmas-youth-choir.webp",
             )}
             alt=""
             width={1920}

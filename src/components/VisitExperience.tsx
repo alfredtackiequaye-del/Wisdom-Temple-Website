@@ -41,8 +41,8 @@ export const WelcomePhoto: React.FC = () => {
     >
       <div className="photo-frame">
         <img
-          src="/assets/photos/wisdom-summit-full-team.webp"
-          alt="The Wisdom Temple welcome team smiling together"
+          src="/assets/photos/christmas-youth-choir.webp"
+          alt="The Wisdom Temple youth choir singing at Christmas"
           className="relative w-full aspect-[4/3] object-cover rounded-[1.75rem]"
         />
       </div>
@@ -102,7 +102,7 @@ export const InvitationBand: React.FC<{ ctaHref: string }> = ({ ctaHref }) => {
       </div>
       <div className="lg:col-span-5 p-3 lg:p-4 lg:pl-0">
         <img
-          src="/assets/optimized/hero_icgc_banner.webp"
+          src="/assets/photos/auditorium-hall-mobile.webp"
           alt=""
           aria-hidden="true"
           loading="lazy"

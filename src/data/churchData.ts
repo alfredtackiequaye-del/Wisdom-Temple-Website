@@ -109,7 +109,7 @@ export const INITIAL_SERMONS: Sermon[] = [
     summary:
       "Gift opens the door, but character keeps the room. An in-depth charismatic exploration of personal integrity, spiritual fortitude, and societal influence through Christ.",
     thumbnail:
-      "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=80",
+      "/assets/photos/pastor-preaching-mobile.webp",
     audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
     videoEmbedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
   },
@@ -125,7 +125,7 @@ export const INITIAL_SERMONS: Sermon[] = [
     summary:
       "Practical principles on articulating god-given visions into actionable enterprise, professional excellence, and ethical marketplace transformation.",
     thumbnail:
-      "https://images.unsplash.com/photo-1519452635265-7b1fbfd1e4e0?auto=format&fit=crop&w=1200&q=80",
+      "/assets/photos/pastor-preaching-centre-mobile.webp",
     audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
     videoEmbedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
   },
@@ -141,7 +141,7 @@ export const INITIAL_SERMONS: Sermon[] = [
     summary:
       "Wisdom and knowledge shall be the stability of thy times. An apostolic address calling believers to rise with clarity and spiritual excellence.",
     thumbnail:
-      "/assets/optimized/open_bible.webp",
+      "/assets/photos/auditorium-congregation-mobile.webp",
     audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3",
     videoEmbedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
   },
@@ -157,7 +157,7 @@ export const INITIAL_SERMONS: Sermon[] = [
     summary:
       "Unlocking divine intervention through sacrificial midnight supplication and authoritative declarations in the Holy Ghost.",
     thumbnail:
-      "/assets/optimized/open_bible.webp",
+      "/assets/photos/pastor-preaching-mobile.webp",
     audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3",
     videoEmbedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
   },
@@ -193,7 +193,7 @@ export const INITIAL_EVENTS: ChurchEvent[] = [
     shortDescription: "Bring the family for a morning of games, laughter and fellowship as the church celebrates the Christmas season together.",
     fullDescription: "For enquiries, call 024 500 9764.",
     category: "Community",
-    image: "/assets/events/christmas-new-year-2026.webp",
+    image: "/assets/events/festival-of-games-2026.webp",
     registrationRequired: false,
     registrationStatus: "Open",
   },
@@ -209,7 +209,7 @@ export const INITIAL_EVENTS: ChurchEvent[] = [
     speaker: "Rev. Gabriel Dela and the Pastoral Team",
     scripture: "Psalm 100:4",
     category: "Sunday Service",
-    image: "/assets/events/christmas-new-year-2026.webp",
+    image: "/assets/events/end-of-year-thanksgiving-2026.webp",
     registrationRequired: false,
     registrationStatus: "Open",
   },
@@ -252,7 +252,7 @@ export const INITIAL_EVENTS: ChurchEvent[] = [
     venue: "ICGC Wisdom Temple Auditorium, Star Junction, Tabora - Accra",
     shortDescription: "An evening of carols, scripture readings and worship as we prepare our hearts for Christmas.",
     category: "Special Service",
-    image: "/assets/events/christmas-new-year-2026.webp",
+    image: "/assets/events/carols-service-2026.webp",
     registrationRequired: false,
     registrationStatus: "Open",
   },
@@ -299,7 +299,7 @@ export const MINISTRIES: Ministry[] = [
     meetingSchedule: "Sundays at 8:00 AM during Main Service",
     leadPlaceholder: "[CHILDREN MINISTRY DIRECTOR]",
     image:
-      "https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?auto=format&fit=crop&w=800&q=80",
+      "/assets/photos/christmas-youth-choir-mobile.webp",
   },
   {
     id: "youth",
@@ -322,7 +322,7 @@ export const MINISTRIES: Ministry[] = [
     meetingSchedule: "Bi-weekly Fridays at 6:30 PM",
     leadPlaceholder: "[YOUNG ADULTS COORDINATOR]",
     image:
-      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80",
+      "/assets/photos/youth-dance-ministry-mobile.webp",
   },
   {
     id: "women",
@@ -345,7 +345,7 @@ export const MINISTRIES: Ministry[] = [
     meetingSchedule: "Monthly on 3rd Saturdays at 7:00 AM",
     leadPlaceholder: "[MEN’S MINISTRY LEADER]",
     image:
-      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
+      "/assets/photos/pastor-preaching-mobile.webp",
   },
   {
     id: "couples-marriage",
@@ -357,7 +357,7 @@ export const MINISTRIES: Ministry[] = [
     meetingSchedule: "Quarterly workshops and romantic fellowship banquets",
     leadPlaceholder: "[MARRIAGE COMMITTEE LEADERS]",
     image:
-      "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=800&q=80",
+      "/assets/events/couples-hangout-2026.webp",
   },
   {
     id: "evangelism",
@@ -381,7 +381,7 @@ export const MINISTRIES: Ministry[] = [
     meetingSchedule: "Wednesdays at 5:30 PM & Sunday mornings",
     leadPlaceholder: "[MEDIA HEAD]",
     image:
-      "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80",
+      "/assets/photos/auditorium-hall-mobile.webp",
   },
   {
     id: "discipleship",
@@ -393,7 +393,7 @@ export const MINISTRIES: Ministry[] = [
     meetingSchedule: "Sundays at 7:00 AM (Classrooms)",
     leadPlaceholder: "[FOUNDATION DEAN]",
     image:
-      "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80",
+      "/assets/photos/auditorium-congregation-mobile.webp",
   },
   {
     id: "prayer",
@@ -405,7 +405,7 @@ export const MINISTRIES: Ministry[] = [
     meetingSchedule: "Wednesdays before The Secret Place & Friday Vigils",
     leadPlaceholder: "[CHIEF INTERCESSOR]",
     image:
-      "https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=800&q=80",
+      "/assets/photos/pastor-preaching-centre-mobile.webp",
   },
 ];
 
@@ -574,7 +574,7 @@ export const INITIAL_CHURCH_PHOTOS: ChurchPhoto[] = [
     category: "Youth & Kids",
     date: "September 2026",
     imageUrl:
-      "https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?auto=format&fit=crop&w=1200&q=80",
+      "/assets/photos/christmas-youth-choir-mobile.webp",
     caption:
       "Trained teachers grounding our next generation in scripture stories, memorization, and creative worship.",
     location: "King’s Court Children’s Auditorium",
@@ -586,7 +586,7 @@ export const INITIAL_CHURCH_PHOTOS: ChurchPhoto[] = [
     event: "Spiritual Growth Class",
     category: "Special Services",
     date: "September 2026",
-    imageUrl: "/assets/optimized/open_bible.webp",
+    imageUrl: "/assets/photos/auditorium-congregation-mobile.webp",
     caption:
       "Deep systematic study of God’s infallible Word guiding believers into victorious daily discipleship.",
     location: "Wisdom Temple Study Center",
@@ -599,7 +599,7 @@ export const INITIAL_CHURCH_PHOTOS: ChurchPhoto[] = [
     category: "Worship & Prayer",
     date: "July 2026",
     imageUrl:
-      "https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1200&q=80",
+      "/assets/photos/choir-white-gold-mobile.webp",
     caption:
       "Vibrant celebratory songs and live instrumentation ushering God’s people into divine presence.",
     location: "Main Sanctuary",
@@ -625,7 +625,7 @@ export const INITIAL_CHURCH_PHOTOS: ChurchPhoto[] = [
     category: "Youth & Kids",
     date: "June 2026",
     imageUrl:
-      "https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1200&q=80",
+      "/assets/photos/youth-dance-ministry-mobile.webp",
     caption:
       "Interactive mentoring seminar bridging spiritual convictions and career excellence for university students.",
     location: "Conference Room B",
@@ -638,7 +638,7 @@ export const INITIAL_CHURCH_PHOTOS: ChurchPhoto[] = [
     category: "Worship & Prayer",
     date: "June 2026",
     imageUrl:
-      "https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&fit=crop&w=1200&q=80",
+      "/assets/photos/pastor-preaching-centre-mobile.webp",
     caption:
       "Pastors and intercessors holding hands in travailing prayer for Ghana, our families, and the global church.",
     location: "Prayer Chapel",
@@ -651,7 +651,7 @@ export const INITIAL_CHURCH_PHOTOS: ChurchPhoto[] = [
     category: "Fellowship & Community",
     date: "May 2026",
     imageUrl:
-      "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=80",
+      "/assets/photos/auditorium-hall-mobile.webp",
     caption:
       "Pastoral team and protocol officers welcoming first-time attendees with love, gifts, and personal prayer.",
     location: "Guest Welcome Center",

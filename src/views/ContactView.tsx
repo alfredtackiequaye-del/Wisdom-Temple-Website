@@ -60,8 +60,8 @@ export const ContactView: React.FC<ContactViewProps> = ({
     <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       {/* Header Banner - ICGC Forest & Gold */}
       <PageHero
-        image={getBanner('page_contact_hero', '/assets/photos/wisdom-summit-sisters.webp')}
-        imagePosition="center 18%"
+        image={getBanner('page_contact_hero', '/assets/photos/choir-white-gold.webp')}
+        imagePosition="center 35%"
         eyebrow="Get in touch"
         title="Contact Us"
         text="Have questions, counseling requests, or administrative inquiries? We would love to hear from you."

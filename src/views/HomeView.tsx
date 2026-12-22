@@ -278,8 +278,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <div className="photo-frame">
               <div className="relative aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] overflow-hidden rounded-[1.75rem]">
                 <img
-                  src="/assets/photos/wisdom-summit-full-team.webp"
-                  alt="The Wisdom Temple welcome team"
+                  src="/assets/photos/choir-white-gold.webp"
+                  alt="The Wisdom Temple choir leading worship"
                   loading="lazy"
                   decoding="async"
                   className="absolute inset-0 w-full h-full object-cover"
@@ -471,7 +471,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               onClick={() => onNavigate("ministries")}
               className="bento-tile group sm:col-span-2 lg:col-span-6 lg:row-span-2 min-h-[380px]"
             >
-              <img src="/assets/photos/wisdom-summit-sisters.webp" alt="" loading="lazy" className="bento-img" />
+              <img src="/assets/photos/youth-dance-ministry-mobile.webp" alt="" loading="lazy" className="bento-img" />
               <span className="bento-shade" />
               <span className="bento-body">
                 <span className="eyebrow text-gold-300">Ministries</span>
@@ -521,7 +521,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               onClick={() => onNavigate("events")}
               className="bento-tile group lg:col-span-3 min-h-[280px]"
             >
-              <img src="/assets/photos/wisdom-summit-team-lineup.webp" alt="" loading="lazy" className="bento-img" />
+              <img src="/assets/photos/christmas-youth-choir-mobile.webp" alt="" loading="lazy" className="bento-img" />
               <span className="bento-shade" />
               <span className="bento-body">
                 <span className="eyebrow text-gold-300">Events</span>

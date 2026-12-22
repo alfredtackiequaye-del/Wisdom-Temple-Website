@@ -119,7 +119,7 @@ export const GiveView: React.FC<GiveViewProps> = ({ onNavigate, onSubmitGiving }
     <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       {/* Header Banner - ICGC Deep Forest & Gold */}
       <PageHero
-        image={getBanner('page_give_hero', '/assets/photos/wisdom-summit-team-red.webp')}
+        image={getBanner('page_give_hero', '/assets/photos/auditorium-hall.webp')}
         imagePosition="center 30%"
         eyebrow="Stewardship & generosity"
         title={content.givingHeadline}

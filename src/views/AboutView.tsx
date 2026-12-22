@@ -134,13 +134,13 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
                 <div className="relative pb-10 pr-6 sm:pr-10">
                   <div className="absolute -inset-4 rounded-[2rem] bg-gold-400/15 blur-2xl" aria-hidden="true" />
                   <img
-                    src="/assets/photos/wisdom-summit-full-team.webp"
-                    alt="The Wisdom Temple family celebrating together"
+                    src="/assets/photos/auditorium-hall.webp"
+                    alt="The Wisdom Temple family gathered for worship"
                     className="relative w-full aspect-[4/3] object-cover rounded-3xl shadow-lift border border-white"
                   />
                   <img
-                    src="/assets/photos/wisdom-summit-sisters.webp"
-                    alt="Members of Wisdom Temple smiling together"
+                    src="/assets/photos/christmas-youth-choir-mobile.webp"
+                    alt="The Wisdom Temple youth choir singing together"
                     loading="lazy"
                     className="absolute bottom-0 right-0 w-1/2 aspect-[4/3] object-cover rounded-2xl shadow-xl border-4 border-gold-50"
                   />
@@ -185,7 +185,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
                     label: '01 · Our worship',
                     title: 'Spiritual Fervor',
                     text: "Passionate worship and dedicated prayer at our Sunday services and Wednesday's The Secret Place.",
-                    image: '/assets/optimized/hero_icgc_banner.webp',
+                    image: '/assets/photos/auditorium-congregation-mobile.webp',
                     alt: 'Worshippers gathered in the Wisdom Temple auditorium',
                   },
                   {
@@ -193,16 +193,16 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
                     label: '02 · Our teaching',
                     title: 'Intellectual Excellence',
                     text: 'Sound doctrine that engages the mind, provides practical solutions, and fosters marketplace dominance.',
-                    image: '/assets/photos/wisdom-summit-team-lineup.webp',
-                    alt: 'Wisdom Temple team members posing together at the Wisdom Summit',
+                    image: '/assets/photos/pastor-preaching-mobile.webp',
+                    alt: 'Rev. Gabriel Dela teaching the Word at Wisdom Temple',
                   },
                   {
                     icon: Heart,
                     label: '03 · Our community',
                     title: 'Social Responsibility',
                     text: 'Active commitment to our community, welfare programs, student mentoring, and civic righteousness.',
-                    image: '/assets/photos/wisdom-summit-sisters.webp',
-                    alt: 'Members of the Wisdom Temple family smiling together',
+                    image: '/assets/photos/youth-dance-ministry-mobile.webp',
+                    alt: 'The Wisdom Temple youth ministering in dance',
                   },
                 ]}
               />
@@ -576,16 +576,16 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
                   label: 'Foundational philosophy',
                   title: 'Dignity, Excellence & Empowerment',
                   text: content.heritageStoryText1,
-                  image: '/assets/photos/wisdom-summit-team-red.webp',
-                  alt: 'Wisdom Temple team members welcoming guests with open hands',
+                  image: '/assets/photos/pastor-preaching-centre-mobile.webp',
+                  alt: 'Rev. Gabriel Dela ministering at Wisdom Temple',
                 },
                 {
                   icon: Compass,
                   label: 'Looking to the future',
                   title: 'Building for Generations',
                   text: content.heritageStoryText2,
-                  image: '/assets/photos/wisdom-summit-full-team.webp',
-                  alt: 'The Wisdom Summit team celebrating together',
+                  image: '/assets/photos/christmas-youth-choir-mobile.webp',
+                  alt: 'The next generation of Wisdom Temple singing together',
                 },
               ]}
             />

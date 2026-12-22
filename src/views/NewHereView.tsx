@@ -25,6 +25,7 @@ import { resolveVisit, buildIcs } from '../utils/visitSchedule';
 import { ScrollStory } from '../components/ScrollStory';
 import { SectionHeader } from '../components/SectionHeader';
 import { NextServiceCard, WelcomePhoto, InvitationBand, SuccessCheck } from '../components/VisitExperience';
+import { mobileSrcSet } from '../utils/optimizedImage';
 
 const SUNDAY_STORY = [
   {
@@ -32,15 +33,15 @@ const SUNDAY_STORY = [
     label: '7:15 AM',
     title: 'Doors open',
     text: 'Arrive early, find parking and meet our welcome team. Ushers in badges will guide you to a seat.',
-    image: '/assets/photos/wisdom-summit-full-team.webp',
-    alt: 'The Wisdom Temple welcome team smiling together',
+    image: '/assets/photos/choir-white-gold-mobile.webp',
+    alt: 'The Wisdom Temple choir ready to lead worship',
   },
   {
     icon: Music,
     label: '8:00 AM',
     title: 'Service begins',
     text: 'Praise, worship and the Word. We start on time and the service runs about two hours.',
-    image: '/assets/optimized/hero_icgc_banner.webp',
+    image: '/assets/photos/auditorium-hall-mobile.webp',
     alt: 'Worshippers gathered in the Wisdom Temple auditorium',
   },
   {
@@ -48,8 +49,8 @@ const SUNDAY_STORY = [
     label: 'About 10:00 AM',
     title: 'Stay and connect',
     text: 'Light refreshments, a welcome gift and friendly conversation with our pastoral team.',
-    image: '/assets/photos/wisdom-summit-sisters.webp',
-    alt: 'Members of the Wisdom Temple family enjoying fellowship',
+    image: '/assets/photos/christmas-youth-choir-mobile.webp',
+    alt: 'The Wisdom Temple family singing together',
   },
 ];
 
@@ -69,7 +70,7 @@ interface NewHereViewProps {
 
 export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVisitPlan }) => {
   const { getBanner } = useBanners();
-  const heroBg = getBanner('page_newhere_hero', '/assets/optimized/hero_icgc_banner.webp');
+  const heroBg = getBanner('page_newhere_hero', '/assets/photos/auditorium-congregation.webp');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -203,7 +204,7 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
             srcSet={
               /hero_icgc_banner\.(webp|jpg)$/.test(heroBg)
                 ? '/assets/optimized/hero_icgc_banner-mobile.webp 900w, /assets/optimized/hero_icgc_banner.webp 2048w'
-                : undefined
+                : mobileSrcSet(heroBg)
             }
             sizes="100vw"
             alt=""
@@ -464,8 +465,8 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
             </a>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <img src="/assets/photos/wisdom-summit-sisters.webp" alt="Smiling members of the Wisdom Temple family" loading="lazy" className="aspect-square w-full object-cover rounded-2xl shadow-md" />
-            <img src="/assets/photos/wisdom-summit-team-red.webp" alt="Wisdom Temple team members welcoming guests" loading="lazy" className="aspect-square w-full object-cover rounded-2xl shadow-md" />
+            <img src="/assets/photos/youth-dance-ministry-mobile.webp" alt="The Wisdom Temple youth ministering in dance" loading="lazy" className="aspect-square w-full object-cover rounded-2xl shadow-md" />
+            <img src="/assets/photos/choir-white-gold-mobile.webp" alt="The Wisdom Temple choir in worship" loading="lazy" className="aspect-square w-full object-cover rounded-2xl shadow-md" />
           </div>
           <p className="text-sm text-slate-600 leading-relaxed">
             Questions before you come? Message us on WhatsApp at {CHURCH_INFO.whatsapp} and a real person will reply.
