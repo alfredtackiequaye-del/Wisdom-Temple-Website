@@ -27,6 +27,7 @@ export function galleryThumbnailUrl(source: string): string {
 /** Church photos that ship with a 900px-wide "-mobile" copy for phones. */
 const PHOTOS_WITH_MOBILE = new Set([
   "auditorium-congregation",
+  "auditorium-hall",
   "christmas-youth-choir",
   "pastor-preaching",
   "choir-white-gold",

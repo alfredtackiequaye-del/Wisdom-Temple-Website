@@ -1,6 +1,7 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { getEventStatus } from "../utils/eventStatus";
+import { mobileSrcSet } from "../utils/optimizedImage";
 import { PageId, Sermon, ChurchEvent, Testimony } from "../types";
 import { PastorsCorner } from "../components/PastorsCorner";
 import { useBanners } from "../utils/bannerManager";
@@ -70,7 +71,22 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const heroWords = content.heroHeadline.split(" ");
   // The homepage only advertises what is still ahead.
   const upcomingEvents = events.filter((e) => getEventStatus(e.date, e.time).kind !== "past");
-  const heroSrc = getBanner("hero_banner", "/hero_icgc_banner.jpg");
+  const heroSrc = getBanner("hero_banner", "/assets/photos/auditorium-hall.webp");
+  // Two views of the auditorium crossfade slowly behind the headline. They are
+  // fixed here, because the admin hero banner is the same congregation photo.
+  const heroSlides = [
+    "/assets/photos/auditorium-hall.webp",
+    "/assets/photos/auditorium-congregation.webp",
+  ];
+  const [heroSlide, setHeroSlide] = useState(0);
+  useEffect(() => {
+    if (prefersReducedMotion || heroSlides.length < 2) return;
+    const timer = window.setInterval(
+      () => setHeroSlide((i) => (i + 1) % heroSlides.length),
+      7000,
+    );
+    return () => window.clearInterval(timer);
+  }, [prefersReducedMotion, heroSlides.length]);
 
   // Placeholder testimonies (e.g. "[CHURCH MEMBER NAME]") are never shown publicly.
   const publishedTestimonies = testimonies.filter(
@@ -129,26 +145,23 @@ export const HomeView: React.FC<HomeViewProps> = ({
               playsInline
             />
           ) : (
-            <m.img
-              src={heroSrc}
-              onError={(e) => {
-                const target = e.currentTarget;
-                if (!target.src.endsWith("/hero_icgc_banner.jpg")) target.src = "/hero_icgc_banner.jpg";
-              }}
-              srcSet={
-                /hero_icgc_banner\.(webp|jpg)$/.test(heroSrc)
-                  ? "/assets/optimized/hero_icgc_banner-mobile.webp 900w, /assets/optimized/hero_icgc_banner.webp 2048w"
-                  : undefined
-              }
-              sizes="100vw"
-              fetchPriority="high"
-              decoding="async"
-              alt="Worship at ICGC Wisdom Temple"
-              initial={prefersReducedMotion ? { scale: 1 } : { scale: 1.06 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 2.4, ease: "easeOut" }}
-              className="w-full h-full object-cover object-center"
-            />
+            heroSlides.map((src, i) => (
+              <img
+                key={src}
+                src={src}
+                srcSet={mobileSrcSet(src)}
+                sizes="100vw"
+                fetchPriority={i === 0 ? "high" : "low"}
+                decoding="async"
+                alt={i === 0 ? "The congregation gathered in the Wisdom Temple auditorium" : ""}
+                aria-hidden={i === 0 ? undefined : true}
+                className={`absolute inset-0 w-full h-full object-cover object-center transition-[opacity,transform] ease-out ${
+                  i === heroSlide
+                    ? "opacity-100 scale-100 duration-[1600ms,8000ms]"
+                    : "opacity-0 scale-[1.05] duration-[1600ms,0ms] delay-[0ms,1600ms]"
+                }`}
+              />
+            ))
           )}
           <div className="absolute inset-0 bg-gradient-to-b from-forest-950/40 via-forest-950/25 to-forest-950/95 pointer-events-none" />
           <div className="absolute inset-0 bg-gradient-to-r from-forest-950/85 via-forest-950/35 to-transparent pointer-events-none" />
