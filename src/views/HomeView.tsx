@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { PosterImage } from "../components/PosterImage";
 import { SectionHeader } from "../components/SectionHeader";
+import { PillarReveal, pillarRevealPending, markPillarRevealSeen, WisdomMonument, SundayTimeline, RoomsIndex } from "../components/home/HouseOfWisdom";
 
 interface HomeViewProps {
   onNavigate: (page: PageId, subTab?: string) => void;
@@ -61,6 +62,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const { getBanner } = useBanners();
   const { content } = useSiteContent();
   const prefersReducedMotion = useReducedMotion();
+  // The seven-pillar opening plays once per visit; the headline waits for it.
+  const [pillarsPlay] = useState(pillarRevealPending);
+  useEffect(markPillarRevealSeen, []);
+  const heroDelay = prefersReducedMotion ? 0 : pillarsPlay ? 0.7 : 0;
 
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress: heroScrollProgress } = useScroll({
@@ -169,12 +174,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div className="absolute inset-0 bg-gradient-to-b from-forest-950/40 via-forest-950/25 to-forest-950/95 pointer-events-none" />
           <div className="absolute inset-0 bg-gradient-to-r from-forest-950/85 via-forest-950/35 to-transparent pointer-events-none" />
         </m.div>
+        <PillarReveal play={pillarsPlay} />
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <m.p
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: EASE_OUT }}
+            transition={{ duration: 0.7, delay: heroDelay + 0.05, ease: EASE_OUT }}
             className="eyebrow text-gold-300 text-shadow-hero"
           >
             {content.churchLandmark} · Accra, Ghana
@@ -189,7 +195,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   key={`${word}-${i}`}
                   initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.9, delay: prefersReducedMotion ? 0 : 0.15 + i * 0.07, ease: EASE_OUT }}
+                  transition={{ duration: 0.9, delay: prefersReducedMotion ? 0 : heroDelay + 0.15 + i * 0.07, ease: EASE_OUT }}
                   // The word that closes each sentence carries the meaning.
                   className={`inline-block mr-[0.2em] last:mr-0 ${/[.!]$/.test(word) ? "accent-serif text-gold-300 pr-[0.04em]" : ""}`}
                 >
@@ -201,7 +207,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <m.p
             initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5, ease: EASE_OUT }}
+            transition={{ duration: 0.8, delay: prefersReducedMotion ? 0 : heroDelay + 0.5, ease: EASE_OUT }}
             className="mt-6 max-w-xl text-lg sm:text-xl font-medium text-white leading-relaxed text-shadow-hero"
           >
             {content.heroSubtitle}
@@ -209,7 +215,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <m.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.62, ease: EASE_OUT }}
+            transition={{ duration: 0.8, delay: prefersReducedMotion ? 0 : heroDelay + 0.62, ease: EASE_OUT }}
             className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4"
           >
             <button onClick={() => onNavigate("new-here")} className="btn-primary">
@@ -232,7 +238,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <m.div
           initial={prefersReducedMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
+          transition={{ duration: 0.8, delay: prefersReducedMotion ? 0 : heroDelay + 0.8 }}
           className="relative z-10 mt-14 sm:mt-20 border-t border-white/15 bg-forest-950/75 backdrop-blur-md"
         >
           <dl className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-2 lg:grid-cols-4 divide-white/10 lg:divide-x">
@@ -269,74 +275,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* ===================================================================== */}
       <PastorsCorner onNavigate={onNavigate} />
 
-      {/* ===================================================================== */}
-      {/* 3. YOUR FIRST SUNDAY: reassurance, then one clear next step            */}
-      {/* ===================================================================== */}
-      <section className="py-20 sm:py-28 bg-mist-100" id="first-sunday">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <m.div {...reveal()} className="lg:col-span-6 relative">
-            <div className="photo-frame">
-              <div className="relative aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] overflow-hidden rounded-[1.75rem]">
-                <img
-                  src="/assets/photos/choir-white-gold.webp"
-                  alt="The Wisdom Temple choir leading worship"
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
-              </div>
-            </div>
-            <div className="absolute -bottom-6 left-6 right-6 sm:left-auto sm:right-8 sm:w-72 bg-white rounded-2xl p-5 shadow-lift">
-              <p className="eyebrow text-gold-700">Doors open</p>
-              <p className="mt-1 font-display text-2xl text-forest-950">45 minutes early</p>
-              <p className="mt-1 text-sm text-slate-600">Our hosts will meet you at the door and help you find a seat.</p>
-            </div>
-          </m.div>
+      {/* 3. THE HOUSE: Proverbs 9:1 and the church's three-part calling */}
+      <WisdomMonument />
 
-          <div className="lg:col-span-6 pt-6 lg:pt-0">
-            <m.p {...reveal()} className="eyebrow text-gold-700">{content.firstTimeVisitorEyebrow}</m.p>
-            <m.h2 {...reveal(0.05)} className="mt-4 font-display text-5xl sm:text-6xl text-forest-950">
-              {content.firstTimeVisitorTitle}
-            </m.h2>
-            <m.p {...reveal(0.1)} className="mt-5 text-lg text-slate-600 leading-relaxed max-w-xl">
-              {content.firstTimeVisitorDesc}
-            </m.p>
-
-            <m.ul {...staggerContainer(0.08)} className="mt-10 divide-y divide-forest-950/10 border-y border-forest-950/10">
-              {[
-                { icon: Clock, title: "About two hours", text: `Praise, prayer and the Word. ${content.sundayServiceDay} at ${content.sundayServiceTime}, starting on time.` },
-                { icon: Baby, title: "Kingdom Kids", text: "A safe, joyful Bible class for children aged 1 to 12 during the service." },
-                { icon: Users, title: "Come as you are", text: "Wear what makes you comfortable. You will be welcomed, not singled out." },
-              ].map((item) => (
-                <m.li key={item.title} variants={staggerItem} className="flex gap-5 py-5">
-                  <span className="mt-0.5 w-11 h-11 shrink-0 rounded-full bg-forest-950 text-gold-300 grid place-items-center">
-                    <item.icon className="w-5 h-5" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3 className="font-display text-xl text-forest-950">{item.title}</h3>
-                    <p className="mt-1 text-slate-600 leading-relaxed">{item.text}</p>
-                  </div>
-                </m.li>
-              ))}
-            </m.ul>
-
-            <m.div {...reveal(0.1)} className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <button onClick={() => onNavigate("new-here")} className="btn-dark">
-                Plan your visit
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <a
-                href={directionsUrl(content.churchAddress)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link text-forest-950"
-              >
-                Get directions
-              </a>
-            </m.div>
-          </div>
-        </div>
-      </section>
+      {/* 4. YOUR FIRST SUNDAY, hour by hour */}
+      <SundayTimeline
+        title="Two hours that feel like home."
+        intro={content.firstTimeVisitorDesc}
+        directionsHref={directionsUrl(content.churchAddress)}
+        onNavigate={onNavigate}
+      />
 
       {/* ===================================================================== */}
       {/* 4. LATEST MESSAGE + recent messages                                    */}
@@ -453,100 +401,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </section>
       )}
 
-      {/* ===================================================================== */}
-      {/* 5. FIND YOUR PLACE: next steps as a photo grid                         */}
-      {/* ===================================================================== */}
-      <section className="py-20 sm:py-28" id="next-steps">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-          <SectionHeader
-            eyebrow="Find your place"
-            title={content.experienceSectionTitle}
-            subtitle={content.experienceSectionSubtitle}
-          />
-
-          <m.div {...staggerContainer(0.08)} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2 gap-4 sm:gap-5 lg:h-[640px]">
-            {/* Ministries: the largest tile */}
-            <m.button
-              variants={staggerItem}
-              onClick={() => onNavigate("ministries")}
-              className="bento-tile group sm:col-span-2 lg:col-span-6 lg:row-span-2 min-h-[380px]"
-            >
-              <img src="/assets/photos/youth-dance-ministry-mobile.webp" alt="" loading="lazy" className="bento-img" />
-              <span className="bento-shade" />
-              <span className="bento-body">
-                <span className="eyebrow text-gold-300">Ministries</span>
-                <span className="mt-2 block font-display text-4xl sm:text-5xl text-white">Find your people</span>
-                <span className="mt-3 block max-w-md text-white/80">
-                  Men, women, youth, children and service teams: there is a place for your gifts.
-                </span>
-              </span>
-              <ArrowUpRight className="bento-arrow" aria-hidden="true" />
-            </m.button>
-
-            {/* Grow */}
-            <m.button
-              variants={staggerItem}
-              onClick={() => onNavigate("grow")}
-              className="bento-tile group lg:col-span-3 min-h-[280px]"
-            >
-              <img src="/assets/photos/auditorium-congregation-mobile.webp" alt="" loading="lazy" className="bento-img" />
-              <span className="bento-shade" />
-              <span className="bento-body">
-                <span className="eyebrow text-gold-300">Grow</span>
-                <span className="mt-2 block font-display text-3xl text-white">Grow in the Word</span>
-              </span>
-              <ArrowUpRight className="bento-arrow" aria-hidden="true" />
-            </m.button>
-
-            {/* Prayer: solid evergreen tile */}
-            <m.button
-              variants={staggerItem}
-              onClick={() => onNavigate("prayer")}
-              className="bento-tile group lg:col-span-3 min-h-[230px] sm:min-h-[280px] bg-forest-900"
-            >
-              <span className="bento-body">
-                <Flame className="w-8 h-8 text-gold-300" aria-hidden="true" />
-                <span className="mt-auto pt-8 eyebrow text-gold-300">
-                  {content.midweekServiceDay} · {content.midweekServiceTime}
-                </span>
-                <span className="mt-2 block font-display text-3xl text-white">{content.experienceMod3Title}</span>
-                <span className="mt-2 block text-sm text-white/70">Ask us to pray with you, any day.</span>
-              </span>
-              <ArrowUpRight className="bento-arrow" aria-hidden="true" />
-            </m.button>
-
-            {/* Events */}
-            <m.button
-              variants={staggerItem}
-              onClick={() => onNavigate("events")}
-              className="bento-tile group lg:col-span-3 min-h-[280px]"
-            >
-              <img src="/assets/photos/christmas-youth-choir-mobile.webp" alt="" loading="lazy" className="bento-img" />
-              <span className="bento-shade" />
-              <span className="bento-body">
-                <span className="eyebrow text-gold-300">Events</span>
-                <span className="mt-2 block font-display text-3xl text-white">Gather with us</span>
-              </span>
-              <ArrowUpRight className="bento-arrow" aria-hidden="true" />
-            </m.button>
-
-            {/* Give: solid accent tile */}
-            <m.button
-              variants={staggerItem}
-              onClick={() => onNavigate("give")}
-              className="bento-tile group lg:col-span-3 min-h-[230px] sm:min-h-[280px] bg-gold-400"
-            >
-              <span className="bento-body">
-                <HeartHandshake className="w-8 h-8 text-forest-950" aria-hidden="true" />
-                <span className="mt-auto pt-8 eyebrow text-forest-950/70">Generosity</span>
-                <span className="mt-2 block font-display text-3xl text-forest-950">Give online</span>
-                <span className="mt-2 block text-sm text-forest-950/75">Tithes, offerings and pledges by MoMo or bank.</span>
-              </span>
-              <ArrowUpRight className="bento-arrow !text-forest-950" aria-hidden="true" />
-            </m.button>
-          </m.div>
-        </div>
-      </section>
+      {/* 6. FIND YOUR PLACE: the rooms of the house */}
+      <RoomsIndex
+        title={content.experienceSectionTitle}
+        subtitle={content.experienceSectionSubtitle}
+        prayerTime={`${content.midweekServiceDay} · ${content.midweekServiceTime}`}
+        prayerTitle={content.experienceMod3Title}
+        onNavigate={onNavigate}
+      />
 
       {/* ===================================================================== */}
       {/* 6. UPCOMING EVENTS                                                     */}
@@ -597,18 +459,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
         </section>
       )}
-
-      {/* ===================================================================== */}
-      {/* 7. SCRIPTURE BAND: a pause between sections                            */}
-      {/* ===================================================================== */}
-      <section className="relative py-24 sm:py-32 bg-mist-50 text-forest-950">
-        <m.figure {...reveal()} className="max-w-5xl mx-auto px-6 text-center">
-          <blockquote className="font-display text-4xl sm:text-6xl lg:text-7xl leading-[1.08]">
-            “Happy is the one who finds <span className="accent-serif text-gold-600">wisdom</span>, and the one who gets understanding.”
-          </blockquote>
-          <figcaption className="mt-8 flex items-center justify-center gap-4 eyebrow text-gold-700"><span className="h-px w-10 bg-gold-500" aria-hidden="true" />Proverbs 3:13<span className="h-px w-10 bg-gold-500" aria-hidden="true" /></figcaption>
-        </m.figure>
-      </section>
 
       {/* ===================================================================== */}
       {/* 8. TESTIMONIES                                                         */}
