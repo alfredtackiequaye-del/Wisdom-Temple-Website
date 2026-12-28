@@ -195,7 +195,19 @@ export const MinistriesView: React.FC<MinistriesViewProps> = ({
                       className="group bg-white rounded-3xl border border-mist-300 overflow-hidden shadow-sm hover:shadow-lift hover:border-gold-500/40 transition-shadow flex flex-col"
                     >
                       <div className="relative aspect-[16/10] bg-mist-200 overflow-hidden">
-                        <PosterImage src={getBanner('ministry_' + ministry.id, ministry.image)} alt={ministry.name} />
+                        {ministry.photo ? (
+                          <img
+                            src={ministry.photo}
+                            srcSet={`${ministry.photo.replace(/\.webp$/, '-mobile.webp')} 720w, ${ministry.photo} 1264w`}
+                            sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+                            alt={ministry.name}
+                            loading="lazy"
+                            decoding="async"
+                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+                          />
+                        ) : (
+                          <PosterImage src={getBanner('ministry_' + ministry.id, ministry.image)} alt={ministry.name} />
+                        )}
                         <span className="absolute top-3 left-3 px-2.5 py-1 bg-forest-950/90 backdrop-blur-md rounded-full text-[11px] font-bold text-gold-300 border border-gold-500/40">{pathway.eyebrow}</span>
                       </div>
 

@@ -298,8 +298,8 @@ export const MINISTRIES: Ministry[] = [
     audience: "Ages 1 to 12",
     meetingSchedule: "Sundays at 8:00 AM during Main Service",
     leadPlaceholder: "[CHILDREN MINISTRY DIRECTOR]",
-    image:
-      "/assets/photos/christmas-youth-choir-mobile.webp",
+    image: "/assets/ministries/children.webp",
+    photo: "/assets/ministries/children.webp",
   },
   {
     id: "youth",
@@ -310,7 +310,8 @@ export const MINISTRIES: Ministry[] = [
     audience: "Teens aged 13 to 19",
     meetingSchedule: "Saturdays at 4:00 PM & Sunday breakout",
     leadPlaceholder: "[YOUTH PASTOR NAME]",
-    image: "/assets/optimized/youth_ministry.webp",
+    image: "/assets/ministries/youth.webp",
+    photo: "/assets/ministries/youth.webp",
   },
   {
     id: "young-adults",
@@ -321,8 +322,8 @@ export const MINISTRIES: Ministry[] = [
     audience: "Young Adults aged 20 to 35",
     meetingSchedule: "Bi-weekly Fridays at 6:30 PM",
     leadPlaceholder: "[YOUNG ADULTS COORDINATOR]",
-    image:
-      "/assets/photos/youth-dance-ministry-mobile.webp",
+    image: "/assets/ministries/young-adults.webp",
+    photo: "/assets/ministries/young-adults.webp",
   },
   {
     id: "women",
@@ -392,8 +393,8 @@ export const MINISTRIES: Ministry[] = [
     audience: "New converts & transferees",
     meetingSchedule: "Sundays at 7:00 AM (Classrooms)",
     leadPlaceholder: "[FOUNDATION DEAN]",
-    image:
-      "/assets/photos/auditorium-congregation-mobile.webp",
+    image: "/assets/ministries/discipleship.webp",
+    photo: "/assets/ministries/discipleship.webp",
   },
   {
     id: "prayer",

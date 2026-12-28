@@ -57,6 +57,9 @@ export interface Ministry {
   meetingSchedule: string;
   leadPlaceholder: string;
   image: string;
+  /** A photo made for this ministry. Fills its card edge to edge and takes
+   *  precedence over any flyer uploaded in the admin. */
+  photo?: string;
 }
 
 export interface PrayerRequest {
