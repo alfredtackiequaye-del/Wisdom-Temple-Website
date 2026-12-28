@@ -334,7 +334,8 @@ export const MINISTRIES: Ministry[] = [
     audience: "All adult women",
     meetingSchedule: "Monthly on 2nd Saturdays at 9:00 AM",
     leadPlaceholder: "[WOMEN’S MINISTRY LEADER]",
-    image: "/assets/optimized/womens_fellowship.webp",
+    image: "/assets/ministries/women.webp",
+    photo: "/assets/ministries/women.webp",
   },
   {
     id: "men",
@@ -345,8 +346,8 @@ export const MINISTRIES: Ministry[] = [
     audience: "All adult men",
     meetingSchedule: "Monthly on 3rd Saturdays at 7:00 AM",
     leadPlaceholder: "[MEN’S MINISTRY LEADER]",
-    image:
-      "/assets/photos/pastor-preaching-mobile.webp",
+    image: "/assets/ministries/men.webp",
+    photo: "/assets/ministries/men.webp",
   },
   {
     id: "couples-marriage",
@@ -357,8 +358,8 @@ export const MINISTRIES: Ministry[] = [
     audience: "Married couples & engaged partners",
     meetingSchedule: "Quarterly workshops and romantic fellowship banquets",
     leadPlaceholder: "[MARRIAGE COMMITTEE LEADERS]",
-    image:
-      "/assets/events/couples-hangout-2026.webp",
+    image: "/assets/ministries/couples-marriage.webp",
+    photo: "/assets/ministries/couples-marriage.webp",
   },
   {
     id: "evangelism",
@@ -369,8 +370,8 @@ export const MINISTRIES: Ministry[] = [
     audience: "All soul winners",
     meetingSchedule: "Alternate Saturdays at 3:30 PM",
     leadPlaceholder: "[EVANGELISM DIRECTOR]",
-    image:
-      "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=800&q=80",
+    image: "/assets/ministries/evangelism.webp",
+    photo: "/assets/ministries/evangelism.webp",
   },
   {
     id: "multimedia",
@@ -381,8 +382,8 @@ export const MINISTRIES: Ministry[] = [
     audience: "Technical creatives & enthusiasts",
     meetingSchedule: "Wednesdays at 5:30 PM & Sunday mornings",
     leadPlaceholder: "[MEDIA HEAD]",
-    image:
-      "/assets/photos/auditorium-hall-mobile.webp",
+    image: "/assets/ministries/multimedia.webp",
+    photo: "/assets/ministries/multimedia.webp",
   },
   {
     id: "discipleship",
@@ -405,8 +406,8 @@ export const MINISTRIES: Ministry[] = [
     audience: "Fervent prayer warriors",
     meetingSchedule: "Wednesdays before The Secret Place & Friday Vigils",
     leadPlaceholder: "[CHIEF INTERCESSOR]",
-    image:
-      "/assets/photos/pastor-preaching-centre-mobile.webp",
+    image: "/assets/ministries/prayer.webp",
+    photo: "/assets/ministries/prayer.webp",
   },
 ];
 
