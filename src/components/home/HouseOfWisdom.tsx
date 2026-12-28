@@ -3,6 +3,7 @@ import { m, useReducedMotion } from "motion/react";
 import { ArrowRight, ArrowUpRight, Navigation } from "lucide-react";
 import { PageId } from "../../types";
 import { reveal } from "../../utils/motion";
+import { Colonnade, EASE_DOOR } from "../Colonnade";
 
 /*
  * "House of Wisdom": the homepage's signature system.
@@ -11,7 +12,6 @@ import { reveal } from "../../utils/motion";
  * The seven pillars open the hero, stand above the scripture, and nowhere else.
  */
 
-const EASE_DOOR = [0.76, 0, 0.24, 1] as const;
 
 /** Seven evergreen pillars that lift away from the centre to reveal the hero photo. */
 const REVEAL_KEY = "wt_pillars_seen";
@@ -50,40 +50,6 @@ export const PillarReveal: React.FC<{ play: boolean }> = ({ play }) => {
           {i < 6 && <span className="absolute right-0 inset-y-0 w-px bg-gold-400/40" />}
         </m.span>
       ))}
-    </div>
-  );
-};
-
-/** The colonnade: lintel, seven pillars and a stepped base, drawn from the logo. */
-const Colonnade: React.FC = () => {
-  const reduce = useReducedMotion();
-  return (
-    <div aria-hidden="true" className="mx-auto w-full max-w-[34rem]">
-      <m.div
-        initial={reduce ? false : { scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.8, delay: 0.9, ease: EASE_DOOR }}
-        className="h-2.5 rounded-sm bg-gold-500"
-      />
-      <div className="mt-1.5 flex h-28 sm:h-36 justify-between px-[4%]">
-        {Array.from({ length: 7 }, (_, i) => (
-          <m.span
-            key={i}
-            initial={reduce ? false : { scaleY: 0 }}
-            whileInView={{ scaleY: 1 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.9, delay: 0.1 + Math.abs(i - 3) * 0.09, ease: EASE_DOOR }}
-            className="relative flex w-[6%] origin-bottom flex-col items-center"
-          >
-            <span className="h-1.5 w-[170%] rounded-[2px] bg-gold-500" />
-            <span className="w-full flex-1 bg-gradient-to-b from-gold-400 to-gold-600" />
-            <span className="h-1.5 w-[150%] rounded-[2px] bg-gold-600" />
-          </m.span>
-        ))}
-      </div>
-      <div className="mt-1.5 h-2 rounded-sm bg-gold-600" />
-      <div className="mx-[-3%] mt-1 h-2 rounded-sm bg-gold-700" />
     </div>
   );
 };

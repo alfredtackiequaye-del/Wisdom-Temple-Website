@@ -14,6 +14,7 @@ import {
   Instagram,
   Music2,
 } from 'lucide-react';
+import { Colonnade } from './Colonnade';
 
 interface FooterProps {
   onNavigate: (page: PageId, subTab?: string) => void;
@@ -205,8 +206,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
         </div>
 
+        {/* The house, signed off: the colonnade and Proverbs 9:1 */}
+        <div className="mt-16 flex flex-col items-center text-center">
+          <Colonnade size="sm" className="!max-w-[11rem]" />
+          <p className="mt-6 font-display italic text-xl sm:text-2xl text-white/90">
+            “Wisdom hath builded her house.”
+          </p>
+          <p className="mt-2 eyebrow text-gold-300">Proverbs 9:1</p>
+        </div>
+
         {/* Bottom bar */}
-        <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center text-sm text-emerald-100/70 gap-3 pb-16 sm:pb-6">
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center text-sm text-emerald-100/70 gap-3 pb-16 sm:pb-6">
           <p>© {new Date().getFullYear()} {content.footerCopyrightNotice}</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:pr-20">
             <button onClick={() => handleNav('about', 'beliefs')} className="hover:text-white transition-colors cursor-pointer">

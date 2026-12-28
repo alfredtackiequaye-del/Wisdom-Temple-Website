@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import { m } from "motion/react";
 import { PhotoGallery } from "../components/PhotoGallery";
-import { AlbumPhoto, PhotoAlbum } from "../types";
+import { AlbumPhoto, PageId, PhotoAlbum } from "../types";
+import { PageHero } from "../components/PageHero";
+import { ClosingInvite } from "../components/ClosingInvite";
 import { useBanners } from "../utils/bannerManager";
 import {
   albumToGalleryPhotos,
@@ -92,7 +94,7 @@ const setAlbumInUrl = (albumId: string | null) => {
   }
 };
 
-export const GalleryView: React.FC = () => {
+export const GalleryView: React.FC<{ onNavigate?: (page: PageId) => void }> = ({ onNavigate }) => {
   const { getBanner } = useBanners();
   const { albums, error: albumsError } = usePublishedAlbums();
   const [openAlbumId, setOpenAlbumId] = useState<string | null>(albumIdFromUrl);
@@ -124,41 +126,26 @@ export const GalleryView: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-mist-50 text-forest-950 pb-16">
-      <section className="relative isolate overflow-hidden bg-forest-950 text-white">
-        <div className="absolute inset-0 -z-10 pointer-events-none">
-          <img
-            src={getBanner(
-              "page_gallery_hero",
-              "/assets/photos/christmas-youth-choir.webp",
-            )}
-            alt=""
-            width={1920}
-            height={1080}
-            decoding="async"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 hero-scrim" />
-        </div>
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-24 pb-10 sm:pt-28 sm:pb-14">
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">
-              Life at ICGC Wisdom Temple
-            </p>
-            <h1 className="mt-5 font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.98] text-white">
-              Church life, <span className="font-serif font-normal italic text-gold-400">captured.</span>
-            </h1>
-            <p className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed font-medium text-white">
-              Browse photo albums from our worship services, conferences and
-              church programs. Each collection brings the moments of a program
-              together in one place.
-            </p>
-            <div className="mt-8 flex items-center gap-3 border-t border-white/15 pt-5 text-sm text-emerald-100/75">
-              <Camera className="h-4 w-4 text-gold-300" aria-hidden="true" />
-              <span>{albumSummary}</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        image={getBanner("page_gallery_hero", "/assets/photos/christmas-youth-choir.webp")}
+        imagePosition="center 30%"
+        eyebrow="Life at ICGC Wisdom Temple"
+        title={
+          <>
+            Church life, <span className="accent-serif text-gold-300">captured.</span>
+          </>
+        }
+        text="Browse photo albums from our worship services, conferences and church programmes. Each collection brings the moments of a programme together in one place."
+        inscription={{
+          verse: "Behold, how good and how pleasant it is for brethren to dwell together in unity!",
+          reference: "Psalm 133:1",
+        }}
+      >
+        <p className="flex items-center gap-2 text-sm font-medium text-white/85">
+          <Camera className="h-4 w-4 text-gold-300" aria-hidden="true" />
+          {albumSummary}
+        </p>
+      </PageHero>
 
       {/* Albums */}
       <div
@@ -174,6 +161,7 @@ export const GalleryView: React.FC = () => {
             onOpen={openAlbum}
           />
         )}
+        {onNavigate && <ClosingInvite onNavigate={onNavigate} />}
       </div>
     </div>
   );

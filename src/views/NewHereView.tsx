@@ -26,6 +26,7 @@ import { ScrollStory } from '../components/ScrollStory';
 import { SectionHeader } from '../components/SectionHeader';
 import { NextServiceCard, WelcomePhoto, InvitationBand, SuccessCheck } from '../components/VisitExperience';
 import { mobileSrcSet } from '../utils/optimizedImage';
+import { Inscription, PillarMark, PillarSweep } from '../components/Colonnade';
 
 const SUNDAY_STORY = [
   {
@@ -217,6 +218,7 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
           <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-forest-950 to-transparent" />
         </m.div>
         <div className="absolute inset-0 -z-10 hero-grain" aria-hidden="true" />
+        <PillarSweep />
 
         <div className="flex-1 flex items-center">
           <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -227,14 +229,8 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
                 transition={{ duration: 0.8, ease: EASE_OUT }}
                 className="text-sm text-gold-300 font-bold uppercase tracking-[0.26em] inline-flex items-center gap-3"
               >
-                <m.span
-                  initial={prefersReducedMotion ? false : { scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.9, delay: 0.2, ease: EASE_OUT }}
-                  className="h-px w-10 bg-gold-400 origin-left"
-                  aria-hidden="true"
-                />
-                You are our honored guest
+                <PillarMark className="h-[1.1em]" />
+                You are our honoured guest
               </m.p>
               <m.h1
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
@@ -288,8 +284,13 @@ export const NewHereView: React.FC<NewHereViewProps> = ({ onNavigate, onSubmitVi
               </m.div>
             </div>
 
-            <div className="lg:col-span-6 pb-6">
+            <div className="lg:col-span-6 pb-6 space-y-8">
               <WelcomePhoto />
+              <Inscription
+                verse="I was glad when they said unto me, Let us go into the house of the LORD."
+                reference="Psalm 122:1"
+                className="max-w-md lg:ml-auto lg:text-right lg:[&_figcaption]:justify-end pl-4 lg:pl-0 lg:pr-4 border-l-2 lg:border-l-0 lg:border-r-2 border-gold-400/70"
+              />
             </div>
           </div>
         </div>

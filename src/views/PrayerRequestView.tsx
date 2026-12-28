@@ -85,6 +85,7 @@ export const PrayerRequestView: React.FC<PrayerRequestViewProps> = ({
     <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       {/* Header Banner - ICGC Forest & Gold */}
       <PageHero
+        inscription={{ verse: "My house shall be called the house of prayer.", reference: "Matthew 21:13" }}
         image={getBanner('page_prayer_hero', '/assets/photos/pastor-preaching-centre.webp')}
         imagePosition="center 20%"
         imageZoom={1.45}

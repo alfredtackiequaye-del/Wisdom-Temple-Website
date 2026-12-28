@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { m } from 'motion/react';
 import { Ministry, PageId } from '../types';
+import { ClosingInvite } from '../components/ClosingInvite';
 import { useBanners } from '../utils/bannerManager';
 import { 
   Users, 
@@ -122,6 +123,7 @@ export const MinistriesView: React.FC<MinistriesViewProps> = ({
     <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       {/* Header Banner - ICGC Forest & Gold */}
       <PageHero
+        inscription={{ verse: "Now ye are the body of Christ, and members in particular.", reference: "1 Corinthians 12:27" }}
         image={getBanner('page_ministries_hero', '/assets/photos/youth-dance-ministry.webp')}
         imagePosition="center 30%"
         eyebrow="Body of Christ · Wisdom Temple"
@@ -348,7 +350,8 @@ export const MinistriesView: React.FC<MinistriesViewProps> = ({
         </div>
       )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <ClosingInvite onNavigate={onNavigate} tone="evergreen" />
       </div>
     </div>
   );

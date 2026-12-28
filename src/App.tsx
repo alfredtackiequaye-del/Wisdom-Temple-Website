@@ -674,6 +674,7 @@ export default function App() {
                     onPlayAudio={handlePlayAudio}
                     onWatchVideo={handleWatchVideo}
                     onShare={handleOpenShare}
+                    onNavigate={handleNavigate}
                   />
                 )}
 
@@ -700,7 +701,7 @@ export default function App() {
                 )}
 
                 {currentPage === "gallery" && (
-                  <GalleryView />
+                  <GalleryView onNavigate={handleNavigate} />
                 )}
 
                 {currentPage === "new-here" && (

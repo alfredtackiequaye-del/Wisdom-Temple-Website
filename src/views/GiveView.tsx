@@ -119,6 +119,7 @@ export const GiveView: React.FC<GiveViewProps> = ({ onNavigate, onSubmitGiving }
     <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       {/* Header Banner - ICGC Deep Forest & Gold */}
       <PageHero
+        inscription={{ verse: "Bring ye all the tithes into the storehouse, that there may be meat in mine house.", reference: "Malachi 3:10" }}
         image={getBanner('page_give_hero', '/assets/photos/auditorium-hall.webp')}
         imagePosition="center 30%"
         eyebrow="Stewardship & generosity"

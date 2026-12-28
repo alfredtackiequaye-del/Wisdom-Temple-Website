@@ -2,6 +2,7 @@ import React from "react";
 import { m, useReducedMotion } from "motion/react";
 import { EASE_OUT } from "../utils/motion";
 import { mobileSrcSet } from "../utils/optimizedImage";
+import { Inscription, PillarMark, PillarSweep } from "./Colonnade";
 
 interface PageHeroProps {
   image: string;
@@ -15,6 +16,8 @@ interface PageHeroProps {
   text?: React.ReactNode;
   /** Extra content under the text (badges, buttons). */
   children?: React.ReactNode;
+  /** The verse over this room's door. */
+  inscription?: { verse: string; reference: string };
 }
 
 /** "Contact Us" -> "Contact <em>Us</em>": the last word takes the serif accent. */
@@ -44,6 +47,7 @@ export const PageHero: React.FC<PageHeroProps> = ({
   title,
   text,
   children,
+  inscription,
 }) => {
   const reduce = useReducedMotion();
   const rise = (delay: number) => ({
@@ -69,9 +73,11 @@ export const PageHero: React.FC<PageHeroProps> = ({
         />
         <div className="absolute inset-0 hero-scrim" />
       </div>
+      <PillarSweep />
 
       <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        <m.p {...rise(0)} className="eyebrow text-gold-300 text-shadow-hero">
+        <m.p {...rise(0)} className="flex items-center gap-2.5 eyebrow text-gold-300 text-shadow-hero">
+          <PillarMark className="h-[1.1em]" />
           {eyebrow}
         </m.p>
         <m.h1
@@ -80,15 +86,26 @@ export const PageHero: React.FC<PageHeroProps> = ({
         >
           {typeof title === "string" ? <AccentLast text={title} /> : title}
         </m.h1>
-        {(text || children) && (
+        {(text || children || inscription) && (
           <m.div
             {...rise(0.2)}
-            className="mt-8 pt-6 border-t border-white/20 grid gap-5 lg:grid-cols-12 lg:items-end"
+            className="mt-8 pt-6 border-t border-white/20 grid gap-7 lg:gap-10 lg:grid-cols-12 lg:items-end"
           >
             {text && (
               <p className="lg:col-span-7 text-lg font-medium text-white leading-relaxed text-shadow-hero">{text}</p>
             )}
-            {children && <div className="lg:col-span-5 lg:justify-self-end">{children}</div>}
+            {(children || inscription) && (
+              <div className="lg:col-span-5 lg:justify-self-end flex flex-col gap-6 lg:items-end">
+                {children}
+                {inscription && (
+                  <Inscription
+                    verse={inscription.verse}
+                    reference={inscription.reference}
+                    className="max-w-sm lg:text-right lg:[&_figcaption]:justify-end pl-4 lg:pl-0 lg:pr-4 border-l-2 lg:border-l-0 lg:border-r-2 border-gold-400/70"
+                  />
+                )}
+              </div>
+            )}
           </m.div>
         )}
       </div>

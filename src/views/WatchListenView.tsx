@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { Sermon } from '../types';
+import { PageId, Sermon } from '../types';
+import { ClosingInvite } from '../components/ClosingInvite';
 import { CHURCH_INFO } from '../data/churchData';
 import { useBanners } from '../utils/bannerManager';
 import { 
@@ -20,6 +21,7 @@ interface WatchListenViewProps {
   onPlayAudio: (sermon: Sermon) => void;
   onWatchVideo: (sermon: Sermon) => void;
   onShare: (title: string, desc: string) => void;
+  onNavigate?: (page: PageId) => void;
 }
 
 export const WatchListenView: React.FC<WatchListenViewProps> = ({
@@ -28,6 +30,7 @@ export const WatchListenView: React.FC<WatchListenViewProps> = ({
   onPlayAudio,
   onWatchVideo,
   onShare,
+  onNavigate,
 }) => {
   const { getBanner } = useBanners();
   const [searchQuery, setSearchQuery] = useState('');
@@ -64,6 +67,7 @@ export const WatchListenView: React.FC<WatchListenViewProps> = ({
     <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       {/* Header Banner - ICGC Forest & Gold */}
       <PageHero
+        inscription={{ verse: "Thy word is a lamp unto my feet, and a light unto my path.", reference: "Psalm 119:105" }}
         image={getBanner('page_watch_hero', '/assets/photos/pastor-preaching.webp')}
         imagePosition="center 25%"
         eyebrow="Digital sanctuary & teachings"
@@ -351,6 +355,7 @@ export const WatchListenView: React.FC<WatchListenViewProps> = ({
             ))}
           </div>
         )}
+        {onNavigate && <ClosingInvite onNavigate={onNavigate} />}
       </div>
     </div>
   );

@@ -65,6 +65,7 @@ export const GrowView: React.FC<GrowViewProps> = ({ onNavigate }) => {
   return (
     <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       <PageHero
+        inscription={{ verse: "Wisdom is the principal thing; therefore get wisdom.", reference: "Proverbs 4:7" }}
         image={getBanner('page_grow_hero', '/assets/photos/auditorium-congregation.webp')}
         imagePosition="center 45%"
         eyebrow="Spiritual maturity & discipleship"

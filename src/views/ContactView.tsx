@@ -60,6 +60,7 @@ export const ContactView: React.FC<ContactViewProps> = ({
     <div className="page-warm-bg min-h-screen text-slate-900 pb-16 overflow-x-clip">
       {/* Header Banner - ICGC Forest & Gold */}
       <PageHero
+        inscription={{ verse: "Call unto me, and I will answer thee, and shew thee great and mighty things.", reference: "Jeremiah 33:3" }}
         image={getBanner('page_contact_hero', '/assets/photos/choir-white-gold.webp')}
         imagePosition="center 35%"
         eyebrow="Get in touch"
