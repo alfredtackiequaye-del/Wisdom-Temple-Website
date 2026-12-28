@@ -153,7 +153,13 @@ const isAdminLocation = () => {
   const path = window.location.pathname.toLowerCase();
   const hash = window.location.hash.toLowerCase();
   const search = window.location.search.toLowerCase();
-  return path.includes("admin") || hash.includes("admin") || search.includes("admin");
+  return (
+    path === "/staff" ||
+    path.startsWith("/staff/") ||
+    path.includes("admin") ||
+    hash.includes("admin") ||
+    search.includes("admin")
+  );
 };
 
 /** Reads the page and sub-tab (e.g. About > Beliefs) from the current address. */
@@ -441,7 +447,7 @@ export default function App() {
 
     if (typeof window === "undefined") return;
     const target =
-      page === "admin" ? "/#admin" : urlFor(page, subTab);
+      page === "admin" ? "/staff" : urlFor(page, subTab);
     const here = window.location.pathname + window.location.search + window.location.hash;
     if (target !== here) {
       try {

@@ -6,11 +6,13 @@ import path from "path";
 import { fileURLToPath } from "url";
 import {
   getAdminSession,
+  changeOwnPassword,
   createStaff,
   listStaff,
   loginAdmin,
   logoutAdmin,
   removeStaff,
+  requestAccess,
   requireAdmin,
   requireRole,
   updateStaff,
@@ -108,9 +110,22 @@ async function start() {
       message: { error: "Too many submissions from this connection. Please wait and try again." },
     }),
   );
+  // Access requests: a handful an hour is plenty for a church staff.
+  app.use(
+    "/api/admin/request-access",
+    rateLimit({
+      windowMs: 60 * 60 * 1000,
+      limit: 5,
+      standardHeaders: true,
+      legacyHeaders: false,
+      message: { error: "Too many requests from this connection. Please try again later." },
+    }),
+  );
   app.post("/api/admin/login", loginAdmin);
   app.post("/api/admin/logout", logoutAdmin);
-  app.get("/api/admin/session", requireAdmin, getAdminSession);
+  app.post("/api/admin/request-access", requestAccess);
+  app.get("/api/admin/session", getAdminSession);
+  app.post("/api/admin/password", requireAdmin, changeOwnPassword);
   app.get(
     "/api/admin/staff",
     requireAdmin,
@@ -193,7 +208,7 @@ async function start() {
     app.use(express.static(distPath));
 
     // Handle /admin and /admin/*
-    app.get(["/admin", "/admin/*", "/admin/index.html"], (_req, res) => {
+    app.get(["/admin", "/admin/*", "/admin/index.html", "/staff", "/staff/*"], (_req, res) => {
       const adminPath = path.resolve(distPath, "admin/index.html");
       res.sendFile(adminPath, (err) => {
         if (err) {

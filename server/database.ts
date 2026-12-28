@@ -22,7 +22,38 @@ db.exec(`
     collection TEXT NOT NULL,
     record_id TEXT NOT NULL
   );
+  CREATE TABLE IF NOT EXISTS admin_sessions (
+    token_hash TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    expires_at INTEGER NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS admin_sessions_user ON admin_sessions (user_id);
 `);
+
+/* Staff sessions live in the database, so a server restart or redeploy
+   doesn't sign everyone out. Only a SHA-256 hash of each token is stored:
+   a copy of the database can't be used to sign in. */
+export function saveSession(tokenHash: string, userId: string, expiresAt: number) {
+  db.prepare("DELETE FROM admin_sessions WHERE expires_at <= ?").run(Date.now());
+  db.prepare("INSERT INTO admin_sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)")
+    .run(tokenHash, userId, Date.now(), expiresAt);
+}
+
+export function findSession(tokenHash: string) {
+  return db.prepare("SELECT user_id AS userId, expires_at AS expiresAt FROM admin_sessions WHERE token_hash = ?")
+    .get(tokenHash) as { userId: string; expiresAt: number } | undefined;
+}
+
+export function deleteSession(tokenHash: string) {
+  db.prepare("DELETE FROM admin_sessions WHERE token_hash = ?").run(tokenHash);
+}
+
+/** Signs a staff member out everywhere, optionally keeping one session. */
+export function deleteUserSessions(userId: string, keepTokenHash?: string) {
+  db.prepare("DELETE FROM admin_sessions WHERE user_id = ? AND token_hash != ?")
+    .run(userId, keepTokenHash ?? "");
+}
 
 export function readState<T>(key: string, fallback: T): T {
   const row = db.prepare("SELECT value FROM app_state WHERE key = ?").get(key) as { value?: string } | undefined;

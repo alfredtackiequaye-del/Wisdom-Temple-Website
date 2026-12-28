@@ -194,6 +194,13 @@ export interface StaffUser {
   dateAdded: string;
   lastLogin?: string;
   isActive: boolean;
+  /** Asked for access on the staff page and is waiting for approval. */
+  pending?: boolean;
+  department?: string;
+  /** Signed in with a temporary password and must choose their own. */
+  mustChangePassword?: boolean;
+  /** Set while the account is locked after too many wrong passwords. */
+  lockedUntil?: string;
 }
 
 export type BannerCategory = 

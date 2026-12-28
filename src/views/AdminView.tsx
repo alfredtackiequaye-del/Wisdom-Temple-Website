@@ -18,6 +18,12 @@ import { AdminBannerManager } from "../components/AdminBannerManager";
 import { AdminContentManager } from "../components/AdminContentManager";
 import { AdminAlbumManager } from "../components/AdminAlbumManager";
 import {
+  ChangePasswordForm,
+  MIN_STAFF_PASSWORD_LENGTH,
+  passwordHint,
+  StaffSignIn,
+} from "../components/StaffAccess";
+import {
   Users,
   Heart,
   Mail,
@@ -108,7 +114,80 @@ const TAB_ACCESS: Record<AdminTab, StaffRole[]> = {
 const SESSION_DURATION_MS = 8 * 60 * 60 * 1000;
 /** Lock the portal after this long without any interaction. */
 const IDLE_LOCK_MS = 30 * 60 * 1000;
-const MIN_STAFF_PASSWORD_LENGTH = 8;
+
+const STAFF_ROLE_OPTIONS: { value: StaffRole; label: string }[] = [
+  { value: "secretariat", label: "Secretariat & Correspondence" },
+  { value: "protocol", label: "Protocol & Guest Reception" },
+  { value: "pastoral", label: "Pastoral Care & Prayer Lead" },
+  { value: "finance", label: "Treasury & Accounts Officer" },
+  { value: "super-admin", label: "Head Administrator (full access)" },
+];
+
+/** One access request: who asked, and the role to approve them with. */
+function PendingStaffRow({
+  staff,
+  onApprove,
+  onDecline,
+}: {
+  staff: StaffUser;
+  onApprove: (role: StaffRole) => void;
+  onDecline: () => void;
+}) {
+  const [role, setRole] = useState<StaffRole>(staff.role);
+  return (
+    <div className="py-4 first:pt-0 last:pb-0 flex flex-col lg:flex-row lg:items-center gap-3 justify-between">
+      <div className="text-sm">
+        <strong className="text-forest-900 font-semibold">{staff.name}</strong>
+        <span className="text-slate-500"> · {staff.email}{staff.phone ? ` · ${staff.phone}` : ""}</span>
+        <p className="text-xs text-slate-600 mt-0.5">
+          {staff.department || "No department given"} · asked on {staff.dateAdded}
+        </p>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <select
+          aria-label={`Role for ${staff.name}`}
+          value={role}
+          onChange={(e) => setRole(e.target.value as StaffRole)}
+          className="px-3 py-2 bg-mist-50 border border-mist-300 rounded-xl text-sm text-forest-900 focus:outline-none focus:ring-2 focus:ring-gold-500"
+        >
+          {STAFF_ROLE_OPTIONS.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+        <button
+          type="button"
+          onClick={() => onApprove(role)}
+          className="px-4 py-2 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-bold cursor-pointer"
+        >
+          Approve
+        </button>
+        <button
+          type="button"
+          onClick={onDecline}
+          className="px-4 py-2 rounded-xl border border-red-200 text-red-700 hover:bg-red-50 text-xs font-bold cursor-pointer"
+        >
+          Decline
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** A readable temporary password (no 0/O or 1/l mix-ups) that meets the rules. */
+function generateTemporaryPassword() {
+  const letters = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ";
+  const digits = "23456789";
+  const pick = (set: string) => set[crypto.getRandomValues(new Uint32Array(1))[0] % set.length];
+  const chars = Array.from({ length: 9 }, () => pick(letters));
+  chars.push(pick(digits), pick(digits), pick(digits));
+  for (let i = chars.length - 1; i > 0; i--) {
+    const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1);
+    [chars[i], chars[j]] = [chars[j], chars[i]];
+  }
+  return chars.join("");
+}
 
 const SEARCHABLE_TABS: AdminTab[] = ["giving", "events", "prayers", "visits", "messages", "staff"];
 const SEARCH_HINTS: Partial<Record<AdminTab, string>> = {
@@ -215,10 +294,9 @@ export const AdminView: React.FC<AdminViewProps> = ({
   const notify = (tone: "success" | "error", text: string) => setNotice({ tone, text });
 
   // Login Form State
-  const [loginEmail, setLoginEmail] = useState("");
-  const [loginPasscode, setLoginPasscode] = useState("");
-  const [loginError, setLoginError] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
+  const [showChangePassword, setShowChangePassword] = useState(false);
+  /** A temporary password just issued, shown once so it can be passed on. */
+  const [issuedPassword, setIssuedPassword] = useState<{ name: string; password: string } | null>(null);
 
   // Dashboard Navigation State
   const [activeTab, setActiveTabState] = useState<AdminTab>(() => {
@@ -313,7 +391,11 @@ export const AdminView: React.FC<AdminViewProps> = ({
       count: contactMessages.length,
       attention: contactMessages.filter((r) => r.status === "unread").length,
     },
-    { id: "staff", group: "records", icon: Shield, label: "Staff Access", short: "Staff", count: staffUsers.length },
+    {
+      id: "staff", group: "records", icon: Shield, label: "Staff Access", short: "Staff",
+      count: staffUsers.filter((u) => !u.pending).length,
+      attention: staffUsers.filter((u) => u.pending).length,
+    },
   ].filter((tab) => canAccessTab(tab.id as AdminTab)) as {
     id: AdminTab;
     group: "site" | "records";
@@ -373,11 +455,11 @@ export const AdminView: React.FC<AdminViewProps> = ({
   }, []);
 
   useEffect(() => {
-    if (currentStaff) loadRecords();
+    if (currentStaff && !currentStaff.mustChangePassword) loadRecords();
   }, [currentStaff, loadRecords]);
 
   useEffect(() => {
-    if (!currentStaff || currentStaff.role !== "super-admin") return;
+    if (!currentStaff || currentStaff.role !== "super-admin" || currentStaff.mustChangePassword) return;
 
     fetch("/api/admin/staff")
       .then(async (response) => {
@@ -402,52 +484,22 @@ export const AdminView: React.FC<AdminViewProps> = ({
       .catch(() => notify("error", "Could not load the staff directory."));
   }, [currentStaff]);
 
-  // Handle Login Authentication
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoginError("");
-
-    const trimmedIdentifier = loginEmail.trim().toLowerCase();
-    const trimmedPasscode = loginPasscode.trim();
-
-    try {
-      const response = await fetch("/api/admin/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: trimmedIdentifier,
-          password: trimmedPasscode,
-        }),
-      });
-      const payload = await response.json();
-      if (!response.ok) {
-        setLoginError(payload.error || "Access denied.");
-        return;
-      }
-
-      const user = payload.user as Omit<StaffUser, "passcode" | "dateAdded"> & {
-        createdAt?: string;
-      };
-      setCurrentStaff({
-        ...user,
-        passcode: "",
-        dateAdded: user.createdAt || new Date().toLocaleDateString(),
-      });
-      setLoginPasscode("");
-      setLoginError("");
-    } catch {
-      setLoginError(
-        "The secure admin service is unavailable. Please try again.",
-      );
-    }
+  const handleSignedIn = (
+    user: Omit<StaffUser, "passcode" | "dateAdded"> & { createdAt?: string },
+  ) => {
+    setCurrentStaff({
+      ...user,
+      passcode: "",
+      dateAdded: user.createdAt || new Date().toLocaleDateString(),
+    });
+    setLockedNotice("");
   };
 
   // Handle Logout / Lock
   const handleLogout = (reason = "") => {
     void fetch("/api/admin/logout", { method: "POST" });
     setCurrentStaff(null);
-    setLoginPasscode("");
-    setLoginError("");
+    setShowChangePassword(false);
     setLockedNotice(reason);
   };
 
@@ -575,8 +627,9 @@ export const AdminView: React.FC<AdminViewProps> = ({
       !newStaffPasscode.trim()
     )
       return;
-    if (newStaffPasscode.trim().length < MIN_STAFF_PASSWORD_LENGTH) {
-      notify("error", `Use a password of at least ${MIN_STAFF_PASSWORD_LENGTH} characters.`);
+    const passwordIssue = passwordHint(newStaffPasscode.trim());
+    if (passwordIssue) {
+      notify("error", `Temporary password: ${passwordIssue}`);
       return;
     }
 
@@ -646,7 +699,9 @@ export const AdminView: React.FC<AdminViewProps> = ({
     }
     if (
       confirm(
-        "Are you sure you want to revoke this staff member's access to the Church Admin Portal?",
+        staffUsers.find((u) => u.id === staffId)?.pending
+          ? "Decline this access request? It will be deleted."
+          : "Remove this staff member's account? They will lose access straight away.",
       )
     ) {
       const response = await fetch(
@@ -658,9 +713,52 @@ export const AdminView: React.FC<AdminViewProps> = ({
         notify("error", payload.error || "Could not remove that account.");
         return;
       }
+      const wasPending = staffUsers.find((u) => u.id === staffId)?.pending;
       setStaffUsers((prev) => prev.filter((u) => u.id !== staffId));
-      notify("success", "Access revoked.");
+      notify("success", wasPending ? "Request declined." : "Account removed.");
     }
+  };
+
+  /** PATCHes a staff account and swaps the updated copy into the list. */
+  const patchStaff = async (staffId: string, body: Record<string, unknown>) => {
+    const response = await fetch(`/api/admin/staff/${encodeURIComponent(staffId)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      notify("error", payload.error || "Could not update that account.");
+      return null;
+    }
+    setStaffUsers((prev) =>
+      prev.map((user) => (user.id === staffId ? { ...user, ...payload.user } : user)),
+    );
+    return payload.user as StaffUser;
+  };
+
+  const handleApproveStaff = async (staff: StaffUser, role: StaffRole) => {
+    const user = await patchStaff(staff.id, { approve: true, role });
+    if (user) notify("success", `${staff.name} can now sign in.`);
+  };
+
+  const handleChangeRole = async (staff: StaffUser, role: StaffRole) => {
+    if (role === staff.role) return;
+    if (role === "super-admin" && !confirm(`Give ${staff.name} full head-administrator access, including staff accounts?`)) return;
+    const user = await patchStaff(staff.id, { role });
+    if (user) notify("success", `${staff.name} is now ${user.roleLabel}.`);
+  };
+
+  const handleResetPassword = async (staff: StaffUser) => {
+    if (!confirm(`Reset ${staff.name}'s password? They'll be signed out and get a temporary password.`)) return;
+    const password = generateTemporaryPassword();
+    const user = await patchStaff(staff.id, { password });
+    if (user) setIssuedPassword({ name: staff.name, password });
+  };
+
+  const handleUnlockStaff = async (staff: StaffUser) => {
+    const user = await patchStaff(staff.id, { unlock: true });
+    if (user) notify("success", `${staff.name}'s account is unlocked.`);
   };
 
   // Toggle Reveal Passcode
@@ -806,158 +904,23 @@ export const AdminView: React.FC<AdminViewProps> = ({
   }
 
   if (!currentStaff) {
-    const loginMessage = loginError || lockedNotice;
     return (
-      <div className="min-h-screen bg-forest-950 flex flex-col selection:bg-gold-500 selection:text-forest-950">
-        {/* Standalone Admin Header Bar */}
-        <header className="w-full bg-forest-950 border-b border-forest-700 text-white py-3.5 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-7xl mx-auto flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <ICGCLogo
-                size="sm"
-                variant="horizontal"
-                theme="dark"
-                forceWhite={true}
-              />
-              <span className="hidden sm:inline-block h-4 w-px bg-forest-700" />
-              <span className="hidden sm:inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-forest-850 text-gold-300 text-[10px] font-mono font-bold tracking-wider border border-gold-500/30">
-                <Lock className="w-3 h-3 text-gold-500" />
-                <span>CHURCH ADMINISTRATION PORTAL</span>
-              </span>
-            </div>
+      <StaffSignIn
+        notice={lockedNotice}
+        onSignedIn={handleSignedIn}
+        onHome={() => onNavigate("home")}
+      />
+    );
+  }
 
-            <button
-              type="button"
-              onClick={() => onNavigate("home")}
-              className="px-3.5 py-1.5 rounded-xl bg-forest-850 hover:bg-forest-800 text-emerald-200 hover:text-white border border-forest-700 text-xs font-semibold transition-[background-color,border-color,color,box-shadow,opacity,transform] flex items-center space-x-1.5 cursor-pointer"
-            >
-              <ArrowRight className="w-3.5 h-3.5 rotate-180 text-gold-500" />
-              <span>Return to Church Website</span>
-            </button>
-          </div>
-        </header>
-
-        <div className="flex-1 flex flex-col justify-center items-center py-12 px-4 sm:px-6 lg:px-8">
-          <div className="w-full max-w-md">
-            {/* Header & Crest */}
-            <div className="text-center space-y-3 mb-8">
-              <div className="inline-block p-3 rounded-2xl bg-forest-900 border border-gold-500/40 shadow-xl">
-                <ICGCLogo
-                  size="md"
-                  variant="horizontal"
-                  theme="dark"
-                  forceWhite={true}
-                />
-              </div>
-
-              <div className="pt-2">
-                <span className="inline-flex items-center space-x-1 px-3 py-1 rounded-full bg-forest-800 text-gold-300 text-[10px] font-mono font-bold tracking-widest uppercase border border-gold-500/40">
-                  <Lock className="w-3 h-3 text-gold-500" />
-                  <span>RESTRICTED ACCESS • AUTHORIZED PERSONNEL ONLY</span>
-                </span>
-              </div>
-
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-white font-serif-title">
-                Church Administration Gate
-              </h1>
-              <p className="text-xs text-emerald-200/80 max-w-sm mx-auto leading-relaxed">
-                This portal is strictly reserved for the Senior Pastor,
-                secretariat, and officially appointed church administrators.
-                Regular members and visitors cannot access this section.
-              </p>
-            </div>
-
-            {/* Login Card */}
-            <div className="bg-forest-900 rounded-3xl p-7 sm:p-9 border border-forest-600 shadow-2xl space-y-6">
-              {loginMessage && (
-                <div
-                  role="alert"
-                  className={`p-3.5 rounded-xl border text-xs flex items-start space-x-2 animate-in fade-in duration-200 ${
-                    loginError
-                      ? "bg-red-950/80 border-red-500/40 text-red-200"
-                      : "bg-forest-850 border-gold-500/40 text-gold-200"
-                  }`}
-                >
-                  <ShieldAlert
-                    className={`w-4 h-4 shrink-0 mt-0.5 ${loginError ? "text-red-400" : "text-gold-400"}`}
-                  />
-                  <span>{loginMessage}</span>
-                </div>
-              )}
-
-              <form onSubmit={handleLogin} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-mono font-semibold uppercase text-emerald-200 mb-1.5">
-                    Staff Email or Assigned Name
-                  </label>
-                  <div className="relative">
-                    <input
-                      type="text"
-                      required
-                      value={loginEmail}
-                      onChange={(e) => setLoginEmail(e.target.value)}
-                      placeholder="e.g. shepherd@wisdomtemple.org"
-                      className="w-full px-4 py-3 bg-forest-950 border border-forest-700 rounded-xl text-white text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 placeholder-emerald-400/40"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex justify-between items-center mb-1.5">
-                    <label className="block text-xs font-mono font-semibold uppercase text-emerald-200">
-                      Security Passcode or PIN
-                    </label>
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="text-[11px] text-gold-300 hover:underline flex items-center space-x-1 cursor-pointer"
-                    >
-                      {showPassword ? (
-                        <EyeOff className="w-3.5 h-3.5" />
-                      ) : (
-                        <Eye className="w-3.5 h-3.5" />
-                      )}
-                      <span>{showPassword ? "Hide" : "Reveal"}</span>
-                    </button>
-                  </div>
-                  <div className="relative">
-                    <input
-                      type={showPassword ? "text" : "password"}
-                      required
-                      value={loginPasscode}
-                      onChange={(e) => setLoginPasscode(e.target.value)}
-                      placeholder="Enter security PIN"
-                      className="w-full px-4 py-3 bg-forest-950 border border-forest-700 rounded-xl text-white text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 placeholder-emerald-400/40 font-mono tracking-wider"
-                    />
-                  </div>
-                </div>
-
-                <div className="pt-2 flex flex-col gap-2">
-                  <button
-                    type="submit"
-                    className="w-full py-3.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider transition-colors shadow-sm flex items-center justify-center space-x-2 cursor-pointer"
-                  >
-                    <Key className="w-4 h-4" />
-                    <span>Authenticate & Enter Portal</span>
-                  </button>
-                </div>
-              </form>
-
-              {/* Back to Public Site */}
-              <div className="text-center pt-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigate("home")}
-                  className="text-xs text-emerald-400 hover:text-white flex items-center justify-center space-x-1 mx-auto cursor-pointer transition-colors"
-                >
-                  <ArrowRight className="w-3.5 h-3.5 rotate-180 text-gold-500" />
-                  <span>Return to Public Website</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+  if (currentStaff.mustChangePassword) {
+    return (
+      <ChangePasswordForm
+        required
+        onChanged={handleSignedIn}
+        onCancel={() => handleLogout()}
+        onHome={() => onNavigate("home")}
+      />
     );
   }
 
@@ -986,6 +949,18 @@ export const AdminView: React.FC<AdminViewProps> = ({
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
+      )}
+
+      {showChangePassword && (
+        <ChangePasswordForm
+          onChanged={(user) => {
+            handleSignedIn(user);
+            setShowChangePassword(false);
+            notify("success", "Password changed. Other devices have been signed out.");
+          }}
+          onCancel={() => setShowChangePassword(false)}
+          onHome={() => onNavigate("home")}
+        />
       )}
 
       {/* Church identity and a link back to the public site */}
@@ -1077,12 +1052,21 @@ export const AdminView: React.FC<AdminViewProps> = ({
 
               <button
                 type="button"
+                onClick={() => setShowChangePassword(true)}
+                className="px-3.5 py-2.5 rounded-xl bg-forest-850 hover:bg-forest-800 text-emerald-200 hover:text-white border border-forest-700 text-xs font-bold transition-colors flex items-center space-x-1.5 cursor-pointer"
+              >
+                <Key className="w-4 h-4 text-gold-300" />
+                <span>Change password</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => handleLogout()}
                 className="px-3.5 py-2.5 rounded-xl bg-red-950/60 hover:bg-red-900 border border-red-500/40 text-red-200 text-xs font-bold transition-[background-color,border-color,color,box-shadow,opacity,transform] flex items-center space-x-1.5 cursor-pointer"
                 title="Lock session and sign out"
               >
                 <LogOut className="w-4 h-4 text-red-300" />
-                <span>Lock Portal</span>
+                <span>Sign out</span>
               </button>
 
               <button
@@ -1919,16 +1903,15 @@ export const AdminView: React.FC<AdminViewProps> = ({
               <div>
                 <div className="flex items-center space-x-2 text-forest-700 font-mono text-xs font-bold uppercase mb-1">
                   <Shield className="w-4 h-4 text-gold-500" />
-                  <span>ECCLESIASTICAL ACCESS CONTROL & DELEGATION</span>
+                  <span>Staff accounts</span>
                 </div>
                 <h2 className="text-xl sm:text-2xl font-bold text-forest-900 font-serif-title">
-                  Authorized Church Staff & Leadership
+                  Who can sign in to the staff portal
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
-                  Only individuals appointed by church leadership are permitted
-                  into this portal. The Head Administrator can delegate access,
-                  appoint department leads (Treasury, Secretariat, Intercession,
-                  Protocol), and assign security PINs below.
+                  New staff request access at <strong className="font-semibold text-forest-900">/staff</strong> (or the
+                  “Staff login” link at the bottom of every page). Approve the people you know, give
+                  each one the role they need, and reset passwords here when someone forgets theirs.
                 </p>
               </div>
 
@@ -1936,102 +1919,177 @@ export const AdminView: React.FC<AdminViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowAddStaffModal(true)}
-                  className="px-4 py-2.5 bg-forest-900 hover:bg-forest-800 text-white font-bold text-xs rounded-xl shadow-md flex items-center space-x-2 transition-[background-color,border-color,color,box-shadow,opacity,transform] cursor-pointer border border-gold-500/40"
+                  className="px-4 py-2.5 bg-forest-900 hover:bg-forest-800 text-white font-bold text-xs rounded-xl shadow-md flex items-center space-x-2 transition-colors cursor-pointer border border-gold-500/40"
                 >
                   <UserPlus className="w-4 h-4 text-gold-300" />
-                  <span>Appoint New Staff Officer</span>
+                  <span>Add staff member</span>
                 </button>
               </div>
             </div>
 
-            {/* Roster of Authorized Staff */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {filteredStaff.map((staff) => (
-                <div
-                  key={staff.id}
-                  className={`bg-white rounded-3xl p-5 border transition-[background-color,border-color,color,box-shadow,opacity,transform] shadow-sm space-y-4 relative ${
-                    staff.isActive
-                      ? "border-mist-300"
-                      : "border-red-200 bg-red-50/20"
-                  }`}
-                >
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <strong className="text-base font-bold text-forest-900 block">
-                        {staff.name}
-                      </strong>
-                      <span className="text-xs text-forest-700 font-semibold block">
-                        {staff.roleLabel}
-                      </span>
-                      <span className="text-[11px] text-slate-400 font-mono mt-0.5 block">
-                        {staff.email}
-                      </span>
-                    </div>
+            {issuedPassword && (
+              <div role="status" className="bg-gold-50 border border-gold-300 rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+                <div className="text-sm text-forest-900 leading-relaxed">
+                  <strong className="block font-semibold">Temporary password for {issuedPassword.name}</strong>
+                  Pass it on in person or by phone. It is shown only once, and they'll choose their own when they sign in.
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <code className="px-3 py-2 rounded-xl bg-white border border-gold-300 font-mono text-base text-forest-950 select-all">
+                    {issuedPassword.password}
+                  </code>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void navigator.clipboard?.writeText(issuedPassword.password);
+                      notify("success", "Copied.");
+                    }}
+                    className="px-3 py-2 rounded-xl bg-forest-900 text-white text-xs font-bold cursor-pointer"
+                  >
+                    Copy
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIssuedPassword(null)}
+                    aria-label="Dismiss"
+                    className="w-9 h-9 rounded-xl hover:bg-gold-100 flex items-center justify-center text-forest-900 cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            )}
 
-                    <span
-                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono ${
-                        staff.isActive
-                          ? "bg-emerald-100 text-emerald-800"
-                          : "bg-red-100 text-red-800"
+            {/* Requests waiting for a decision */}
+            {filteredStaff.some((staff) => staff.pending) && (
+              <div className="bg-white rounded-3xl border-2 border-gold-400 p-5 sm:p-6 space-y-4">
+                <div>
+                  <h3 className="text-lg font-bold text-forest-900 font-serif-title">
+                    Waiting for your approval
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-0.5">
+                    Only approve people you know serve at Wisdom Temple. Check the role before you approve.
+                  </p>
+                </div>
+                <div className="divide-y divide-mist-200">
+                  {filteredStaff
+                    .filter((staff) => staff.pending)
+                    .map((staff) => (
+                      <PendingStaffRow
+                        key={staff.id}
+                        staff={staff}
+                        onApprove={(role) => handleApproveStaff(staff, role)}
+                        onDecline={() => handleRemoveStaff(staff.id)}
+                      />
+                    ))}
+                </div>
+              </div>
+            )}
+
+            {/* Everyone with an account */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filteredStaff
+                .filter((staff) => !staff.pending)
+                .map((staff) => {
+                  const isSelf = staff.id === currentStaff.id;
+                  const locked = Boolean(staff.lockedUntil && Date.parse(staff.lockedUntil) > Date.now());
+                  const status = !staff.isActive
+                    ? { label: "Suspended", style: "bg-red-100 text-red-800" }
+                    : locked
+                      ? { label: "Locked", style: "bg-amber-100 text-amber-900" }
+                      : staff.mustChangePassword
+                        ? { label: "Temporary password", style: "bg-gold-100 text-forest-900" }
+                        : { label: "Active", style: "bg-emerald-100 text-emerald-800" };
+                  return (
+                    <div
+                      key={staff.id}
+                      className={`bg-white rounded-3xl p-5 border shadow-sm space-y-4 ${
+                        staff.isActive ? "border-mist-300" : "border-red-200 bg-red-50/20"
                       }`}
                     >
-                      {staff.isActive ? "ACTIVE" : "SUSPENDED"}
-                    </span>
-                  </div>
-
-                  <div className="p-3 bg-mist-50 rounded-2xl border border-mist-100 space-y-1.5 text-xs">
-                    <div className="flex justify-between items-center">
-                      <span className="text-[11px] text-slate-500 font-mono">
-                        Password storage:
-                      </span>
-                      <div className="flex items-center space-x-1.5 font-mono">
-                        <span className="font-bold text-forest-900 bg-white px-2 py-0.5 rounded border border-slate-200">
-                          Hashed on server
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <strong className="text-base font-bold text-forest-900 block">
+                            {staff.name}
+                            {isSelf && <span className="ml-1.5 text-xs font-semibold text-slate-500">(you)</span>}
+                          </strong>
+                          <span className="text-[11px] text-slate-500 font-mono mt-0.5 block truncate">
+                            {staff.email}
+                          </span>
+                        </div>
+                        <span className={`shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${status.style}`}>
+                          {status.label}
                         </span>
                       </div>
+
+                      <label className="block text-[11px] text-slate-500">
+                        Role
+                        <select
+                          value={staff.role}
+                          disabled={isSelf}
+                          onChange={(e) => handleChangeRole(staff, e.target.value as StaffRole)}
+                          className="mt-1 w-full px-3 py-2 bg-mist-50 border border-mist-300 rounded-xl text-sm text-forest-900 disabled:opacity-70 focus:outline-none focus:ring-2 focus:ring-gold-500"
+                        >
+                          {STAFF_ROLE_OPTIONS.map((option) => (
+                            <option key={option.value} value={option.value}>
+                              {option.label}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+
+                      <dl className="p-3 bg-mist-50 rounded-2xl border border-mist-100 space-y-1.5 text-[11px] text-slate-500">
+                        {staff.department && (
+                          <div className="flex justify-between gap-3">
+                            <dt>Department</dt>
+                            <dd className="text-slate-700 text-right">{staff.department}</dd>
+                          </div>
+                        )}
+                        <div className="flex justify-between gap-3">
+                          <dt>Phone</dt>
+                          <dd className="font-mono text-slate-700">{staff.phone || "—"}</dd>
+                        </div>
+                        <div className="flex justify-between gap-3">
+                          <dt>Last signed in</dt>
+                          <dd className="font-mono text-slate-700">
+                            {staff.lastLogin ? new Date(staff.lastLogin).toLocaleString() : "Never"}
+                          </dd>
+                        </div>
+                      </dl>
+
+                      <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-100 text-[11px] font-semibold">
+                        {locked && (
+                          <button type="button" onClick={() => handleUnlockStaff(staff)} className="text-amber-800 hover:text-amber-950 cursor-pointer">
+                            Unlock
+                          </button>
+                        )}
+                        {!isSelf && (
+                          <button type="button" onClick={() => handleResetPassword(staff)} className="text-forest-800 hover:text-forest-950 cursor-pointer">
+                            Reset password
+                          </button>
+                        )}
+                        {!isSelf && (
+                          <button
+                            type="button"
+                            onClick={() => handleToggleStaffActive(staff.id)}
+                            className={`cursor-pointer ${staff.isActive ? "text-amber-700 hover:text-amber-900" : "text-emerald-700 hover:text-emerald-900"}`}
+                          >
+                            {staff.isActive ? "Suspend" : "Reactivate"}
+                          </button>
+                        )}
+                        {!isSelf && (
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveStaff(staff.id)}
+                            className="ml-auto text-red-600 hover:text-red-800 cursor-pointer flex items-center gap-1"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            Remove
+                          </button>
+                        )}
+                      </div>
                     </div>
-
-                    <div className="flex justify-between items-center text-[11px] text-slate-500">
-                      <span>Phone:</span>
-                      <span className="font-mono text-slate-700">
-                        {staff.phone || "N/A"}
-                      </span>
-                    </div>
-
-                    <div className="flex justify-between items-center text-[11px] text-slate-500">
-                      <span>Date Appointed:</span>
-                      <span className="font-mono text-slate-700">
-                        {staff.dateAdded}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Actions */}
-                  <div className="pt-1 flex items-center justify-between border-t border-slate-100 text-xs">
-                    <button
-                      type="button"
-                      onClick={() => handleToggleStaffActive(staff.id)}
-                      className={`font-semibold cursor-pointer text-[11px] transition-colors ${
-                        staff.isActive
-                          ? "text-amber-700 hover:text-amber-900"
-                          : "text-emerald-700 hover:text-emerald-900"
-                      }`}
-                    >
-                      {staff.isActive ? "Suspend Access" : "Reactivate Access"}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveStaff(staff.id)}
-                      className="text-red-500 hover:text-red-700 cursor-pointer text-[11px] flex items-center space-x-1 transition-colors"
-                      title="Revoke access"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                      <span>Revoke</span>
-                    </button>
-                  </div>
-                </div>
-              ))}
+                  );
+                })}
             </div>
 
             {/* Role Permissions Reference Card */}
@@ -2208,18 +2266,31 @@ export const AdminView: React.FC<AdminViewProps> = ({
                 </div>
                 <div>
                   <label className="block text-forest-900 font-semibold uppercase mb-1">
-                    Security PIN / Passcode *
+                    Temporary password *
                   </label>
-                  <input
-                    type="text"
-                    required
-                    value={newStaffPasscode}
-                    onChange={(e) => setNewStaffPasscode(e.target.value)}
-                    placeholder="e.g. 8899 or SecretPIN"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 font-mono"
-                  />
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      required
+                      value={newStaffPasscode}
+                      onChange={(e) => setNewStaffPasscode(e.target.value)}
+                      className="min-w-0 flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 font-mono"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setNewStaffPasscode(generateTemporaryPassword())}
+                      className="px-3 rounded-xl border border-slate-200 text-forest-900 font-semibold hover:bg-slate-100 cursor-pointer"
+                    >
+                      Generate
+                    </button>
+                  </div>
                 </div>
               </div>
+
+              <p className="text-[12px] text-slate-500 leading-relaxed">
+                Give them this password in person or by phone. They'll be asked to
+                choose their own the first time they sign in.
+              </p>
 
               <div className="pt-3 flex items-center space-x-2.5">
                 <button
