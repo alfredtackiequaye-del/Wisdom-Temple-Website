@@ -3,12 +3,16 @@ services:
     name: wisdom-temple
     runtime: node
     plan: starter # persistent disks need a paid plan
-    buildCommand: npm install --include=dev && npm run build
+    # Same Node and the same locked packages every time, so a build that
+    # works here works on Render.
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /healthz
     envVars:
       - key: NODE_ENV
         value: production
+      - key: NODE_VERSION
+        value: "22"
       - key: HOST
         value: 0.0.0.0
       - key: DATA_DIR
