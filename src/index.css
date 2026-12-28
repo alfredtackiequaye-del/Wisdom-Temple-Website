@@ -613,46 +613,41 @@ span.font-serif-title {
   content: none;
 }
 
-/* Feature photo frame: the photo sits in a fine white mount with a slim
-   soft-gold edge peeking out at the lower right. Wrap the rounded photo
-   box in .photo-frame. */
-.photo-frame {
-  position: relative;
-  isolation: isolate;
-  margin-right: 0.6rem;
-  margin-bottom: 0.6rem;
+/* Ambient photos: soft corners, no mount, and a glow in the photo's own
+   colours beneath it (a blurred copy of the image). See AmbientPhoto.tsx. */
+.ambient-surface {
+  border-radius: 2rem;
+  background: var(--color-mist-200);
+  box-shadow: 0 2px 8px -2px rgb(8 43 36 / 0.12);
 }
 
-.photo-frame::before {
+.ambient-surface::after {
   content: "";
   position: absolute;
-  z-index: -1;
-  top: 1.25rem;
-  left: 1.25rem;
-  right: -0.6rem;
-  bottom: -0.6rem;
-  border-radius: 1.75rem;
-  background: var(--color-surface-gold);
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
   pointer-events: none;
 }
 
-.photo-frame > :first-child {
-  border: 5px solid #fff;
-  border-radius: 1.75rem;
-  box-shadow: 0 20px 44px -26px rgb(8 43 36 / 0.45);
+.ambient-glow {
+  position: absolute;
+  z-index: -1;
+  left: 6%;
+  top: 12%;
+  width: 88%;
+  height: 94%;
+  object-fit: cover;
+  border-radius: 2rem;
+  filter: blur(40px) saturate(1.5);
+  opacity: 0.72;
+  transform: translateZ(0);
+  pointer-events: none;
 }
 
-@media (min-width: 640px) {
-  .photo-frame {
-    margin-right: 0.85rem;
-    margin-bottom: 0.85rem;
-  }
-  .photo-frame::before {
-    right: -0.85rem;
-    bottom: -0.85rem;
-  }
-  .photo-frame > :first-child {
-    border-width: 6px;
+@media (prefers-reduced-transparency: reduce) {
+  .ambient-glow {
+    display: none;
   }
 }
 

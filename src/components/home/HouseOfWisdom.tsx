@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Navigation } from "lucide-react";
 import { PageId } from "../../types";
 import { reveal } from "../../utils/motion";
 import { Colonnade, EASE_DOOR } from "../Colonnade";
+import { AmbientPhoto } from "../AmbientPhoto";
 
 /*
  * "House of Wisdom": the homepage's signature system.
@@ -191,9 +192,7 @@ export const SundayTimeline: React.FC<{
                 </p>
                 <h3 className="mt-4 font-display text-2xl sm:text-[1.75rem] text-forest-950">{stop.title}</h3>
                 <p className="mt-2 text-slate-600 leading-relaxed">{stop.text}</p>
-                <div className="mt-6 aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-mist-200">
-                  <img src={stop.image} alt={stop.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
-                </div>
+                <AmbientPhoto src={stop.image} alt={stop.alt} className="mt-6 aspect-[4/3]" />
               </m.li>
             ))}
           </ol>

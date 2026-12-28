@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { EASE_OUT } from "../utils/motion";
 import { getNextSunday } from "../utils/visitSchedule";
 import { Countdown } from "./Countdown";
+import { AmbientPhoto } from './AmbientPhoto';
 
 /* ------------------------------------------------------------------ */
 /* Hero: live countdown to Sunday                                       */
@@ -39,13 +40,12 @@ export const WelcomePhoto: React.FC = () => {
       transition={{ duration: 1, delay: 0.25, ease: EASE_OUT }}
       className="relative"
     >
-      <div className="photo-frame">
-        <img
-          src="/assets/photos/christmas-youth-choir.webp"
-          alt="The Wisdom Temple youth choir singing at Christmas"
-          className="relative w-full aspect-[4/3] object-cover rounded-[1.75rem]"
-        />
-      </div>
+      <AmbientPhoto
+        src="/assets/photos/christmas-youth-choir.webp"
+        alt="The Wisdom Temple youth choir singing at Christmas"
+        className="aspect-[4/3]"
+        loading="eager"
+      />
       <figcaption className="absolute -bottom-6 left-6 right-6 sm:left-auto sm:right-8 sm:w-72 rounded-2xl bg-white px-5 py-4 shadow-xl">
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-700">
           Look for our hosts
