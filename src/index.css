@@ -630,7 +630,7 @@ span.font-serif-title {
   pointer-events: none;
 }
 
-.ambient-glow {
+.ambient-photo-light {
   position: absolute;
   z-index: -1;
   left: 6%;
@@ -646,7 +646,7 @@ span.font-serif-title {
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .ambient-glow {
+  .ambient-photo-light {
     display: none;
   }
 }

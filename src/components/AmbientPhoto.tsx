@@ -25,7 +25,7 @@ export const AmbientPhoto: React.FC<AmbientPhotoProps> = ({
   onError,
 }) => (
   <div className={`ambient-photo group/photo relative isolate ${className}`}>
-    <img src={src} alt="" aria-hidden="true" loading={loading} decoding="async" className="ambient-glow" />
+    <img src={src} alt="" aria-hidden="true" loading={loading} decoding="async" className="ambient-photo-light" />
     <div className="ambient-surface relative h-full w-full overflow-hidden">
       <img
         src={src}
