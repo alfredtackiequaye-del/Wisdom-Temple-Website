@@ -42,7 +42,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
   const handleNav = (page: PageId, subTab?: string) => {
     onNavigate(page, subTab);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (

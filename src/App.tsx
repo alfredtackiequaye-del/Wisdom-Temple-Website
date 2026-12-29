@@ -31,6 +31,7 @@ import {
 
 // Shared Components
 import { Navbar } from "./components/Navbar";
+import { PageScroll } from "./utils/pageScroll";
 import { Footer } from "./components/Footer";
 import { AudioPlayerBar } from "./components/AudioPlayerBar";
 import { VideoModal } from "./components/VideoModal";
@@ -188,6 +189,9 @@ export default function App() {
 
   // Sync browser URL with popstate/hashchange
   useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
     const handleLocationChange = () => {
       const { page, subTab } = readLocation();
       setCurrentPage(page);
@@ -438,12 +442,12 @@ export default function App() {
     }, 3500);
   };
 
-  // Scroll to top on page change and synchronize URL route
+  // Change page and keep the address in step. <PageScroll> opens the new
+  // page at the top (or at the chosen section) once it has been drawn.
   const handleNavigate = (page: PageId, subTab?: string) => {
     setCurrentPage(page);
     setCurrentSubTab(subTab);
     setNavCount((n) => n + 1);
-    window.scrollTo({ top: 0, behavior: "smooth" });
 
     if (typeof window === "undefined") return;
     const target =
@@ -653,6 +657,7 @@ export default function App() {
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.22, ease: "easeInOut" }}
               >
+                <PageScroll section={currentSubTab} />
                 {currentPage === "home" && (
                   <HomeView
                     onNavigate={handleNavigate}

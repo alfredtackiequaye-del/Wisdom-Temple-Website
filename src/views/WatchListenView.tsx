@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 
 import { PageHero } from '../components/PageHero';
+import { SECTION_START } from '../utils/pageScroll';
 interface WatchListenViewProps {
   sermons: Sermon[];
   initialCategory?: string;
@@ -86,6 +87,7 @@ export const WatchListenView: React.FC<WatchListenViewProps> = ({
       </PageHero>
 
       {/* Search & Filter Controls */}
+      <div {...{ [SECTION_START]: "" }} className="scroll-mt-[100px]" aria-hidden="true" />
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6">
         <div className="bg-white rounded-2xl p-4 sm:p-6 border border-mist-300 shadow-lg space-y-4">
           {/* Search Input */}

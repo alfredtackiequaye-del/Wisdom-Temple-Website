@@ -56,7 +56,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     setAboutDropdownOpen(false);
     setWatchDropdownOpen(false);
     setConnectDropdownOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (

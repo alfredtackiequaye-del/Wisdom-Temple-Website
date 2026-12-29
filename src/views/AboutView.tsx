@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { m } from 'motion/react';
 import { PageId } from '../types';
+import { SECTION_START, revealSectionStart } from '../utils/pageScroll';
 import { reveal, staggerContainer, staggerItem, LIFT_SPRING } from '../utils/motion';
 import { CHURCH_INFO, BELIEFS } from '../data/churchData';
 import { PASTORAL_COUPLE_IMAGE } from '../assets/pastoralImage';
@@ -49,6 +50,21 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
     }
   }, [initialSubTab]);
 
+  // On phones the tab bar scrolls sideways: keep the chosen tab in view.
+  const tabBarRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const bar = tabBarRef.current;
+    const active = bar?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!bar || !active) return;
+    bar.scrollLeft = active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2;
+  }, [activeTab]);
+
+  // Switching tabs from further down the page brings you to the new tab's start.
+  const selectTab = (id: string) => {
+    setActiveTab(id);
+    requestAnimationFrame(revealSectionStart);
+  };
+
   return (
     <div className="bg-mist-50 min-h-screen text-slate-900 pb-16 overflow-x-clip">
       {/* Page Header Banner - ICGC Forest & Gold */}
@@ -62,8 +78,9 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
       />
 
       {/* Sub-Navigation Tabs */}
+      <div {...{ [SECTION_START]: "" }} className="scroll-mt-[76px]" aria-hidden="true" />
       <div className="sticky top-20 z-30 bg-white/95 backdrop-blur-md border-b border-mist-300 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-auto">
+        <div ref={tabBarRef} className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-auto">
           <div className="flex space-x-1 py-3 min-w-max text-xs font-bold uppercase tracking-wider">
             {[
               { id: 'who-we-are', label: 'Who We Are', icon: Compass },
@@ -77,7 +94,8 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
               return (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => selectTab(tab.id)}
+                  aria-current={isActive ? 'true' : undefined}
                   className={`flex items-center space-x-1.5 px-4 py-2.5 rounded-xl transition-[background-color,border-color,color,box-shadow,opacity,transform] cursor-pointer ${
                     isActive
                       ? 'bg-forest-900 text-white shadow-sm border border-gold-500/50'
@@ -122,7 +140,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
                     Plan your visit
                   </button>
                   <button
-                    onClick={() => setActiveTab('story')}
+                    onClick={() => selectTab('story')}
                     className="group inline-flex items-center gap-2 text-sm font-semibold text-forest-700 hover:text-forest-500 cursor-pointer"
                   >
                     Read our story
@@ -254,7 +272,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
               <div className="relative grid md:grid-cols-12 gap-8 p-6 sm:p-10 items-center">
                 <button
                   type="button"
-                  onClick={() => setActiveTab('leadership')}
+                  onClick={() => selectTab('leadership')}
                   aria-label="Read the full leadership profile"
                   className="md:col-span-4 group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl cursor-pointer"
                 >
@@ -270,7 +288,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ initialSubTab, onNavigate 
                   <h3 className="text-3xl sm:text-4xl font-serif-title text-white">{content.combinedPastoralTitle}</h3>
                   <p className="text-emerald-100/85 leading-relaxed">{content.pastoralBio}</p>
                   <button
-                    onClick={() => setActiveTab('leadership')}
+                    onClick={() => selectTab('leadership')}
                     className="group inline-flex items-center gap-2 text-sm font-semibold text-gold-300 hover:text-gold-200 cursor-pointer"
                   >
                     Read the full leadership profile
